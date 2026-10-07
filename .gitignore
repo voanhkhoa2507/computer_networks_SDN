@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+*$py.class
+.env
+venv/
+env/
+ENV/
+.venv/
+.idea/
+.vscode/
+*.log
+data/*.csv
+!data/telemetry_dataset.csv
+snapshots/

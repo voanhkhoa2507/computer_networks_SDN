@@ -1,0 +1,109 @@
+controller:
+  api_port: 8080
+  ip: 100.70.40.15
+switches:
+- access_ports: []
+  dpid: 1
+  name: OVS-Dist-1
+  skip_ports:
+  - 3
+  trunk_ports:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+- access_ports: []
+  dpid: 2
+  name: OVS-Dist-2
+  skip_ports:
+  - 3
+  trunk_ports:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+- access_ports:
+  - desc: PC-VLAN10-IT
+    port: 3
+    vlan: 10
+  - desc: PC-VLAN10-IT-2
+    port: 4
+    vlan: 10
+  - desc: Auto-detected (eth5)
+    port: 6
+    vlan: 40
+  - desc: Auto-detected (eth6)
+    port: 7
+    vlan: 80
+  dpid: 3
+  name: OVS-A1 (Phòng IT — VLAN 10)
+  trunk_ports:
+  - 1
+  - 2
+- access_ports:
+  - desc: PC-VLAN20-HR
+    port: 3
+    vlan: 20
+  - desc: PC-VLAN20-HR-2
+    port: 4
+    vlan: 20
+  - desc: Auto-detected (eth5)
+    port: 6
+    vlan: 50
+  - desc: Auto-detected (eth6)
+    port: 7
+    vlan: 60
+  - desc: Auto-detected (eth7)
+    port: 8
+    vlan: 90
+  dpid: 4
+  name: OVS-A2 (Phòng HR — VLAN 20)
+  trunk_ports:
+  - 1
+  - 2
+- access_ports:
+  - desc: SERVER-VLAN30
+    port: 3
+    vlan: 30
+  - desc: SRV-VLAN30-2
+    port: 4
+    vlan: 30
+  - desc: Auto-detected (eth5)
+    port: 6
+    vlan: 70
+  - desc: Auto-detected (eth6)
+    port: 7
+    vlan: 80
+  dpid: 5
+  name: OVS-A3 (Server Farm — VLAN 30)
+  trunk_ports:
+  - 1
+  - 2
+- access_ports:
+  - desc: PC-VLAN10-Branch
+    port: 2
+    vlan: 10
+  - desc: PC-VLAN20-Branch
+    port: 3
+    vlan: 20
+  - desc: PC-VLAN30-Branch
+    port: 4
+    vlan: 30
+  dpid: 6
+  name: OVS-A4 (Edge Branch)
+  trunk_ports:
+  - 1
+vlans:
+- 10
+- 20
+- 30
+- 40
+- 50
+- 60
+- 70
+- 80
+- 90

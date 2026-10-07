@@ -1,0 +1,695 @@
+[
+  {
+    "id": 1,
+    "timestamp": "2026-09-28 15:36:09",
+    "user": "admin",
+    "action": "Thay đổi Chính sách ACL",
+    "description": "VLAN 20 → VLAN 10: DENY → ALLOW",
+    "snapshot_file": "D:\\DuAn-DoAnTotNghiep\\duan-cntt\\src\\..\\data\\snapshots\\snapshot_0001.yaml",
+    "is_current": false
+  },
+  {
+    "id": 2,
+    "timestamp": "2026-09-28 15:36:14",
+    "user": "admin",
+    "action": "Thay đổi Chính sách ACL",
+    "description": "VLAN 20 → VLAN 10: ALLOW → DENY",
+    "snapshot_file": "D:\\DuAn-DoAnTotNghiep\\duan-cntt\\src\\..\\data\\snapshots\\snapshot_0002.yaml",
+    "is_current": false
+  },
+  {
+    "id": 3,
+    "timestamp": "2026-09-28 16:54:25",
+    "user": "admin",
+    "action": "Triển khai VLAN",
+    "description": "Triển khai VLAN 40",
+    "snapshot_file": "D:\\DuAn-DoAnTotNghiep\\duan-cntt\\src\\..\\data\\snapshots\\snapshot_0003.yaml",
+    "is_current": false
+  },
+  {
+    "id": 4,
+    "timestamp": "2026-09-28 16:54:27",
+    "user": "admin",
+    "action": "Triển khai VLAN",
+    "description": "Triển khai VLAN 40",
+    "snapshot_file": "D:\\DuAn-DoAnTotNghiep\\duan-cntt\\src\\..\\data\\snapshots\\snapshot_0004.yaml",
+    "is_current": false
+  },
+  {
+    "id": 5,
+    "timestamp": "2026-09-28 16:54:31",
+    "user": "admin",
+    "action": "Triển khai VLAN",
+    "description": "Triển khai VLAN 40",
+    "snapshot_file": "D:\\DuAn-DoAnTotNghiep\\duan-cntt\\src\\..\\data\\snapshots\\snapshot_0005.yaml",
+    "is_current": false
+  },
+  {
+    "id": 6,
+    "timestamp": "2026-09-28 16:54:32",
+    "user": "admin",
+    "action": "Hủy VLAN",
+    "description": "Hủy triển khai VLAN 40",
+    "snapshot_file": null,
+    "is_current": false
+  },
+  {
+    "id": 7,
+    "timestamp": "2026-10-01 22:44:33",
+    "user": "admin",
+    "action": "Triển khai VLAN tất cả",
+    "description": "Đẩy VLAN [10, 20, 30] xuống 6 Switch",
+    "snapshot_file": "D:\\DuAn-DoAnTotNghiep\\duan-cntt\\src\\..\\data\\snapshots\\snapshot_0007.yaml",
+    "is_current": false
+  },
+  {
+    "id": 8,
+    "timestamp": "2026-10-01 22:58:05",
+    "user": "admin",
+    "action": "Cập nhật gán cổng",
+    "description": "Cập nhật 10 gán cổng-VLAN và triển khai lại",
+    "snapshot_file": "D:\\DuAn-DoAnTotNghiep\\duan-cntt\\src\\..\\data\\snapshots\\snapshot_0008.yaml",
+    "is_current": false
+  },
+  {
+    "id": 9,
+    "timestamp": "2026-10-01 23:10:01",
+    "user": "admin",
+    "action": "Cập nhật gán cổng",
+    "description": "Cập nhật 10 gán cổng-VLAN và triển khai lại",
+    "snapshot_file": "D:\\DuAn-DoAnTotNghiep\\duan-cntt\\src\\..\\data\\snapshots\\snapshot_0009.yaml",
+    "is_current": false
+  },
+  {
+    "id": 10,
+    "timestamp": "2026-10-02 18:00:14",
+    "user": "admin",
+    "action": "Triển khai VLAN tất cả",
+    "description": "Đẩy VLAN [10, 20, 30] xuống 6 Switch",
+    "snapshot_file": "D:\\DuAn-DoAnTotNghiep\\duan-cntt\\src\\..\\data\\snapshots\\snapshot_0010.yaml",
+    "is_current": false
+  },
+  {
+    "id": 11,
+    "timestamp": "2026-10-02 18:36:39",
+    "user": "admin",
+    "action": "Cập nhật gán cổng",
+    "description": "Cập nhật 9 gán cổng-VLAN và triển khai lại",
+    "snapshot_file": "D:\\DuAn-DoAnTotNghiep\\duan-cntt\\src\\..\\data\\snapshots\\snapshot_0011.yaml",
+    "is_current": false
+  },
+  {
+    "id": 12,
+    "timestamp": "2026-10-02 23:01:54",
+    "user": "admin",
+    "action": "Triển khai VLAN",
+    "description": "Triển khai VLAN 40",
+    "snapshot_file": "D:\\DuAn-DoAnTotNghiep\\duan-cntt\\src\\..\\data\\snapshots\\snapshot_0012.yaml",
+    "is_current": false
+  },
+  {
+    "id": 13,
+    "timestamp": "2026-10-02 23:02:00",
+    "user": "admin",
+    "action": "Triển khai VLAN",
+    "description": "Triển khai VLAN 50",
+    "snapshot_file": "D:\\DuAn-DoAnTotNghiep\\duan-cntt\\src\\..\\data\\snapshots\\snapshot_0013.yaml",
+    "is_current": false
+  },
+  {
+    "id": 14,
+    "timestamp": "2026-10-02 23:02:02",
+    "user": "admin",
+    "action": "Triển khai VLAN",
+    "description": "Triển khai VLAN 40",
+    "snapshot_file": "D:\\DuAn-DoAnTotNghiep\\duan-cntt\\src\\..\\data\\snapshots\\snapshot_0014.yaml",
+    "is_current": false
+  },
+  {
+    "id": 15,
+    "timestamp": "2026-10-02 23:02:04",
+    "user": "admin",
+    "action": "Triển khai VLAN",
+    "description": "Triển khai VLAN 40",
+    "snapshot_file": "D:\\DuAn-DoAnTotNghiep\\duan-cntt\\src\\..\\data\\snapshots\\snapshot_0015.yaml",
+    "is_current": false
+  },
+  {
+    "id": 16,
+    "timestamp": "2026-10-02 23:02:25",
+    "user": "admin",
+    "action": "Triển khai VLAN",
+    "description": "Triển khai VLAN 60",
+    "snapshot_file": "D:\\DuAn-DoAnTotNghiep\\duan-cntt\\src\\..\\data\\snapshots\\snapshot_0016.yaml",
+    "is_current": false
+  },
+  {
+    "id": 17,
+    "timestamp": "2026-10-02 23:02:37",
+    "user": "admin",
+    "action": "Triển khai VLAN",
+    "description": "Triển khai VLAN 60",
+    "snapshot_file": "D:\\DuAn-DoAnTotNghiep\\duan-cntt\\src\\..\\data\\snapshots\\snapshot_0017.yaml",
+    "is_current": false
+  },
+  {
+    "id": 18,
+    "timestamp": "2026-10-02 23:02:45",
+    "user": "admin",
+    "action": "Triển khai VLAN",
+    "description": "Triển khai VLAN 70",
+    "snapshot_file": "D:\\DuAn-DoAnTotNghiep\\duan-cntt\\src\\..\\data\\snapshots\\snapshot_0018.yaml",
+    "is_current": false
+  },
+  {
+    "id": 19,
+    "timestamp": "2026-10-02 23:02:51",
+    "user": "admin",
+    "action": "Triển khai VLAN",
+    "description": "Triển khai VLAN 80",
+    "snapshot_file": "D:\\DuAn-DoAnTotNghiep\\duan-cntt\\src\\..\\data\\snapshots\\snapshot_0019.yaml",
+    "is_current": false
+  },
+  {
+    "id": 20,
+    "timestamp": "2026-10-02 23:02:59",
+    "user": "admin",
+    "action": "Triển khai VLAN",
+    "description": "Triển khai VLAN 90",
+    "snapshot_file": "D:\\DuAn-DoAnTotNghiep\\duan-cntt\\src\\..\\data\\snapshots\\snapshot_0020.yaml",
+    "is_current": false
+  },
+  {
+    "id": 21,
+    "timestamp": "2026-10-02 23:07:25",
+    "user": "admin",
+    "action": "Thay đổi ACL",
+    "description": "VLAN 80→10: DENY→ALLOW",
+    "snapshot_file": "D:\\DuAn-DoAnTotNghiep\\duan-cntt\\src\\..\\data\\snapshots\\snapshot_0021.yaml",
+    "is_current": false
+  },
+  {
+    "id": 22,
+    "timestamp": "2026-10-02 23:07:40",
+    "user": "admin",
+    "action": "Cập nhật gán cổng",
+    "description": "Cập nhật 16 gán cổng-VLAN và triển khai lại",
+    "snapshot_file": "D:\\DuAn-DoAnTotNghiep\\duan-cntt\\src\\..\\data\\snapshots\\snapshot_0022.yaml",
+    "is_current": false
+  },
+  {
+    "id": 23,
+    "timestamp": "2026-10-02 23:10:27",
+    "user": "admin",
+    "action": "Triển khai ACL",
+    "description": "Đẩy 408 luật ACL xuống Controller",
+    "snapshot_file": "D:\\DuAn-DoAnTotNghiep\\duan-cntt\\src\\..\\data\\snapshots\\snapshot_0023.yaml",
+    "is_current": false
+  },
+  {
+    "id": 24,
+    "timestamp": "2026-10-02 23:17:38",
+    "user": "admin",
+    "action": "Thay đổi ACL",
+    "description": "VLAN 10→80: DENY→ALLOW",
+    "snapshot_file": "D:\\DuAn-DoAnTotNghiep\\duan-cntt\\src\\..\\data\\snapshots\\snapshot_0024.yaml",
+    "is_current": false
+  },
+  {
+    "id": 25,
+    "timestamp": "2026-10-02 23:18:51",
+    "user": "admin",
+    "action": "Triển khai ACL",
+    "description": "Đẩy 402 luật ACL xuống Controller",
+    "snapshot_file": "D:\\DuAn-DoAnTotNghiep\\duan-cntt\\src\\..\\data\\snapshots\\snapshot_0025.yaml",
+    "is_current": false
+  },
+  {
+    "id": 26,
+    "timestamp": "2026-10-02 23:28:16",
+    "user": "admin",
+    "action": "Thay đổi ACL",
+    "description": "VLAN 10→40: DENY→ALLOW",
+    "snapshot_file": "D:\\DuAn-DoAnTotNghiep\\duan-cntt\\src\\..\\data\\snapshots\\snapshot_0026.yaml",
+    "is_current": false
+  },
+  {
+    "id": 27,
+    "timestamp": "2026-10-02 23:28:16",
+    "user": "admin",
+    "action": "Thay đổi ACL",
+    "description": "VLAN 10→50: DENY→ALLOW",
+    "snapshot_file": "D:\\DuAn-DoAnTotNghiep\\duan-cntt\\src\\..\\data\\snapshots\\snapshot_0027.yaml",
+    "is_current": false
+  },
+  {
+    "id": 28,
+    "timestamp": "2026-10-02 23:28:17",
+    "user": "admin",
+    "action": "Thay đổi ACL",
+    "description": "VLAN 10→60: DENY→ALLOW",
+    "snapshot_file": "D:\\DuAn-DoAnTotNghiep\\duan-cntt\\src\\..\\data\\snapshots\\snapshot_0028.yaml",
+    "is_current": false
+  },
+  {
+    "id": 29,
+    "timestamp": "2026-10-02 23:28:17",
+    "user": "admin",
+    "action": "Thay đổi ACL",
+    "description": "VLAN 10→70: DENY→ALLOW",
+    "snapshot_file": "D:\\DuAn-DoAnTotNghiep\\duan-cntt\\src\\..\\data\\snapshots\\snapshot_0029.yaml",
+    "is_current": false
+  },
+  {
+    "id": 30,
+    "timestamp": "2026-10-02 23:29:02",
+    "user": "admin",
+    "action": "Thay đổi ACL",
+    "description": "VLAN 20→40: DENY→ALLOW",
+    "snapshot_file": "D:\\DuAn-DoAnTotNghiep\\duan-cntt\\src\\..\\data\\snapshots\\snapshot_0030.yaml",
+    "is_current": false
+  },
+  {
+    "id": 31,
+    "timestamp": "2026-10-02 23:29:40",
+    "user": "admin",
+    "action": "Thay đổi ACL",
+    "description": "VLAN 40→10: DENY→ALLOW",
+    "snapshot_file": "D:\\DuAn-DoAnTotNghiep\\duan-cntt\\src\\..\\data\\snapshots\\snapshot_0031.yaml",
+    "is_current": false
+  },
+  {
+    "id": 32,
+    "timestamp": "2026-10-02 23:29:40",
+    "user": "admin",
+    "action": "Thay đổi ACL",
+    "description": "VLAN 40→20: DENY→ALLOW",
+    "snapshot_file": "D:\\DuAn-DoAnTotNghiep\\duan-cntt\\src\\..\\data\\snapshots\\snapshot_0032.yaml",
+    "is_current": false
+  },
+  {
+    "id": 33,
+    "timestamp": "2026-10-02 23:29:41",
+    "user": "admin",
+    "action": "Thay đổi ACL",
+    "description": "VLAN 40→30: DENY→ALLOW",
+    "snapshot_file": "D:\\DuAn-DoAnTotNghiep\\duan-cntt\\src\\..\\data\\snapshots\\snapshot_0033.yaml",
+    "is_current": false
+  },
+  {
+    "id": 34,
+    "timestamp": "2026-10-02 23:29:42",
+    "user": "admin",
+    "action": "Thay đổi ACL",
+    "description": "VLAN 40→50: DENY→ALLOW",
+    "snapshot_file": "D:\\DuAn-DoAnTotNghiep\\duan-cntt\\src\\..\\data\\snapshots\\snapshot_0034.yaml",
+    "is_current": false
+  },
+  {
+    "id": 35,
+    "timestamp": "2026-10-02 23:29:43",
+    "user": "admin",
+    "action": "Thay đổi ACL",
+    "description": "VLAN 40→60: DENY→ALLOW",
+    "snapshot_file": "D:\\DuAn-DoAnTotNghiep\\duan-cntt\\src\\..\\data\\snapshots\\snapshot_0035.yaml",
+    "is_current": false
+  },
+  {
+    "id": 36,
+    "timestamp": "2026-10-02 23:29:43",
+    "user": "admin",
+    "action": "Thay đổi ACL",
+    "description": "VLAN 40→70: DENY→ALLOW",
+    "snapshot_file": "D:\\DuAn-DoAnTotNghiep\\duan-cntt\\src\\..\\data\\snapshots\\snapshot_0036.yaml",
+    "is_current": false
+  },
+  {
+    "id": 37,
+    "timestamp": "2026-10-02 23:29:44",
+    "user": "admin",
+    "action": "Thay đổi ACL",
+    "description": "VLAN 40→80: DENY→ALLOW",
+    "snapshot_file": "D:\\DuAn-DoAnTotNghiep\\duan-cntt\\src\\..\\data\\snapshots\\snapshot_0037.yaml",
+    "is_current": false
+  },
+  {
+    "id": 38,
+    "timestamp": "2026-10-02 23:29:45",
+    "user": "admin",
+    "action": "Thay đổi ACL",
+    "description": "VLAN 40→90: DENY→ALLOW",
+    "snapshot_file": "D:\\DuAn-DoAnTotNghiep\\duan-cntt\\src\\..\\data\\snapshots\\snapshot_0038.yaml",
+    "is_current": false
+  },
+  {
+    "id": 39,
+    "timestamp": "2026-10-02 23:30:10",
+    "user": "admin",
+    "action": "Thay đổi ACL",
+    "description": "VLAN 50→30: DENY→ALLOW",
+    "snapshot_file": "D:\\DuAn-DoAnTotNghiep\\duan-cntt\\src\\..\\data\\snapshots\\snapshot_0039.yaml",
+    "is_current": false
+  },
+  {
+    "id": 40,
+    "timestamp": "2026-10-02 23:31:33",
+    "user": "admin",
+    "action": "Thay đổi ACL",
+    "description": "VLAN 10→90: DENY→ALLOW",
+    "snapshot_file": "D:\\DuAn-DoAnTotNghiep\\duan-cntt\\src\\..\\data\\snapshots\\snapshot_0040.yaml",
+    "is_current": false
+  },
+  {
+    "id": 41,
+    "timestamp": "2026-10-02 23:32:14",
+    "user": "admin",
+    "action": "Thay đổi ACL",
+    "description": "VLAN 60→30: DENY→ALLOW",
+    "snapshot_file": "D:\\DuAn-DoAnTotNghiep\\duan-cntt\\src\\..\\data\\snapshots\\snapshot_0041.yaml",
+    "is_current": false
+  },
+  {
+    "id": 42,
+    "timestamp": "2026-10-02 23:32:23",
+    "user": "admin",
+    "action": "Thay đổi ACL",
+    "description": "VLAN 70→30: DENY→ALLOW",
+    "snapshot_file": "D:\\DuAn-DoAnTotNghiep\\duan-cntt\\src\\..\\data\\snapshots\\snapshot_0042.yaml",
+    "is_current": false
+  },
+  {
+    "id": 43,
+    "timestamp": "2026-10-02 23:33:40",
+    "user": "admin",
+    "action": "Thay đổi ACL",
+    "description": "VLAN 70→30: ALLOW→DENY",
+    "snapshot_file": "D:\\DuAn-DoAnTotNghiep\\duan-cntt\\src\\..\\data\\snapshots\\snapshot_0043.yaml",
+    "is_current": false
+  },
+  {
+    "id": 44,
+    "timestamp": "2026-10-02 23:33:55",
+    "user": "admin",
+    "action": "Thay đổi ACL",
+    "description": "VLAN 70→10: DENY→ALLOW",
+    "snapshot_file": "D:\\DuAn-DoAnTotNghiep\\duan-cntt\\src\\..\\data\\snapshots\\snapshot_0044.yaml",
+    "is_current": false
+  },
+  {
+    "id": 45,
+    "timestamp": "2026-10-02 23:33:58",
+    "user": "admin",
+    "action": "Thay đổi ACL",
+    "description": "VLAN 70→10: ALLOW→DENY",
+    "snapshot_file": "D:\\DuAn-DoAnTotNghiep\\duan-cntt\\src\\..\\data\\snapshots\\snapshot_0045.yaml",
+    "is_current": false
+  },
+  {
+    "id": 46,
+    "timestamp": "2026-10-02 23:34:53",
+    "user": "admin",
+    "action": "Thay đổi ACL",
+    "description": "VLAN 70→30: DENY→ALLOW",
+    "snapshot_file": "D:\\DuAn-DoAnTotNghiep\\duan-cntt\\src\\..\\data\\snapshots\\snapshot_0046.yaml",
+    "is_current": false
+  },
+  {
+    "id": 47,
+    "timestamp": "2026-10-02 23:35:04",
+    "user": "admin",
+    "action": "Thay đổi ACL",
+    "description": "VLAN 80→10: ALLOW→DENY",
+    "snapshot_file": "D:\\DuAn-DoAnTotNghiep\\duan-cntt\\src\\..\\data\\snapshots\\snapshot_0047.yaml",
+    "is_current": false
+  },
+  {
+    "id": 48,
+    "timestamp": "2026-10-02 23:35:09",
+    "user": "admin",
+    "action": "Thay đổi ACL",
+    "description": "VLAN 80→30: DENY→ALLOW",
+    "snapshot_file": "D:\\DuAn-DoAnTotNghiep\\duan-cntt\\src\\..\\data\\snapshots\\snapshot_0048.yaml",
+    "is_current": false
+  },
+  {
+    "id": 49,
+    "timestamp": "2026-10-02 23:35:37",
+    "user": "admin",
+    "action": "Thay đổi ACL",
+    "description": "VLAN 90→30: DENY→ALLOW",
+    "snapshot_file": "D:\\DuAn-DoAnTotNghiep\\duan-cntt\\src\\..\\data\\snapshots\\snapshot_0049.yaml",
+    "is_current": false
+  },
+  {
+    "id": 50,
+    "timestamp": "2026-10-02 23:37:35",
+    "user": "admin",
+    "action": "Triển khai ACL",
+    "description": "Đẩy 294 luật ACL xuống Controller",
+    "snapshot_file": "D:\\DuAn-DoAnTotNghiep\\duan-cntt\\src\\..\\data\\snapshots\\snapshot_0050.yaml",
+    "is_current": false
+  },
+  {
+    "id": 51,
+    "timestamp": "2026-10-02 23:38:11",
+    "user": "admin",
+    "action": "Thay đổi ACL",
+    "description": "VLAN 30→20: DENY→ALLOW",
+    "snapshot_file": "D:\\DuAn-DoAnTotNghiep\\duan-cntt\\src\\..\\data\\snapshots\\snapshot_0051.yaml",
+    "is_current": false
+  },
+  {
+    "id": 52,
+    "timestamp": "2026-10-02 23:38:46",
+    "user": "admin",
+    "action": "Thay đổi ACL",
+    "description": "VLAN 20→50: DENY→ALLOW",
+    "snapshot_file": "D:\\DuAn-DoAnTotNghiep\\duan-cntt\\src\\..\\data\\snapshots\\snapshot_0052.yaml",
+    "is_current": false
+  },
+  {
+    "id": 53,
+    "timestamp": "2026-10-02 23:38:48",
+    "user": "admin",
+    "action": "Thay đổi ACL",
+    "description": "VLAN 20→50: ALLOW→DENY",
+    "snapshot_file": "D:\\DuAn-DoAnTotNghiep\\duan-cntt\\src\\..\\data\\snapshots\\snapshot_0053.yaml",
+    "is_current": false
+  },
+  {
+    "id": 54,
+    "timestamp": "2026-10-02 23:38:49",
+    "user": "admin",
+    "action": "Thay đổi ACL",
+    "description": "VLAN 30→40: DENY→ALLOW",
+    "snapshot_file": "D:\\DuAn-DoAnTotNghiep\\duan-cntt\\src\\..\\data\\snapshots\\snapshot_0054.yaml",
+    "is_current": false
+  },
+  {
+    "id": 55,
+    "timestamp": "2026-10-02 23:38:50",
+    "user": "admin",
+    "action": "Thay đổi ACL",
+    "description": "VLAN 30→40: ALLOW→DENY",
+    "snapshot_file": "D:\\DuAn-DoAnTotNghiep\\duan-cntt\\src\\..\\data\\snapshots\\snapshot_0055.yaml",
+    "is_current": false
+  },
+  {
+    "id": 56,
+    "timestamp": "2026-10-02 23:39:39",
+    "user": "admin",
+    "action": "Triển khai ACL",
+    "description": "Đẩy 288 luật ACL xuống Controller",
+    "snapshot_file": "D:\\DuAn-DoAnTotNghiep\\duan-cntt\\src\\..\\data\\snapshots\\snapshot_0056.yaml",
+    "is_current": false
+  },
+  {
+    "id": 57,
+    "timestamp": "2026-10-02 23:48:15",
+    "user": "admin",
+    "action": "Thay đổi ACL",
+    "description": "VLAN 20→10: DENY→ALLOW",
+    "snapshot_file": "D:\\DuAn-DoAnTotNghiep\\duan-cntt\\src\\..\\data\\snapshots\\snapshot_0057.yaml",
+    "is_current": false
+  },
+  {
+    "id": 58,
+    "timestamp": "2026-10-02 23:48:18",
+    "user": "admin",
+    "action": "Thay đổi ACL",
+    "description": "VLAN 30→10: DENY→ALLOW",
+    "snapshot_file": "D:\\DuAn-DoAnTotNghiep\\duan-cntt\\src\\..\\data\\snapshots\\snapshot_0058.yaml",
+    "is_current": false
+  },
+  {
+    "id": 59,
+    "timestamp": "2026-10-02 23:48:20",
+    "user": "admin",
+    "action": "Thay đổi ACL",
+    "description": "VLAN 30→40: DENY→ALLOW",
+    "snapshot_file": "D:\\DuAn-DoAnTotNghiep\\duan-cntt\\src\\..\\data\\snapshots\\snapshot_0059.yaml",
+    "is_current": false
+  },
+  {
+    "id": 60,
+    "timestamp": "2026-10-02 23:48:21",
+    "user": "admin",
+    "action": "Thay đổi ACL",
+    "description": "VLAN 30→50: DENY→ALLOW",
+    "snapshot_file": "D:\\DuAn-DoAnTotNghiep\\duan-cntt\\src\\..\\data\\snapshots\\snapshot_0060.yaml",
+    "is_current": false
+  },
+  {
+    "id": 61,
+    "timestamp": "2026-10-02 23:48:21",
+    "user": "admin",
+    "action": "Thay đổi ACL",
+    "description": "VLAN 30→60: DENY→ALLOW",
+    "snapshot_file": "D:\\DuAn-DoAnTotNghiep\\duan-cntt\\src\\..\\data\\snapshots\\snapshot_0061.yaml",
+    "is_current": false
+  },
+  {
+    "id": 62,
+    "timestamp": "2026-10-02 23:48:21",
+    "user": "admin",
+    "action": "Thay đổi ACL",
+    "description": "VLAN 30→70: DENY→ALLOW",
+    "snapshot_file": "D:\\DuAn-DoAnTotNghiep\\duan-cntt\\src\\..\\data\\snapshots\\snapshot_0062.yaml",
+    "is_current": false
+  },
+  {
+    "id": 63,
+    "timestamp": "2026-10-02 23:48:22",
+    "user": "admin",
+    "action": "Thay đổi ACL",
+    "description": "VLAN 30→80: DENY→ALLOW",
+    "snapshot_file": "D:\\DuAn-DoAnTotNghiep\\duan-cntt\\src\\..\\data\\snapshots\\snapshot_0063.yaml",
+    "is_current": false
+  },
+  {
+    "id": 64,
+    "timestamp": "2026-10-02 23:48:25",
+    "user": "admin",
+    "action": "Thay đổi ACL",
+    "description": "VLAN 30→90: DENY→ALLOW",
+    "snapshot_file": "D:\\DuAn-DoAnTotNghiep\\duan-cntt\\src\\..\\data\\snapshots\\snapshot_0064.yaml",
+    "is_current": false
+  },
+  {
+    "id": 65,
+    "timestamp": "2026-10-02 23:48:53",
+    "user": "admin",
+    "action": "Thay đổi ACL",
+    "description": "VLAN 50→10: DENY→ALLOW",
+    "snapshot_file": "D:\\DuAn-DoAnTotNghiep\\duan-cntt\\src\\..\\data\\snapshots\\snapshot_0065.yaml",
+    "is_current": false
+  },
+  {
+    "id": 66,
+    "timestamp": "2026-10-02 23:49:01",
+    "user": "admin",
+    "action": "Thay đổi ACL",
+    "description": "VLAN 50→40: DENY→ALLOW",
+    "snapshot_file": "D:\\DuAn-DoAnTotNghiep\\duan-cntt\\src\\..\\data\\snapshots\\snapshot_0066.yaml",
+    "is_current": false
+  },
+  {
+    "id": 67,
+    "timestamp": "2026-10-02 23:49:16",
+    "user": "admin",
+    "action": "Thay đổi ACL",
+    "description": "VLAN 60→10: DENY→ALLOW",
+    "snapshot_file": "D:\\DuAn-DoAnTotNghiep\\duan-cntt\\src\\..\\data\\snapshots\\snapshot_0067.yaml",
+    "is_current": false
+  },
+  {
+    "id": 68,
+    "timestamp": "2026-10-02 23:49:17",
+    "user": "admin",
+    "action": "Thay đổi ACL",
+    "description": "VLAN 60→40: DENY→ALLOW",
+    "snapshot_file": "D:\\DuAn-DoAnTotNghiep\\duan-cntt\\src\\..\\data\\snapshots\\snapshot_0068.yaml",
+    "is_current": false
+  },
+  {
+    "id": 69,
+    "timestamp": "2026-10-02 23:49:21",
+    "user": "admin",
+    "action": "Thay đổi ACL",
+    "description": "VLAN 70→10: DENY→ALLOW",
+    "snapshot_file": "D:\\DuAn-DoAnTotNghiep\\duan-cntt\\src\\..\\data\\snapshots\\snapshot_0069.yaml",
+    "is_current": false
+  },
+  {
+    "id": 70,
+    "timestamp": "2026-10-02 23:49:23",
+    "user": "admin",
+    "action": "Thay đổi ACL",
+    "description": "VLAN 70→40: DENY→ALLOW",
+    "snapshot_file": "D:\\DuAn-DoAnTotNghiep\\duan-cntt\\src\\..\\data\\snapshots\\snapshot_0070.yaml",
+    "is_current": false
+  },
+  {
+    "id": 71,
+    "timestamp": "2026-10-02 23:49:28",
+    "user": "admin",
+    "action": "Thay đổi ACL",
+    "description": "VLAN 80→10: DENY→ALLOW",
+    "snapshot_file": "D:\\DuAn-DoAnTotNghiep\\duan-cntt\\src\\..\\data\\snapshots\\snapshot_0071.yaml",
+    "is_current": false
+  },
+  {
+    "id": 72,
+    "timestamp": "2026-10-02 23:49:29",
+    "user": "admin",
+    "action": "Thay đổi ACL",
+    "description": "VLAN 80→40: DENY→ALLOW",
+    "snapshot_file": "D:\\DuAn-DoAnTotNghiep\\duan-cntt\\src\\..\\data\\snapshots\\snapshot_0072.yaml",
+    "is_current": false
+  },
+  {
+    "id": 73,
+    "timestamp": "2026-10-02 23:49:35",
+    "user": "admin",
+    "action": "Thay đổi ACL",
+    "description": "VLAN 90→10: DENY→ALLOW",
+    "snapshot_file": "D:\\DuAn-DoAnTotNghiep\\duan-cntt\\src\\..\\data\\snapshots\\snapshot_0073.yaml",
+    "is_current": false
+  },
+  {
+    "id": 74,
+    "timestamp": "2026-10-02 23:49:36",
+    "user": "admin",
+    "action": "Thay đổi ACL",
+    "description": "VLAN 90→40: DENY→ALLOW",
+    "snapshot_file": "D:\\DuAn-DoAnTotNghiep\\duan-cntt\\src\\..\\data\\snapshots\\snapshot_0074.yaml",
+    "is_current": false
+  },
+  {
+    "id": 75,
+    "timestamp": "2026-10-02 23:51:58",
+    "user": "admin",
+    "action": "Triển khai ACL",
+    "description": "Đẩy 180 luật ACL xuống Controller",
+    "snapshot_file": "D:\\DuAn-DoAnTotNghiep\\duan-cntt\\src\\..\\data\\snapshots\\snapshot_0075.yaml",
+    "is_current": false
+  },
+  {
+    "id": 76,
+    "timestamp": "2026-10-03 03:22:37",
+    "user": "admin",
+    "action": "Triển khai VLAN tất cả",
+    "description": "Đẩy VLAN [10, 20, 30, 40, 50, 60, 70, 80, 90] xuống 6 Switch",
+    "snapshot_file": "D:\\DuAn-DoAnTotNghiep\\duan-cntt\\src\\..\\data\\snapshots\\snapshot_0076.yaml",
+    "is_current": false
+  },
+  {
+    "id": 77,
+    "timestamp": "2026-10-03 23:40:18",
+    "user": "admin",
+    "action": "Triển khai VLAN tất cả",
+    "description": "Đẩy VLAN [10, 20, 30, 40, 50, 60, 70, 80, 90] xuống 6 Switch",
+    "snapshot_file": "D:\\DuAn-DoAnTotNghiep\\duan-cntt\\src\\..\\data\\snapshots\\snapshot_0077.yaml",
+    "is_current": true
+  }
+]
