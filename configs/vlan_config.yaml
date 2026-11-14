@@ -7,6 +7,73 @@ switches:
   name: OVS-Dist-1
   skip_ports:
   - 3
+  trunk_port_vlans:
+    '1':
+    - 10
+    - 20
+    - 30
+    - 40
+    - 50
+    - 60
+    - 70
+    - 80
+    - 90
+    - 100
+    '2':
+    - 10
+    - 20
+    - 30
+    - 40
+    - 50
+    - 60
+    - 70
+    - 80
+    - 90
+    - 100
+    '3':
+    - 10
+    - 20
+    - 30
+    - 40
+    - 50
+    - 60
+    - 70
+    - 80
+    - 90
+    - 100
+    '4':
+    - 10
+    - 20
+    - 30
+    - 40
+    - 50
+    - 60
+    - 70
+    - 80
+    - 90
+    - 100
+    '5':
+    - 10
+    - 20
+    - 30
+    - 40
+    - 50
+    - 60
+    - 70
+    - 80
+    - 90
+    - 100
+    '6':
+    - 10
+    - 20
+    - 30
+    - 40
+    - 50
+    - 60
+    - 70
+    - 80
+    - 90
+    - 100
   trunk_ports:
   - 1
   - 2
@@ -19,6 +86,73 @@ switches:
   name: OVS-Dist-2
   skip_ports:
   - 3
+  trunk_port_vlans:
+    '1':
+    - 10
+    - 20
+    - 30
+    - 40
+    - 50
+    - 60
+    - 70
+    - 80
+    - 90
+    - 100
+    '2':
+    - 10
+    - 20
+    - 30
+    - 40
+    - 50
+    - 60
+    - 70
+    - 80
+    - 90
+    - 100
+    '3':
+    - 10
+    - 20
+    - 30
+    - 40
+    - 50
+    - 60
+    - 70
+    - 80
+    - 90
+    - 100
+    '4':
+    - 10
+    - 20
+    - 30
+    - 40
+    - 50
+    - 60
+    - 70
+    - 80
+    - 90
+    - 100
+    '5':
+    - 10
+    - 20
+    - 30
+    - 40
+    - 50
+    - 60
+    - 70
+    - 80
+    - 90
+    - 100
+    '6':
+    - 10
+    - 20
+    - 30
+    - 40
+    - 50
+    - 60
+    - 70
+    - 80
+    - 90
+    - 100
   trunk_ports:
   - 1
   - 2
@@ -27,16 +161,16 @@ switches:
   - 5
   - 6
 - access_ports:
-  - desc: PC-VLAN10-IT
+  - desc: PC-IT
     port: 3
     vlan: 10
-  - desc: PC-VLAN10-IT-2
+  - desc: PC-IT-2
     port: 4
     vlan: 10
-  - desc: Auto-detected (eth5)
+  - desc: PC-BGD
     port: 6
     vlan: 40
-  - desc: Auto-detected (eth6)
+  - desc: Phone-IT
     port: 7
     vlan: 80
   dpid: 3
@@ -45,19 +179,19 @@ switches:
   - 1
   - 2
 - access_ports:
-  - desc: PC-VLAN20-HR
+  - desc: PC-HR
     port: 3
     vlan: 20
-  - desc: PC-VLAN20-HR-2
+  - desc: PC-HR-2
     port: 4
     vlan: 20
-  - desc: Auto-detected (eth5)
+  - desc: PC-KeToan
     port: 6
     vlan: 50
-  - desc: Auto-detected (eth6)
+  - desc: PC-KinhDoanh
     port: 7
     vlan: 60
-  - desc: Auto-detected (eth7)
+  - desc: Ap-Corp
     port: 8
     vlan: 90
   dpid: 4
@@ -66,16 +200,16 @@ switches:
   - 1
   - 2
 - access_ports:
-  - desc: SERVER-VLAN30
+  - desc: SRV
     port: 3
     vlan: 30
-  - desc: SRV-VLAN30-2
+  - desc: SRV-2
     port: 4
     vlan: 30
-  - desc: Auto-detected (eth5)
+  - desc: CCTV
     port: 6
     vlan: 70
-  - desc: Auto-detected (eth6)
+  - desc: Phone-IT-2
     port: 7
     vlan: 80
   dpid: 5
@@ -93,6 +227,9 @@ switches:
   - desc: PC-VLAN30-Branch
     port: 4
     vlan: 30
+  - desc: Phone-Branch
+    port: 6
+    vlan: 80
   dpid: 6
   name: OVS-A4 (Edge Branch)
   trunk_ports:
@@ -107,3 +244,6 @@ vlans:
 - 70
 - 80
 - 90
+- 100
+- 110
+- 120

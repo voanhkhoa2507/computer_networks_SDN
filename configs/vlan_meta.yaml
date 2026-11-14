@@ -1,0 +1,130 @@
+10:
+  color: '#3b82f6'
+  gateway: 10.0.10.254
+  icon: fa-laptop-code
+  name: Phòng IT
+  priority: normal
+  site: hq
+  subnet: 10.0.10.0/24
+20:
+  color: '#10b981'
+  gateway: 10.0.20.254
+  icon: fa-users
+  name: Phòng HR
+  priority: normal
+  site: hq
+  subnet: 10.0.20.0/24
+30:
+  color: '#8b5cf6'
+  gateway: 10.0.30.254
+  icon: fa-server
+  name: Server Farm
+  priority: high
+  site: hq
+  subnet: 10.0.30.0/24
+40:
+  color: '#f59e0b'
+  gateway: 10.0.40.254
+  icon: fa-user-tie
+  name: Ban Giám Đốc
+  priority: high
+  site: hq
+  subnet: 10.0.40.0/24
+50:
+  color: '#059669'
+  gateway: 10.0.50.254
+  icon: fa-calculator
+  name: Kế Toán
+  priority: normal
+  site: hq
+  subnet: 10.0.50.0/24
+60:
+  color: '#ea580c'
+  gateway: 10.0.60.254
+  icon: fa-chart-line
+  name: Kinh Doanh
+  priority: normal
+  site: hq
+  subnet: 10.0.60.0/24
+70:
+  color: '#dc2626'
+  gateway: 10.0.70.254
+  icon: fa-video
+  name: Camera CCTV
+  priority: low
+  site: hq
+  subnet: 10.0.70.0/24
+80:
+  color: '#06b6d4'
+  gateway: 10.0.80.254
+  icon: fa-phone
+  name: VoIP
+  priority: critical
+  site: hq
+  subnet: 10.0.80.0/24
+90:
+  color: '#6366f1'
+  gateway: 10.0.90.254
+  icon: fa-wifi
+  name: WiFi Nội Bộ
+  priority: low
+  site: hq
+  subnet: 10.0.90.0/24
+100:
+  color: '#64748b'
+  gateway: 10.0.100.254
+  icon: fa-wifi
+  name: Guest WiFi
+  priority: low
+  site: hq
+  subnet: 10.0.100.0/24
+branch_10:
+  color: '#3b82f6'
+  gateway: 10.1.10.254
+  icon: fa-laptop-code
+  name: IT Branch
+  priority: normal
+  site: branch
+  subnet: 10.1.10.0/24
+branch_20:
+  color: '#10b981'
+  gateway: 10.1.20.254
+  icon: fa-users
+  name: HR Branch
+  priority: normal
+  site: branch
+  subnet: 10.1.20.0/24
+branch_30:
+  color: '#8b5cf6'
+  gateway: 10.1.30.254
+  icon: fa-server
+  name: Server Branch
+  priority: high
+  site: branch
+  subnet: 10.1.30.0/24
+branch_80:
+  color: '#06b6d4'
+  gateway: 10.1.80.254
+  icon: fa-phone
+  name: VoIP Branch
+  priority: critical
+  site: branch
+  subnet: 10.1.80.0/24
+hq_110: &id001
+  color: '#334155'
+  gateway: 10.0.110.254
+  icon: fa-network-wired
+  name: Test
+  priority: normal
+  site: hq
+  subnet: 10.0.110.0/24
+110: *id001
+hq_120: &id002
+  color: '#334155'
+  gateway: 10.0.120.254
+  icon: fa-network-wired
+  name: test
+  priority: normal
+  site: hq
+  subnet: 10.0.120.0/24
+120: *id002

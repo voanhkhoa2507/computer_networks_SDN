@@ -1,0 +1,251 @@
+{
+  "last_update": "2026-11-14 20:02:44",
+  "tunnels": {
+    "tun-mpls": {
+      "name": "tun-mpls",
+      "color": "mpls",
+      "latency_ms": 0.644,
+      "loss_pct": 0.0,
+      "status": "UP"
+    },
+    "tun-inet": {
+      "name": "tun-inet",
+      "color": "public-internet",
+      "latency_ms": 0.577,
+      "loss_pct": 0.0,
+      "status": "UP"
+    }
+  },
+  "subnets": [
+    {
+      "site": "hq",
+      "site_name": "HQ (Trụ sở)",
+      "vlan": 10,
+      "name": "IT",
+      "prefix": "10.0.10.0/24",
+      "priority": "normal",
+      "max_latency_ms": 150.0,
+      "max_loss_pct": 3.0,
+      "violation_limit": 3,
+      "current_tunnel": "tun-mpls",
+      "status": "PRIMARY"
+    },
+    {
+      "site": "hq",
+      "site_name": "HQ (Trụ sở)",
+      "vlan": 20,
+      "name": "HR",
+      "prefix": "10.0.20.0/24",
+      "priority": "normal",
+      "max_latency_ms": 150.0,
+      "max_loss_pct": 3.0,
+      "violation_limit": 3,
+      "current_tunnel": "tun-mpls",
+      "status": "PRIMARY"
+    },
+    {
+      "site": "hq",
+      "site_name": "HQ (Trụ sở)",
+      "vlan": 30,
+      "name": "Server Farm",
+      "prefix": "10.0.30.0/24",
+      "priority": "high",
+      "max_latency_ms": 80.0,
+      "max_loss_pct": 2.0,
+      "violation_limit": 3,
+      "current_tunnel": "tun-mpls",
+      "status": "PRIMARY"
+    },
+    {
+      "site": "hq",
+      "site_name": "HQ (Trụ sở)",
+      "vlan": 40,
+      "name": "Ban Giam Doc",
+      "prefix": "10.0.40.0/24",
+      "priority": "high",
+      "max_latency_ms": 80.0,
+      "max_loss_pct": 2.0,
+      "violation_limit": 3,
+      "current_tunnel": "tun-mpls",
+      "status": "PRIMARY"
+    },
+    {
+      "site": "hq",
+      "site_name": "HQ (Trụ sở)",
+      "vlan": 50,
+      "name": "Ke Toan",
+      "prefix": "10.0.50.0/24",
+      "priority": "normal",
+      "max_latency_ms": 150.0,
+      "max_loss_pct": 3.0,
+      "violation_limit": 3,
+      "current_tunnel": "tun-mpls",
+      "status": "PRIMARY"
+    },
+    {
+      "site": "hq",
+      "site_name": "HQ (Trụ sở)",
+      "vlan": 60,
+      "name": "Kinh Doanh",
+      "prefix": "10.0.60.0/24",
+      "priority": "normal",
+      "max_latency_ms": 150.0,
+      "max_loss_pct": 3.0,
+      "violation_limit": 3,
+      "current_tunnel": "tun-mpls",
+      "status": "PRIMARY"
+    },
+    {
+      "site": "hq",
+      "site_name": "HQ (Trụ sở)",
+      "vlan": 70,
+      "name": "Camera CCTV",
+      "prefix": "10.0.70.0/24",
+      "priority": "low",
+      "max_latency_ms": 300.0,
+      "max_loss_pct": 10.0,
+      "violation_limit": 5,
+      "current_tunnel": "tun-mpls",
+      "status": "PRIMARY"
+    },
+    {
+      "site": "hq",
+      "site_name": "HQ (Trụ sở)",
+      "vlan": 80,
+      "name": "VoIP",
+      "prefix": "10.0.80.0/24",
+      "priority": "critical",
+      "max_latency_ms": 20.0,
+      "max_loss_pct": 1.0,
+      "violation_limit": 2,
+      "current_tunnel": "tun-mpls",
+      "status": "PRIMARY"
+    },
+    {
+      "site": "hq",
+      "site_name": "HQ (Trụ sở)",
+      "vlan": 90,
+      "name": "WiFi Noi Bo",
+      "prefix": "10.0.90.0/24",
+      "priority": "low",
+      "max_latency_ms": 300.0,
+      "max_loss_pct": 10.0,
+      "violation_limit": 5,
+      "current_tunnel": "tun-mpls",
+      "status": "PRIMARY"
+    },
+    {
+      "site": "hq",
+      "site_name": "HQ (Trụ sở)",
+      "vlan": 100,
+      "name": "Guest WiFi",
+      "prefix": "10.0.100.0/24",
+      "priority": "low",
+      "max_latency_ms": 300.0,
+      "max_loss_pct": 10.0,
+      "violation_limit": 5,
+      "current_tunnel": "tun-mpls",
+      "status": "PRIMARY"
+    },
+    {
+      "site": "hq",
+      "site_name": "HQ (Trụ sở)",
+      "vlan": 110,
+      "name": "Test",
+      "prefix": "10.0.110.0/24",
+      "priority": "normal",
+      "max_latency_ms": 150.0,
+      "max_loss_pct": 3.0,
+      "violation_limit": 3,
+      "current_tunnel": "tun-mpls",
+      "status": "PRIMARY"
+    },
+    {
+      "site": "hq",
+      "site_name": "HQ (Trụ sở)",
+      "vlan": 120,
+      "name": "test",
+      "prefix": "10.0.120.0/24",
+      "priority": "normal",
+      "max_latency_ms": 150.0,
+      "max_loss_pct": 3.0,
+      "violation_limit": 3,
+      "current_tunnel": "tun-mpls",
+      "status": "PRIMARY"
+    },
+    {
+      "site": "branch",
+      "site_name": "Chi nhánh (Branch)",
+      "vlan": 10,
+      "name": "IT Branch",
+      "prefix": "10.1.10.0/24",
+      "priority": "normal",
+      "max_latency_ms": 150.0,
+      "max_loss_pct": 3.0,
+      "violation_limit": 3,
+      "current_tunnel": "tun-mpls",
+      "status": "PRIMARY"
+    },
+    {
+      "site": "branch",
+      "site_name": "Chi nhánh (Branch)",
+      "vlan": 20,
+      "name": "HR Branch",
+      "prefix": "10.1.20.0/24",
+      "priority": "normal",
+      "max_latency_ms": 150.0,
+      "max_loss_pct": 3.0,
+      "violation_limit": 3,
+      "current_tunnel": "tun-mpls",
+      "status": "PRIMARY"
+    },
+    {
+      "site": "branch",
+      "site_name": "Chi nhánh (Branch)",
+      "vlan": 30,
+      "name": "Server Branch",
+      "prefix": "10.1.30.0/24",
+      "priority": "high",
+      "max_latency_ms": 80.0,
+      "max_loss_pct": 2.0,
+      "violation_limit": 3,
+      "current_tunnel": "tun-mpls",
+      "status": "PRIMARY"
+    },
+    {
+      "site": "branch",
+      "site_name": "Chi nhánh (Branch)",
+      "vlan": 80,
+      "name": "VoIP Branch",
+      "prefix": "10.1.80.0/24",
+      "priority": "critical",
+      "max_latency_ms": 55.0,
+      "max_loss_pct": 1.5,
+      "violation_limit": 2,
+      "current_tunnel": "tun-mpls",
+      "status": "PRIMARY"
+    }
+  ],
+  "events": [
+    {
+      "time": "15:28:25",
+      "type": "RECOVERY",
+      "message": "SLA Restored: BR hồi phục [VoIP] & HQ1 hồi phục [VoIP Branch] về MPLS PRIMARY"
+    },
+    {
+      "time": "15:23:54",
+      "type": "FAILOVER",
+      "message": "SLA Violated: BR chuyển [VoIP] & HQ1 chuyển [VoIP Branch] sang INTERNET"
+    },
+    {
+      "time": "15:20:10",
+      "type": "INITIAL_ROUTE",
+      "message": "Đã phân phối toàn bộ Overlay Route qua Primary Tunnel (Active/Backup)"
+    },
+    {
+      "time": "15:18:55",
+      "type": "INITIAL_ROUTE",
+      "message": "Đã phân phối toàn bộ Overlay Route qua Primary Tunnel (Active/Backup)"
+    }
+  ]
+}

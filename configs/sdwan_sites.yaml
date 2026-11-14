@@ -1,0 +1,123 @@
+sites:
+  branch:
+    edges:
+    - edge_id: br-edge
+      mgmt_ip: 172.16.1.145
+      transports:
+      - color: mpls
+        gateway: 172.30.2.1
+        wan_ip: 172.30.2.2
+      - color: public-internet
+        gateway: 192.168.2.1
+        wan_ip: 192.168.2.2
+      tunnels:
+      - color: mpls
+        local_wan_ip: 172.30.2.2
+        name: tun-mpls
+        overlay_ip: 10.100.1.2/30
+        remote_wan_ip: 172.30.1.2
+      - color: public-internet
+        local_wan_ip: 192.168.2.2
+        name: tun-inet
+        overlay_ip: 10.100.2.2/30
+        remote_wan_ip: 192.168.1.2
+    lan_subnets:
+    - name: IT Branch
+      prefix: 10.1.10.0/24
+      priority: normal
+      vlan: 10
+    - name: HR Branch
+      prefix: 10.1.20.0/24
+      priority: normal
+      vlan: 20
+    - name: Server Branch
+      prefix: 10.1.30.0/24
+      priority: high
+      vlan: 30
+    - max_latency_ms: 55.0
+      max_loss_pct: 1.5
+      name: VoIP Branch
+      prefix: 10.1.80.0/24
+      priority: critical
+      violation_limit: 2
+      vlan: 80
+    name: Chi nhánh (Branch)
+  hq:
+    edges:
+    - edge_id: hq-edge-1
+      mgmt_ip: 172.16.1.144
+      transports:
+      - color: mpls
+        gateway: 172.30.1.1
+        wan_ip: 172.30.1.2
+      tunnels:
+      - color: mpls
+        local_wan_ip: 172.30.1.2
+        name: tun-mpls
+        overlay_ip: 10.100.1.1/30
+        remote_wan_ip: 172.30.2.2
+    - edge_id: hq-edge-2
+      mgmt_ip: 172.16.1.146
+      transports:
+      - color: public-internet
+        gateway: 192.168.1.1
+        wan_ip: 192.168.1.2
+      tunnels:
+      - color: public-internet
+        local_wan_ip: 192.168.1.2
+        name: tun-inet
+        overlay_ip: 10.100.2.1/30
+        remote_wan_ip: 192.168.2.2
+    lan_subnets:
+    - name: IT
+      prefix: 10.0.10.0/24
+      priority: normal
+      vlan: 10
+    - name: HR
+      prefix: 10.0.20.0/24
+      priority: normal
+      vlan: 20
+    - name: Server Farm
+      prefix: 10.0.30.0/24
+      priority: high
+      vlan: 30
+    - name: Ban Giam Doc
+      prefix: 10.0.40.0/24
+      priority: high
+      vlan: 40
+    - name: Ke Toan
+      prefix: 10.0.50.0/24
+      priority: normal
+      vlan: 50
+    - name: Kinh Doanh
+      prefix: 10.0.60.0/24
+      priority: normal
+      vlan: 60
+    - name: Camera CCTV
+      prefix: 10.0.70.0/24
+      priority: low
+      vlan: 70
+    - max_latency_ms: 20.0
+      max_loss_pct: 1.0
+      name: VoIP
+      prefix: 10.0.80.0/24
+      priority: critical
+      violation_limit: 2
+      vlan: 80
+    - name: WiFi Noi Bo
+      prefix: 10.0.90.0/24
+      priority: low
+      vlan: 90
+    - name: Guest WiFi
+      prefix: 10.0.100.0/24
+      priority: low
+      vlan: 100
+    - name: Test
+      prefix: 10.0.110.0/24
+      priority: normal
+      vlan: 110
+    - name: test
+      prefix: 10.0.120.0/24
+      priority: normal
+      vlan: 120
+    name: Trụ sở chính (HQ)

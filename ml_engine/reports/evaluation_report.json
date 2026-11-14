@@ -1,0 +1,75 @@
+{
+  "metrics": {
+    "Random Forest": {
+      "Accuracy": 0.9987,
+      "Precision": 0.9962,
+      "Recall": 1.0,
+      "F1_Score": 0.9981,
+      "ROC_AUC": 1.0,
+      "Train_Time_s": 0.187,
+      "Inference_Latency_ms": 1.874,
+      "Confusion_Matrix": [
+        [
+          487,
+          1
+        ],
+        [
+          0,
+          262
+        ]
+      ]
+    },
+    "XGBoost": {
+      "Accuracy": 0.9987,
+      "Precision": 0.9962,
+      "Recall": 1.0,
+      "F1_Score": 0.9981,
+      "ROC_AUC": 1.0,
+      "Train_Time_s": 0.142,
+      "Inference_Latency_ms": 0.091,
+      "Confusion_Matrix": [
+        [
+          487,
+          1
+        ],
+        [
+          0,
+          262
+        ]
+      ]
+    }
+  },
+  "feature_importance": [
+    {
+      "Feature": "delay",
+      "RF_Importance": 0.3002,
+      "XGB_Importance": 0.4851999878883362
+    },
+    {
+      "Feature": "delay_growth",
+      "RF_Importance": 0.3093,
+      "XGB_Importance": 0.43059998750686646
+    },
+    {
+      "Feature": "packet_loss",
+      "RF_Importance": 0.2313,
+      "XGB_Importance": 0.05090000107884407
+    },
+    {
+      "Feature": "jitter",
+      "RF_Importance": 0.1102,
+      "XGB_Importance": 0.014000000432133675
+    },
+    {
+      "Feature": "bandwidth_growth",
+      "RF_Importance": 0.0061,
+      "XGB_Importance": 0.010300000198185444
+    },
+    {
+      "Feature": "utilization",
+      "RF_Importance": 0.0428,
+      "XGB_Importance": 0.008999999612569809
+    }
+  ],
+  "selected_model": "XGBoost"
+}
