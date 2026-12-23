@@ -1,0 +1,97 @@
+{
+  "model_name": "Random Forest",
+  "version": "2.0-scientific-complete",
+  "created_at": "2026-11-14 21:18:19",
+  "features": [
+    "throughput_kbps",
+    "utilization",
+    "delay",
+    "jitter",
+    "packet_loss",
+    "queue_drops",
+    "queue_overlimits",
+    "backlog_bytes",
+    "delta_util",
+    "delta_delay",
+    "delay_accel",
+    "rolling_util_3"
+  ],
+  "decision_threshold": 0.4,
+  "prediction_horizon_sec": 15,
+  "sampling_interval_sec": 3.0,
+  "metrics_test": {
+    "accuracy": 0.9432,
+    "precision": 0.8611,
+    "recall": 1.0,
+    "f1": 0.9254,
+    "roc_auc": 0.9813,
+    "pr_auc": 0.9629,
+    "confusion_matrix": [
+      [
+        52,
+        5
+      ],
+      [
+        0,
+        31
+      ]
+    ],
+    "latency_ms": 0.0594,
+    "decision_threshold": 0.4,
+    "lead_time_sec": 30.0,
+    "degradation_fpr": 0.0,
+    "feature_importance": [
+      [
+        "utilization",
+        0.2024
+      ],
+      [
+        "delay",
+        0.1625
+      ],
+      [
+        "rolling_util_3",
+        0.1388
+      ],
+      [
+        "queue_overlimits",
+        0.1348
+      ],
+      [
+        "throughput_kbps",
+        0.1006
+      ],
+      [
+        "backlog_bytes",
+        0.0867
+      ],
+      [
+        "delta_delay",
+        0.0529
+      ],
+      [
+        "jitter",
+        0.0359
+      ],
+      [
+        "delay_accel",
+        0.0293
+      ],
+      [
+        "delta_util",
+        0.028
+      ],
+      [
+        "queue_drops",
+        0.0277
+      ],
+      [
+        "packet_loss",
+        0.0005
+      ]
+    ]
+  },
+  "training_samples": 173,
+  "validation_samples": 63,
+  "test_samples": 88
+}

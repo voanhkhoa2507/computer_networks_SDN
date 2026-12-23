@@ -81,7 +81,7 @@
             border-bottom: 1px solid var(--border-color);
             background: var(--bg-surface);
         }
-        .sidebar-logo i { color: var(--accent); font-size: 18px; }
+        .sidebar-logo i { color: #64748B; font-size: 18px; }
         .sidebar-logo span {
             font-weight: 700;
             font-size: 14px;
@@ -122,7 +122,7 @@
             padding-left: 9px;
         }
         .sidebar-item i { width: 16px; text-align: center; font-size: 13px; color: #64748B; }
-        .sidebar-item.active i { color: var(--accent); }
+        .sidebar-item.active i { color: #475569; }
         .sidebar-badge {
             margin-left: auto;
             border-radius: 4px;
@@ -521,6 +521,27 @@
             z-index: 20;
         }
         .net-node.dragging { cursor: grabbing; z-index: 30; box-shadow: 0 8px 20px rgba(0,0,0,0.12); }
+        .net-node.node-vlan-card {
+            padding: 4px 8px;
+            gap: 6px;
+            max-width: 114px;
+        }
+        .net-node.node-vlan-card .net-node-icon {
+            width: 22px;
+            height: 22px;
+            font-size: 11px;
+        }
+        .net-node.node-vlan-card .net-node-label {
+            font-size: 11px;
+            max-width: 78px;
+        }
+        .net-node.node-vlan-card .net-node-meta span {
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            max-width: 78px;
+            display: inline-block;
+        }
         .net-node-icon {
             width: 28px;
             height: 28px;
@@ -531,9 +552,9 @@
             font-size: 13px;
             flex-shrink: 0;
         }
-        .node-router      { background: #FEF3C7; color: #B45309; }
+        .node-router      { background: #F1F5F9; color: #475569; }
         .node-switch-dist { background: #F1F5F9; color: #334155; }
-        .node-switch-acc  { background: #ECFDF5; color: #047857; }
+        .node-switch-acc  { background: #F1F5F9; color: #475569; }
         .node-switch-off  { background: #FEF2F2; color: #B91C1C; }
         .node-host        { background: #F8FAFC; color: #475569; border: 1px solid var(--border-color); }
         .node-cloud       { background: #F1F5F9; color: #475569; }
@@ -663,6 +684,201 @@
         .page.active { display: block; }
         code, .font-mono { font-family: var(--font-mono); }
         .coming-soon { opacity: 0.5; pointer-events: none; }
+    
+        /* ═══ MERAKI ENTERPRISE & PHASE 3 STYLES ═══ */
+        .meraki-switch-faceplate {
+            background: #F8FAFC;
+            border: 2px solid #CBD5E1;
+            border-radius: 8px;
+            padding: 16px 20px;
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.04);
+            display: inline-block;
+            width: 100%;
+        }
+        .meraki-port-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            overflow-x: auto;
+            padding: 8px 0;
+        }
+        .meraki-port-row {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+        .meraki-port-box {
+            width: 46px;
+            height: 50px;
+            background: #FFFFFF;
+            border: 1.5px solid #94A3B8;
+            border-radius: 4px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+            padding: 4px 2px;
+            font-size: 11px;
+            font-weight: 600;
+            color: #334155;
+            cursor: pointer;
+            position: relative;
+            transition: all 0.15s ease;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.04);
+        }
+        .meraki-port-box:hover {
+            border-color: #2563EB;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(37,99,235,0.2);
+            z-index: 10;
+        }
+        .meraki-port-box.port-up {
+            border-color: #10B981;
+            background: #F0FDF4;
+        }
+        .meraki-port-box.port-up .port-led {
+            background: #10B981;
+            box-shadow: 0 0 5px #10B981;
+        }
+        .meraki-port-box.port-down {
+            border-color: #CBD5E1;
+            background: #F8FAFC;
+            color: #64748B;
+        }
+        .meraki-port-box.port-down .port-led {
+            background: #94A3B8;
+        }
+        .meraki-port-box.port-disabled {
+            border-color: #E2E8F0;
+            background: #F1F5F9;
+            color: #94A3B8;
+            opacity: 0.6;
+        }
+        .meraki-port-box.port-uplink {
+            border-color: #2563EB;
+        }
+        .port-led {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            margin-bottom: 2px;
+        }
+        .port-num {
+            font-size: 11px;
+            font-weight: 700;
+            line-height: 1;
+        }
+        .port-uplink-arrow {
+            font-size: 10px;
+            color: #64748B;
+            line-height: 1;
+        }
+        .port-vlan-badge {
+            font-size: 9px;
+            background: #E2E8F0;
+            border-radius: 2px;
+            padding: 0 3px;
+            color: #475569;
+            max-width: 42px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        /* Meraki Hover Tooltip */
+        .meraki-popover {
+            position: absolute;
+            bottom: 58px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #FFFFFF;
+            border: 1px solid #CBD5E1;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.18);
+            border-radius: 6px;
+            padding: 10px 14px;
+            width: 220px;
+            font-size: 12px;
+            z-index: 1050;
+            pointer-events: none;
+            display: none;
+            text-align: left;
+        }
+        .meraki-port-box:hover .meraki-popover {
+            display: block;
+        }
+        .meraki-popover h6 {
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 6px;
+            color: #0F172A;
+            border-bottom: 1px solid #E2E8F0;
+            padding-bottom: 4px;
+        }
+        .meraki-popover-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 3px;
+        }
+        .meraki-popover-row span.label {
+            color: #64748B;
+            font-size: 11px;
+        }
+        .meraki-popover-row span.val {
+            font-weight: 600;
+            color: #1E293B;
+            font-size: 11px;
+        }
+
+        /* Cisco Meraki Uplink Card */
+        .meraki-uplink-card {
+            background: #FFFFFF;
+            border: 1px solid #E2E8F0;
+            border-radius: 6px;
+            padding: 18px;
+            transition: all 0.15s ease;
+        }
+        .meraki-uplink-card:hover {
+            box-shadow: 0 4px 14px rgba(0,0,0,0.06);
+            border-color: #CBD5E1;
+        }
+
+        /* 30s Countdown Alert */
+        .incident-alert-box {
+            background: #FDE68A;
+            border: 1px solid #F59E0B;
+            border-radius: 8px;
+            padding: 14px 18px;
+            box-shadow: 0 2px 8px rgba(217,119,6,0.14);
+            margin-bottom: 16px;
+        }
+        .countdown-bar-container {
+            height: 6px;
+            background: #FCD34D;
+            border-radius: 3px;
+            overflow: hidden;
+            margin-top: 8px;
+        }
+        .countdown-bar-fill {
+            height: 100%;
+            background: #B45309;
+            transition: width 1s linear;
+        }
+        .candidate-card {
+            background: #FFFFFF;
+            border: 1px solid #E2E8F0;
+            border-radius: 8px;
+            padding: 16px;
+            transition: all 0.2s ease;
+        }
+        .candidate-card:hover {
+            border-color: #3B82F6;
+            box-shadow: 0 4px 12px rgba(59,130,246,0.12);
+        }
+        .candidate-card.recommended {
+            border: 2px solid #2563EB;
+            background: #F8FAFC;
+        }
+
     </style>
 </head>
 <body>
@@ -693,12 +909,16 @@
         <i class="fas fa-shield-halved"></i> Chính sách ACL
     </a>
     <a class="sidebar-item" onclick="showPage('sdwan')" href="#">
-        <i class="fas fa-cloud"></i> SD-WAN vSmart
-        <span class="sidebar-badge ok" id="sdwanSidebarBadge">Live</span>
+        <i class="fas fa-cloud"></i> SD-WAN
     </a>
-    <a class="sidebar-item coming-soon" href="#">
-        <i class="fas fa-robot"></i> AI / Intent
-        <span class="sidebar-badge soon">Sắp có</span>
+    <a class="sidebar-item" onclick="showPage('intent')" href="#" id="sidebarIntentItem">
+        <i class="fas fa-brain"></i> AI Decision Engine
+    </a>
+    <a class="sidebar-item" onclick="showPage('meraki-switch')" href="#" id="sidebarMerakiSwitchItem">
+        <i class="fas fa-network-wired"></i> Quản lý Cổng Switch
+    </a>
+    <a class="sidebar-item" onclick="showPage('meraki-sdwan')" href="#" id="sidebarMerakiSdwanItem">
+        <i class="fas fa-satellite-dish"></i> SD-WAN Uplinks
     </a>
 
     <div class="sidebar-section">Hệ thống</div>
@@ -725,12 +945,34 @@
 ════════════════════════════════════════════ -->
 <div class="main-wrapper">
     <div class="topbar">
-        <div class="topbar-title" id="pageTitle">
-            <i class="fas fa-server text-muted me-1"></i> Topology Switches
+        <div class="d-flex align-items-center gap-3">
+            <div class="topbar-title" id="pageTitle">
+                <i class="fas fa-server text-muted me-1"></i> Topology Switches
+            </div>
+
+            <!-- Dropdown chọn Site / Chi nhánh (Multi-Site) -->
+            <div class="dropdown" id="merakiSiteDropdown" style="display:none;">
+                <button class="btn btn-sm btn-outline-secondary dropdown-toggle d-flex align-items-center gap-2" type="button" data-bs-toggle="dropdown" aria-expanded="false" style="font-weight:600; font-size:12px; border-color:#CBD5E1; background:#FFFFFF;">
+                    <span class="dot dot-green" id="currentSiteDot"></span>
+                    <span id="currentSiteNameDisplay">Trụ sở chính (HQ)</span>
+                </button>
+                <div class="dropdown-menu shadow p-2" style="min-width: 290px; border-radius: 8px; border-color: #E2E8F0;">
+                    <div class="px-2 py-1 mb-2 border-bottom">
+                        <div class="input-group input-group-sm">
+                            <span class="input-group-text bg-white border-end-0 text-muted"><i class="fas fa-search"></i></span>
+                            <input type="text" class="form-control border-start-0" id="siteSearchInput" placeholder="Tìm kiếm mạng / site..." onkeyup="filterSiteDropdownList()">
+                        </div>
+                    </div>
+                    <div id="siteDropdownList" style="max-height: 240px; overflow-y: auto;">
+                        <!-- Dynamically filled by loadSitesSelector() -->
+                    </div>
+                </div>
+            </div>
         </div>
         <div class="topbar-right">
             <div class="controller-status" id="controllerStatus">
-                <span class="dot dot-red" id="statusDot"></span> Đang kiểm tra...
+                <span class="dot dot-red" id="statusDot"></span>
+                <span id="controllerStatusText">Đang kiểm tra...</span>
             </div>
             <div class="telemetry-indicator" id="telemetryBadge">
                 <div class="pulse"></div>
@@ -740,6 +982,48 @@
     </div>
 
     <div class="page-content">
+
+        <!-- ═════════════════════════════════════════════════════════
+             GLOBAL NETWORK OVERVIEW WIDGET (Chỉ hiện ở tab cần thiết)
+        ═════════════════════════════════════════════════════════ -->
+        <div class="card-enterprise mb-4" id="globalOverviewCard" style="display:none;">
+            <div class="card-enterprise-header d-flex align-items-center justify-content-between py-2">
+                <div class="d-flex align-items-center gap-2">
+                    <i class="fas fa-globe text-secondary"></i>
+                    <strong style="font-size:13px">Network Overview</strong>
+                </div>
+                <div class="d-flex align-items-center gap-2">
+                    <span class="text-muted small" id="overviewHealthBadge">SD-WAN Health: 100%</span>
+                    <button class="btn btn-sm btn-link text-muted p-0 text-decoration-none" onclick="toggleOverviewDetails()">
+                        <i class="fas fa-chevron-down" id="overviewToggleIcon"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="p-3">
+                <div class="row text-center g-2 mb-3">
+                    <div class="col-4 border-end">
+                        <div class="text-primary font-mono fw-bold" style="font-size:26px" id="overviewTotalSites">--</div>
+                        <div class="text-muted small text-uppercase fw-semibold" style="letter-spacing:0.5px">Sites</div>
+                    </div>
+                    <div class="col-4 border-end">
+                        <div class="text-primary font-mono fw-bold" style="font-size:26px" id="overviewTotalSwitches">--</div>
+                        <div class="text-muted small text-uppercase fw-semibold" style="letter-spacing:0.5px">Switches</div>
+                    </div>
+                    <div class="col-4">
+                        <div class="text-primary font-mono fw-bold" style="font-size:26px" id="overviewTotalWans">--</div>
+                        <div class="text-muted small text-uppercase fw-semibold" style="letter-spacing:0.5px">WAN links</div>
+                    </div>
+                </div>
+
+                <div id="overviewSitesContainer">
+                    <div class="fw-semibold text-secondary small mb-2"><i class="fas fa-network-wired me-1"></i> Danh sách Chi nhánh &amp; Cơ sở hạ tầng:</div>
+                    <div id="overviewSitesList" class="d-flex flex-column gap-2">
+                        <!-- Dynamically filled with site cards -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
 
         <!-- ══════════════════════════════════════
              PAGE 1: TOPOLOGY SWITCHES
@@ -775,7 +1059,7 @@
 
             <div class="action-bar d-flex flex-wrap align-items-center justify-content-between gap-3">
                 <div class="d-flex align-items-center gap-2">
-                    <span class="fw-semibold text-dark fs-6"><i class="fas fa-server text-muted me-1"></i>Danh sách thiết bị chuyển mạch (Switch Inventory)</span>
+                    <span class="fw-semibold text-dark fs-6"><i class="fas fa-server text-muted me-1"></i>Danh sách</span>
                     <span class="badge bg-light text-primary border" id="switchSiteBadge">Tất cả khu vực</span>
                     <span class="text-muted small" id="switchCountText"></span>
                 </div>
@@ -810,10 +1094,10 @@
             <div class="action-bar">
                 <div class="d-flex align-items-center flex-wrap gap-2">
                     <span class="fw-semibold text-dark"><i class="fas fa-project-diagram text-muted me-1"></i>Sơ đồ Topology Mạng (Dual-WAN &amp; SD-WAN Overlay)</span>
-                    <span id="diagramSyncStatus" class="badge-status badge-status-success">
+                    <span id="diagramSyncStatus" class="badge-neutral">
                         <i class="fas fa-spinner fa-spin me-1"></i>Đang kiểm tra...
                     </span>
-                    <span class="text-muted small d-none d-md-inline">• Chu kỳ cập nhật: 15s</span>
+                    <span class="text-muted small d-none d-md-inline"></span>
                 </div>
                 <div class="d-flex flex-wrap gap-2 align-items-center">
                     <!-- Topology View Mode Toggle -->
@@ -851,7 +1135,6 @@
                 <div class="d-flex align-items-center gap-3 flex-wrap">
                     <div class="d-flex align-items-center gap-1"><span style="display:inline-block;width:18px;height:2px;background:#94A3B8"></span><span class="text-secondary font-mono">Underlay Link</span></div>
                     <div class="d-flex align-items-center gap-1"><span style="display:inline-block;width:18px;height:2px;border-top:2px dashed #059669"></span><span class="text-secondary font-mono">GRE Overlay Tunnel</span></div>
-                    <span class="badge-status badge-status-success"><i class="fas fa-check me-1"></i>Rules OK</span>
                     <span class="badge-status badge-status-warning"><i class="fas fa-exclamation-triangle me-1"></i>Chưa nạp</span>
                 </div>
             </div>
@@ -926,7 +1209,7 @@
                     <div class="d-flex align-items-center gap-2">
                         <div class="input-group input-group-sm" style="width: auto;">
                             <span class="input-group-text bg-white border-end-0 text-muted small py-1">
-                                <i class="fas fa-location-dot text-primary me-1"></i>Địa điểm:
+                                <i class="fas fa-location-dot text-secondary me-1"></i>Địa điểm:
                             </span>
                             <select id="vlanSiteFilter" class="form-select form-select-sm border-start-0 fw-medium text-dark py-1" onchange="onVlanSiteFilterChange()" style="min-width: 175px;">
                                 <option value="all">Tất cả địa điểm (Multi-Site)</option>
@@ -1009,7 +1292,7 @@
             <div class="action-bar d-flex flex-wrap align-items-center justify-content-between gap-3">
                 <div>
                     <div class="d-flex align-items-center gap-2">
-                        <span class="fw-semibold text-dark"><i class="fas fa-shield-halved text-muted me-1"></i>Ma trận Chính sách Bảo mật (Inter-VLAN ACL)</span>
+                        <span class="fw-semibold text-dark"><i class="fas fa-shield-halved text-muted me-1"></i>Ma trận ACL</span>
                         <span class="badge bg-light text-primary border" id="policySiteBadge">Trụ sở chính (HQ)</span>
                     </div>
                     <span class="text-muted small d-block mt-1">Nhấn vào ô để chuyển đổi Cho phép (Allow) ↔ Chặn (Deny). Nhấn "Triển khai" để cập nhật Flow Table cho Site đã chọn.</span>
@@ -1123,8 +1406,22 @@
                 <div class="col-md-3">
                     <div class="stat-card">
                         <div class="stat-desc">Số đặc trưng (Features)</div>
-                        <div class="stat-number font-mono">14</div>
+                        <div class="stat-number font-mono">14 + CPU/Queue</div>
                     </div>
+                </div>
+            </div>
+
+            <!-- Live CPU & WAN Queue Health Strip -->
+            <div class="card-enterprise p-3 mb-3">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                    <span class="fw-semibold text-dark small"><i class="fas fa-microchip text-secondary me-1"></i>Telemetry Thời Gian Thực: CPU Thiết Bị &amp; Hàng Đợi WAN</span>
+                    <span class="text-muted small">Cập nhật từ Edge Routers &amp; Controller</span>
+                </div>
+                <div class="row g-2" id="liveCpuQueueRow">
+                    <div class="col-md-3"><div class="p-2 border rounded bg-light small"><div class="text-muted">CPU Controller</div><div class="fw-bold font-mono" id="t-cpu-ctrl">--%</div></div></div>
+                    <div class="col-md-3"><div class="p-2 border rounded bg-light small"><div class="text-muted">CPU HQ-Edge-1</div><div class="fw-bold font-mono" id="t-cpu-hq1">--%</div></div></div>
+                    <div class="col-md-3"><div class="p-2 border rounded bg-light small"><div class="text-muted">CPU BR-Edge</div><div class="fw-bold font-mono" id="t-cpu-br">--%</div></div></div>
+                    <div class="col-md-3"><div class="p-2 border rounded bg-light small"><div class="text-muted">Queue (Drops / Overlimits / Backlog)</div><div class="fw-bold font-mono" id="t-wan-queue">0 / 0 / 0B</div></div></div>
                 </div>
             </div>
 
@@ -1166,7 +1463,7 @@
         </div>
 
         <!-- ══════════════════════════════════════
-             PAGE 7: SD-WAN VSMART CONTROLLER
+             PAGE 7: SD-WAN CONTROLLER
         ══════════════════════════════════════ -->
         <div class="page" id="page-sdwan">
             <!-- Stats Row (WAN Transport Status) -->
@@ -1175,7 +1472,7 @@
                     <div class="stat-card">
                         <div class="d-flex justify-content-between align-items-center mb-1">
                             <span class="stat-desc">Đường MPLS (Primary)</span>
-                            <span id="sdwan-badge-mpls" class="badge-status badge-status-success">UP</span>
+                            <span id="sdwan-badge-mpls" class="badge-neutral">UP</span>
                         </div>
                         <div class="stat-number font-mono" id="sdwan-lat-mpls">— ms</div>
                         <div class="small text-muted font-mono" id="sdwan-loss-mpls">Mất gói: 0%</div>
@@ -1185,36 +1482,19 @@
                     <div class="stat-card">
                         <div class="d-flex justify-content-between align-items-center mb-1">
                             <span class="stat-desc">Đường Internet (Backup)</span>
-                            <span id="sdwan-badge-inet" class="badge-status badge-status-success">UP</span>
+                            <span id="sdwan-badge-inet" class="badge-neutral">UP</span>
                         </div>
                         <div class="stat-number font-mono" id="sdwan-lat-inet">— ms</div>
                         <div class="small text-muted font-mono" id="sdwan-loss-inet">Mất gói: 0%</div>
                     </div>
                 </div>
-                <div class="col-md-3">
-                    <div class="stat-card">
-                        <span class="stat-desc">Chiến lược Điều phối</span>
-                        <div class="stat-number" style="font-size:18px">SLA Steering</div>
-                        <div class="small text-muted">Application-Aware Routing</div>
-                    </div>
-                </div>
-                <div class="col-md-3">
-                    <div class="stat-card">
-                        <span class="stat-desc">Subnets được bảo vệ</span>
-                        <div class="stat-number font-mono" id="sdwan-subnet-count">12</div>
-                        <div class="small text-muted">HQ (10) + Branch (2)</div>
-                    </div>
-                </div>
+
             </div>
 
             <!-- Action Bar -->
             <div class="action-bar mb-3">
                 <div class="d-flex align-items-center gap-2">
-                    <span class="fw-semibold text-dark"><i class="fas fa-cloud text-muted me-1"></i>Điều phối SD-WAN vSmart &amp; Telemetry SLA</span>
-                    <span id="sdwanSyncStatus" class="badge-status badge-status-success">
-                        <i class="fas fa-check-circle me-1"></i>BFD &amp; vSmart đang hoạt động
-                    </span>
-                    <span class="text-muted small d-none d-md-inline">• Chu kỳ probe 3 giây</span>
+                    <span class="fw-semibold text-dark"><i class="fas fa-cloud text-muted me-1"></i>Điều phối SD-WAN  &amp; SLA</span>
                 </div>
                 <div class="d-flex flex-wrap gap-2">
                     <button class="btn-action" onclick="restoreSdwanInterfaces()" title="Khôi phục lại sub-interfaces VLAN trên router nếu reboot">
@@ -1243,7 +1523,7 @@
                 <div class="d-flex justify-content-between align-items-center mb-3">
                     <div class="d-flex align-items-center gap-2">
                         <span class="small fw-semibold text-secondary font-monospace">
-                            <i class="fas fa-sitemap me-1"></i>SƠ ĐỒ OVERLAY SD-WAN ĐA ĐIỂM (HQ ↔ DYNAMIC BRANCHES)
+                            <i class="fas fa-sitemap me-1"></i>SƠ ĐỒ OVERLAY SD-WAN
                         </span>
                         <span id="sdwanSiteCountBadge" class="badge-neutral font-mono small">2 Sites</span>
                     </div>
@@ -1257,7 +1537,7 @@
                             <div>
                                 <div class="d-flex justify-content-between align-items-center mb-2">
                                     <span class="badge-neutral font-mono small"><i class="fas fa-building me-1"></i>HEADQUARTERS</span>
-                                    <span class="badge-status badge-status-success">ONLINE</span>
+                                    <span class="text-secondary small fw-medium"><span class="dot dot-green me-1"></span>Online</span>
                                 </div>
                                 <h6 class="fw-bold text-dark mb-1">Trụ sở chính (HQ)</h6>
                                 <div class="small text-muted mb-2 font-mono" style="font-size:11px;line-height:1.6">
@@ -1265,11 +1545,7 @@
                                     • HQ-Edge-2: 172.16.1.146 (Inet)
                                 </div>
                             </div>
-                            <div class="mt-2 pt-2 border-top">
-                                <span class="badge-neutral w-100 text-center py-1 font-mono d-block" style="font-size:11.5px">
-                                    <i class="fas fa-network-wired me-1"></i>10 LAN Subnets Được Bảo Vệ
-                                </span>
-                            </div>
+                            
                         </div>
                     </div>
 
@@ -1285,17 +1561,17 @@
 
                             <div class="my-auto py-1">
                                 <!-- MPLS Path Bar -->
-                                <div class="p-2 mb-2 d-flex justify-content-between align-items-center rounded border" id="visual-mpls-bar" style="background:#ECFDF5;border-color:#A7F3D0!important">
+                                <div class="p-2 mb-2 d-flex justify-content-between align-items-center rounded border" id="visual-mpls-bar" style="background:#F8FAFC;border-color:#CBD5E1!important">
                                     <div>
                                         <div class="d-flex align-items-center gap-2">
                                             <i class="fas fa-network-wired text-secondary"></i>
-                                            <span class="fw-semibold" style="font-size:12px">MPLS Underlay (tun-mpls)</span>
+                                            <span class="fw-semibold" id="visual-mpls-title" style="font-size:12px">MPLS Underlay (tun-mpls)</span>
                                         </div>
                                         <div class="small text-muted font-mono" id="visual-mpls-meta" style="font-size:11px">
-                                            Overlay: 10.100.1.0/30 • RTT: <span id="visual-mpls-rtt">- ms</span> • Loss: <span id="visual-mpls-loss">0%</span>
+                                            Overlay: <span id="visual-mpls-overlay">10.100.1.0/30</span> • RTT: <span id="visual-mpls-rtt">- ms</span> • Loss: <span id="visual-mpls-loss">0%</span>
                                         </div>
                                     </div>
-                                    <span class="badge-status badge-status-success" id="visual-mpls-badge">ACTIVE PRIMARY</span>
+                                    <span class="badge-neutral" id="visual-mpls-badge">ACTIVE PRIMARY</span>
                                 </div>
 
                                 <!-- Internet Path Bar -->
@@ -1303,10 +1579,10 @@
                                     <div>
                                         <div class="d-flex align-items-center gap-2">
                                             <i class="fas fa-globe text-secondary"></i>
-                                            <span class="fw-semibold" style="font-size:12px">Internet WAN (tun-inet)</span>
+                                            <span class="fw-semibold" id="visual-inet-title" style="font-size:12px">Internet WAN (tun-inet)</span>
                                         </div>
                                         <div class="small text-muted font-mono" id="visual-inet-meta" style="font-size:11px">
-                                            Overlay: 10.100.2.0/30 • RTT: <span id="visual-inet-rtt">- ms</span> • Loss: <span id="visual-inet-loss">0%</span>
+                                            Overlay: <span id="visual-inet-overlay">10.100.2.0/30</span> • RTT: <span id="visual-inet-rtt">- ms</span> • Loss: <span id="visual-inet-loss">0%</span>
                                         </div>
                                     </div>
                                     <span class="badge-status badge-status-warning" id="visual-inet-badge">HOT STANDBY</span>
@@ -1314,8 +1590,8 @@
                             </div>
 
                             <div class="mt-2 pt-2 border-top d-flex justify-content-between align-items-center small text-muted font-mono" style="font-size:11px">
-                                <span><i class="fas fa-shield-alt text-success me-1"></i>SLA Steering: Auto-Failover</span>
-                                <span id="sdwanPathSwitchCount">Giám sát BFD 3s</span>
+                                <span><i class="fas fa-shield-alt text-secondary me-1"></i>SLA Steering: Auto-Failover</span>
+                                <span id="sdwanPathSwitchCount">Giám sát BFD 1.5s</span>
                             </div>
                         </div>
                     </div>
@@ -1378,12 +1654,429 @@
             </div>
         </div>
 
+
+        <!-- ══════════════════════════════════════
+             PAGE 8: CISCO MERAKI SWITCHING
+             - 2-Row Port Visual Grid (MS225-24P)
+             - Port Key / Legend
+             - Edit Port Modal with Dry-run Diff
+             - Ports Table
+        ══════════════════════════════════════ -->
+        <div class="page" id="page-meraki-switch">
+            <div class="card-enterprise mb-3">
+                <div class="card-enterprise-header d-flex align-items-center justify-content-between">
+                    <div>
+                        <h6 class="mb-0 fw-bold" id="merakiSwitchTitle"><i class="fas fa-network-wired text-secondary me-2"></i>Switch Inventory — <span id="merakiSiteNameSpan">HQ</span></h6>
+                        <span class="text-muted small" id="merakiSwitchSubtitle">Chọn switch để quản lý các cổng kết nối và lưu lượng</span>
+                    </div>
+                    <div class="d-flex gap-2">
+                        <select class="form-select form-select-sm" id="merakiSwitchSelector" onchange="onSwitchSelectChange()" style="width:240px; font-weight:600">
+                            <!-- Populated dynamically -->
+                        </select>
+                        <button class="btn btn-sm btn-outline-secondary" onclick="loadMerakiSwitching(currentSiteId)"><i class="fas fa-sync-alt"></i></button>
+                    </div>
+                </div>
+
+                <!-- Lưới hiển thị cổng switch 2 hàng -->
+                <div class="p-3 border-bottom bg-light">
+                    <div class="d-flex align-items-center justify-content-between mb-2">
+                        <div class="fw-bold small text-secondary">
+                        </div>
+                        <div class="text-muted small" id="faceplateSwitchInfo"></div>
+                    </div>
+
+                    <div class="meraki-switch-faceplate">
+                        <div class="meraki-port-grid">
+                            <!-- Top row: Odd ports (1, 3, 5, 7, 9...) -->
+                            <div class="meraki-port-row" id="merakiTopRow">
+                                <!-- Dynamically generated -->
+                            </div>
+                            <!-- Bottom row: Even ports (2, 4, 6, 8, 10...) -->
+                            <div class="meraki-port-row" id="merakiBottomRow">
+                                <!-- Dynamically generated -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Chú giải trạng thái cổng switch -->
+                    <div class="mt-3 pt-2 border-top d-flex flex-wrap gap-3 small text-muted">
+                        <div class="d-flex align-items-center gap-1"><span class="dot dot-green"></span> Enabled / Connected</div>
+                        <div class="d-flex align-items-center gap-1"><span class="dot" style="background:#94A3B8"></span> Disconnected</div>
+                        <div class="d-flex align-items-center gap-1"><span class="dot" style="background:#E2E8F0"></span> Disabled / Skip</div>
+                        <div class="d-flex align-items-center gap-1"><i class="fas fa-arrow-up text-secondary small"></i> Uplink / Trunk</div>
+                        <div class="ms-auto text-secondary small fst-italic">* Nhấp vào bất kỳ cổng nào để Chỉnh sửa và Xem trước Dry-Run Diff.</div>
+                    </div>
+                </div>
+
+                <!-- Bảng thông tin chi tiết cổng switch -->
+                <div class="p-3">
+                    <div class="d-flex align-items-center justify-content-between mb-2">
+                        <div class="fw-bold small text-secondary"><i class="fas fa-list me-1"></i> Chi tiết Bảng Cổng (Ports Details)</div>
+                        <div class="input-group input-group-sm" style="width: 250px;">
+                            <span class="input-group-text bg-white"><i class="fas fa-search text-muted"></i></span>
+                            <input type="text" class="form-control" id="portTableSearch" placeholder="Lọc theo cổng, VLAN..." onkeyup="filterPortsTable()">
+                        </div>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="table table-hover table-sm align-middle mb-0" id="merakiPortsTable">
+                            <thead class="table-light">
+                                <tr>
+                                    <th style="width:40px"><input type="checkbox" class="form-check-input" disabled></th>
+                                    <th style="width:70px"># Cổng</th>
+                                    <th>Tên / Mô tả</th>
+                                    <th>Loại (Type)</th>
+                                    <th>VLAN</th>
+                                    <th>Trạng thái</th>
+                                    <th>Đàm phán Link</th>
+                                    <th>Lưu lượng hiện tại (Sent / Recv)</th>
+                                    <th class="text-end">Hành động</th>
+                                </tr>
+                            </thead>
+                            <tbody id="merakiPortsTableBody">
+                                <!-- Dynamically generated -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ══════════════════════════════════════
+             PAGE 9: CISCO MERAKI SD-WAN UPLINKS
+             - Appliance Uplink Details (WAN 1, WAN 2, WAN 3...)
+             - Live Data Traffic Chart
+             - Historical Latency & Loss Graphs
+        ══════════════════════════════════════ -->
+        <div class="page" id="page-meraki-sdwan">
+            <!-- Appliance Header -->
+            <div class="card-enterprise mb-3">
+                <div class="card-enterprise-header d-flex align-items-center justify-content-between">
+                    <div>
+                        <h6 class="mb-0 fw-bold"><i class="fas fa-satellite-dish text-secondary me-2"></i>SD-WAN Uplink</h6>
+                        <span class="text-muted small" id="merakiSdwanSubTitle">Đường truyền WAN động, địa chỉ Overlay/Underlay và Chỉ số chất lượng đường truyền</span>
+                    </div>
+                    <button class="btn btn-sm btn-outline-secondary" onclick="loadMerakiSdwan(currentSiteId)"><i class="fas fa-sync-alt me-1"></i>Làm mới</button>
+                </div>
+                <div class="p-3">
+                    <div class="row g-3" id="merakiWanCardsRow">
+                        <!-- Dynamic Multi-WAN cards generated here -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Live Data Traffic Chart & Latency Graph -->
+            <div class="row g-3 mb-3">
+                <div class="col-md-7">
+                    <div class="card-enterprise h-100">
+                        <div class="card-enterprise-header d-flex align-items-center justify-content-between">
+                            <span class="fw-bold small text-secondary"><i class="fas fa-chart-line text-secondary me-1"></i> Uplink Traffic (Mb/s)</span>
+                            <div class="d-flex align-items-center gap-2">
+                                <span class="badge bg-light text-muted border">Real-time</span>
+                                <button class="btn btn-xs btn-outline-secondary py-0 px-2" style="font-size:11px" onclick="openSdwanChartZoom('traffic')" title="Phóng to biểu đồ">
+                                    <i class="fas fa-expand-alt me-1"></i>Phóng to
+                                </button>
+                            </div>
+                        </div>
+                        <div class="p-3">
+                            <canvas id="merakiLiveTrafficCanvas" height="165"></canvas>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-5">
+                    <div class="card-enterprise h-100">
+                        <div class="card-enterprise-header d-flex align-items-center justify-content-between">
+                            <span class="fw-bold small text-secondary"><i class="fas fa-heartbeat text-secondary me-1"></i> Latency (ms)</span>
+                            <button class="btn btn-xs btn-outline-secondary py-0 px-2" style="font-size:11px" onclick="openSdwanChartZoom('latency')" title="Phóng to biểu đồ">
+                                <i class="fas fa-expand-alt me-1"></i>Phóng to
+                            </button>
+                        </div>
+                        <div class="p-3">
+                            <canvas id="merakiLatencyCanvas" height="165"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ══════════════════════════════════════
+             PAGE 10: AI DECISION ENGINE & INCIDENT CENTER (Phase 3)
+             - Natural Language Intent Input
+             - Multi-Candidate Proposal Cards
+             - 30s Countdown Predictive Congestion Incident
+             - Dry-Run Diff Preview
+             - Immutable Audit Trail
+        ══════════════════════════════════════ -->
+        <div class="page" id="page-intent">
+            <!-- Predictive Congestion Incident Center Banner (Active when ML Congestion Alert is present) -->
+            <div id="incidentCenterContainer">
+                <!-- Dynamically populated if alert exists -->
+            </div>
+
+            <!-- Runtime Config Drift & Misconfiguration Banner (Active only if drift detected) -->
+            <div id="configDriftContainer"></div>
+
+            <!-- AI Intent Input Box -->
+            <div class="card-enterprise mb-4">
+                <div class="card-enterprise-header d-flex align-items-center justify-content-between">
+                    <div class="d-flex align-items-center gap-2">
+                        <i class="fas fa-brain text-secondary" style="font-size:16px"></i>
+                        <h6 class="mb-0 fw-bold">AI Intent Engine</h6>
+                    </div>
+                </div>
+                <div class="p-3">
+                    <div class="mb-2">
+                        <label class="form-label small fw-semibold text-secondary">Nhập yêu cầu cấu hình (Tiếng Việt hoặc Tiếng Anh):</label>
+                        <div class="input-group">
+                            <textarea class="form-control font-mono" id="aiIntentInput" rows="2" placeholder="Ví dụ: Tạo VLAN 50 cho phòng Kế toán trên switch 1 hoặc Chuyển lưu lượng VoIP sang đường Internet khi MPLS trễ > 50ms"></textarea>
+                            <button class="btn btn-primary px-4 fw-bold" type="button" id="btnSubmitIntent" onclick="submitIntentPrompt()">
+                                Phân tích Intent
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Intent Quick Prompts -->
+                    <div class="d-flex align-items-center gap-2 flex-wrap pt-1">
+                        <span class="small text-muted fw-semibold">Gợi ý mẫu:</span>
+                        <button class="btn btn-xs btn-outline-secondary py-0 px-2" style="font-size:11px" onclick="setIntentPrompt('Tạo VLAN 140 cho phòng Test')">Tạo VLAN 140 Phòng Test</button>
+                        <button class="btn btn-xs btn-outline-secondary py-0 px-2" style="font-size:11px" onclick="setIntentPrompt('Cô lập hai chiều giữa HR và Guest')">ACL Cô lập HR ↔ Guest</button>
+                        <button class="btn btn-xs btn-outline-secondary py-0 px-2" style="font-size:11px" onclick="setIntentPrompt('Chuyển lưu lượng IT sang Internet khi MPLS trễ > 50ms')">SLA Steering IT</button>
+                        <div class="ms-auto d-flex align-items-center gap-2 flex-wrap">
+                            <select class="form-select form-select-sm" id="incidentDecisionModeSelect" style="width:auto; font-size:11px;" onchange="changeIncidentDecisionMode(this.value)">
+                                <option value="APPROVAL_REQUIRED">Mode: APPROVAL_REQUIRED</option>
+                                <option value="CONDITIONAL_AUTONOMOUS">Mode: CONDITIONAL_AUTONOMOUS</option>
+                                <option value="ADVISORY">Mode: ADVISORY</option>
+                            </select>
+                            <button class="btn btn-xs btn-enterprise-outline py-0 px-2" style="font-size:11px; color:#334155; border-color:#CBD5E1; background:#FFFFFF;" id="btnScanConfigDrift" onclick="this.blur(); scanConfigDrift()"><i class="fas fa-stethoscope text-secondary me-1"></i> Quét Lỗi Cấu hình</button>
+                            <button class="btn btn-xs btn-outline-primary py-0 px-2" style="font-size:11px" onclick="evaluateLiveTelemetryML()"><i class="fas fa-microchip me-1"></i> Quét ML Live</button>
+                            <button class="btn btn-xs btn-outline-danger py-0 px-2" style="font-size:11px" onclick="simulateIncidentAlert()"><i class="fas fa-bell me-1"></i> Mô phỏng Nghẽn ML (30s)</button>
+                        </div>
+                    </div>
+                    <div id="intentParseStatusBanner" class="mt-2"></div>
+                </div>
+            </div>
+
+            <!-- Recent Execution & Verification Panel -->
+            <div class="card-enterprise mb-4" id="executionJobsCard" style="display:none;">
+                <div class="card-enterprise-header d-flex align-items-center justify-content-between">
+                    <div>
+                        <h6 class="mb-0 fw-bold"><i class="fas fa-clipboard-check text-secondary me-2"></i>Kết quả Thực thi, Kiểm chứng &amp; Rollback</h6>
+                    </div>
+                    <button class="btn btn-sm btn-outline-secondary" onclick="loadExecutionJobs()"><i class="fas fa-sync-alt me-1"></i>Làm mới</button>
+                </div>
+                <div class="p-3" id="executionJobsContainer"></div>
+            </div>
+
+            <!-- Multi-Candidate Comparison Section -->
+            <div class="card-enterprise mb-4">
+                <div class="card-enterprise-header d-flex align-items-center justify-content-between">
+                    <div>
+                        <h6 class="mb-0 fw-bold"><i class="fas fa-layer-group text-secondary me-2"></i>Các Phương án AI Đề xuất</h6>
+                        <span class="text-muted small">Mỗi phương án được xếp hạng dựa trên Intent Score, Security, Risk, Resource và Diff</span>
+                    </div>
+                    <div class="d-flex align-items-center gap-2">
+                        <span class="badge bg-secondary-subtle text-secondary" id="proposalsCountBadge">0 phương án</span>
+                        <button class="btn btn-sm btn-outline-secondary" onclick="clearDecisionProposals()" title="Dọn danh sách phương án hiển thị">
+                            <i class="fas fa-broom me-1"></i>Dọn danh sách
+                        </button>
+                    </div>
+                </div>
+                <div class="p-3">
+                    <div class="row g-3" id="proposalsGridContainer">
+                        <div class="text-center py-5 text-muted">
+                            <i class="fas fa-robot fa-3x mb-3 text-secondary opacity-50"></i>
+                            <div>Chưa có phương án nào. Hãy nhập yêu cầu Intent ở trên để AI sinh các giải pháp cấu hình!</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Immutable Audit Trail Table -->
+            <div class="card-enterprise">
+                <div class="card-enterprise-header d-flex align-items-center justify-content-between">
+                    <div>
+                        <h6 class="mb-0 fw-bold"><i class="fas fa-shield-alt text-secondary me-2"></i>Log hệ thống</h6>
+                        <span class="text-muted small">Ghi nhận toàn bộ phê duyệt, từ chối, thực thi và rollback kèm snapshot ID</span>
+                    </div>
+                    <button class="btn btn-sm btn-outline-secondary" onclick="loadAuditLogs()"><i class="fas fa-sync-alt me-1"></i>Làm mới</button>
+                </div>
+                <div class="p-3">
+                    <div class="table-responsive">
+                        <table class="table table-hover table-sm align-middle mb-0 font-mono" style="font-size:12px;">
+                            <thead class="table-light">
+                                <tr>
+                                    <th style="width:160px">Thời gian</th>
+                                    <th style="width:150px">Sự kiện (Event)</th>
+                                    <th style="width:140px">ID / Mã Ref</th>
+                                    <th style="width:100px">Người thực hiện</th>
+                                    <th>Nội dung mô tả</th>
+                                    <th style="width:100px" class="text-end">Trạng thái</th>
+                                </tr>
+                            </thead>
+                            <tbody id="auditLogsTableBody">
+                                <!-- Dynamically populated -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
     </div><!-- /page-content -->
 </div><!-- /main-wrapper -->
 
 <!-- ════════════════════════════════════════════
      MODALS
 ════════════════════════════════════════════ -->
+
+<!-- Hộp thoại chỉnh sửa cấu hình cổng switch -->
+<div class="modal fade" id="merakiEditPortModal" tabindex="-1">
+    <div class="modal-dialog modal-md">
+        <div class="modal-content">
+            <div class="modal-header py-2">
+                <h6 class="modal-title fw-bold" id="editPortModalTitle">Update Port</h6>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <form id="editPortForm">
+                    <input type="hidden" id="editPortDpid">
+                    <input type="hidden" id="editPortNumber">
+                    <div class="mb-3">
+                        <label class="form-label small fw-semibold">Name</label>
+                        <input type="text" class="form-control form-control-sm" id="editPortName" placeholder="e.g. PC-KeToan">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label small fw-semibold">Port status</label>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="editPortStatusEnabled" checked>
+                            <label class="form-check-label small" for="editPortStatusEnabled">Enabled</label>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label small fw-semibold">Link negotiation</label>
+                        <select class="form-select form-select-sm" id="editPortLinkNegotiation">
+                            <option value="Auto negotiate" selected>Auto negotiate</option>
+                            <option value="1 Gbps full">1 Gbps full</option>
+                            <option value="100 Mbps full">100 Mbps full</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label small fw-semibold">Type</label>
+                        <div class="d-flex gap-3">
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="editPortTypeRadio" id="editPortTypeTrunk" value="TRUNK">
+                                <label class="form-check-label small" for="editPortTypeTrunk">Trunk</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="editPortTypeRadio" id="editPortTypeAccess" value="ACCESS" checked>
+                                <label class="form-check-label small" for="editPortTypeAccess">Access</label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label small fw-semibold">VLAN ID</label>
+                        <input type="number" class="form-control form-control-sm" id="editPortVlan" value="10" min="1" max="4094">
+                    </div>
+                </form>
+                <!-- Dry-Run Diff Preview Area in Modal -->
+                <div id="portDryRunPreviewContainer" class="d-none mt-3 p-2 bg-light border rounded">
+                    <div class="fw-bold small text-dark mb-1"><i class="fas fa-check-circle text-secondary me-1"></i> Dry-Run Diff Preview:</div>
+                    <pre class="font-mono small mb-0 p-2 bg-white border rounded" id="portDryRunPreviewText" style="font-size:11px; max-height:120px; overflow-y:auto;"></pre>
+                </div>
+            </div>
+            <div class="modal-footer py-2 d-flex justify-content-between">
+                <button type="button" class="btn btn-sm btn-outline-info" onclick="previewPortDryRun()"><i class="fas fa-eye me-1"></i>Preview Diff (Dry-Run)</button>
+                <div>
+                    <button type="button" class="btn btn-sm btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-sm btn-primary" onclick="applyPortUpdate()">Update</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Hộp thoại xem trước Dry-Run Steps & Diff -->
+<div class="modal fade" id="phase3DryRunModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header py-2 bg-light">
+                <h6 class="modal-title fw-bold text-dark" id="dryRunModalTitle"><i class="fas fa-shield-halved text-secondary me-2"></i>Chi tiết Dry-Run Preview &amp; Configuration Diff</h6>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body p-3">
+                <div class="alert alert-info py-2 small d-flex align-items-center gap-2 mb-3">
+                    <i class="fas fa-info-circle text-secondary fa-lg"></i>
+                    <div>Đây là bản xem trước toàn diện các bước thực thi an toàn. Chưa có bất kỳ lệnh nào được gửi xuống switch/router mạng thật.</div>
+                </div>
+
+                <div class="mb-3">
+                    <h6 class="fw-bold small text-secondary mb-2"><i class="fas fa-tasks me-1"></i> Các bước Triển khai Tuần tự (Sequential Steps):</h6>
+                    <div class="list-group" id="dryRunStepsList">
+                        <!-- Populated dynamically -->
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <h6 class="fw-bold small text-secondary mb-2"><i class="fas fa-code-compare me-1"></i> Configuration Diff (Bản sao Cấu hình Sẽ thay đổi):</h6>
+                    <div class="row g-2">
+                        <div class="col-md-6">
+                            <span class="small fw-semibold text-dark"><i class="fas fa-minus-circle text-secondary me-1"></i>Trước khi đổi (Before Snapshot)</span>
+                            <pre class="font-mono small p-2 bg-light border rounded mt-1" id="dryRunBeforeDiff" style="font-size:11px; max-height:160px; overflow-y:auto;"></pre>
+                        </div>
+                        <div class="col-md-6">
+                            <span class="small fw-semibold text-dark"><i class="fas fa-plus-circle text-secondary me-1"></i>Sau khi đổi (After Configuration)</span>
+                            <pre class="font-mono small p-2 bg-light border rounded mt-1" id="dryRunAfterDiff" style="font-size:11px; max-height:160px; overflow-y:auto;"></pre>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="p-2 bg-light border rounded small d-flex justify-content-between align-items-center">
+                    <div>
+                        <span class="fw-semibold">Cơ chế Tự động Rollback:</span> Sẵn sàng lưu snapshot vào <code id="dryRunSnapshotId">data/snapshots/</code>
+                    </div>
+                    <span class="badge bg-light text-secondary border"><i class="fas fa-check me-1"></i>Ready for Execution</span>
+                </div>
+            </div>
+            <div class="modal-footer py-2 flex-wrap gap-2">
+                <div class="me-auto d-flex flex-column gap-1">
+                    <div class="d-flex align-items-center gap-2">
+                        <label class="small fw-semibold text-secondary mb-0">Chế độ thực thi:</label>
+                        <select class="form-select form-select-sm" id="phase3ExecModeSelect" style="width:auto;" onchange="onPhase3ExecModeChange()">
+                            <option value="LIVE_EXECUTION" selected>LIVE_EXECUTION (Triển khai thực tế GNS3/OVS)</option>
+                            <option value="MOCK_EXECUTION">MOCK_EXECUTION (Chỉ mô phỏng — Không thay đổi mạng thật)</option>
+                        </select>
+                    </div>
+                    <div class="small text-success fw-semibold" id="phase3ExecModeHint">
+                        <i class="fas fa-network-wired text-secondary me-1"></i>Sẽ áp dụng cấu hình thật xuống YAML, Ryu/OVS, Router &amp; đồng bộ các tab Quản lý.
+                    </div>
+                </div>
+                <button type="button" class="btn btn-sm btn-outline-secondary" data-bs-dismiss="modal">Đóng</button>
+                <button type="button" class="btn btn-sm btn-success" id="btnApproveAndExecuteInModal" onclick="approveAndExecuteActiveCandidate()"><i class="fas fa-check-double me-1"></i> Phê duyệt &amp; Thực thi</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- SD-WAN Uplink Zoom Chart Modal -->
+<div class="modal fade" id="sdwanZoomChartModal" tabindex="-1">
+    <div class="modal-dialog modal-xl modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header py-2">
+                <h6 class="modal-title fw-bold" id="sdwanZoomModalTitle"><i class="fas fa-chart-line text-secondary me-2"></i>Biểu đồ Chi tiết</h6>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body p-3">
+                <div style="position:relative; height:430px; width:100%;">
+                    <canvas id="sdwanZoomCanvas"></canvas>
+                </div>
+            </div>
+            <div class="modal-footer py-2">
+                <span class="small text-muted me-auto"><i class="fas fa-sync-alt me-1"></i>Đang đồng bộ dữ liệu thời gian thực</span>
+                <button type="button" class="btn btn-sm btn-outline-secondary" data-bs-dismiss="modal">Đóng</button>
+            </div>
+        </div>
+    </div>
+</div>
+
 <!-- Chart Modal -->
 <div class="modal fade" id="chartModal" tabindex="-1">
     <div class="modal-dialog modal-lg">
@@ -1394,7 +2087,7 @@
             </div>
             <div class="modal-body">
                 <div class="d-flex justify-content-between mb-2 text-muted small">
-                    <span>Đơn vị: Kbps</span><span>Chu kỳ cập nhật: 3 giây</span>
+                    <span>Đơn vị: Kbps</span><span></span>
                 </div>
                 <div class="chart-container" style="position:relative;height:280px;width:100%"><canvas id="trafficChart"></canvas></div>
             </div>
@@ -1596,8 +2289,8 @@
                 <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
             </div>
             <div class="modal-body">
-                <p class="small text-muted mb-2">Chỉnh sửa trực tiếp file cấu hình Site Registry SD-WAN. Hệ thống sẽ tự động đồng bộ sau khi lưu.</p>
-                <textarea id="sdwanYamlTextarea" class="form-control font-mono" rows="18" style="background:#F8FAFC;font-size:12.5px;color:#0F172A;line-height:1.4"></textarea>
+                <p class="small text-muted mb-2">Chỉnh sửa trực tiếp file cấu hình Site Registry SD-WAN (hỗ trợ phím <code>Tab</code> thụt lề 2 dấu cách). Hệ thống sẽ tự động đồng bộ sau khi lưu.</p>
+                <textarea id="sdwanYamlTextarea" class="form-control font-mono" rows="18" spellcheck="false" style="background:#F8FAFC;font-size:12.5px;color:#0F172A;line-height:1.45;tab-size:2;white-space:pre;"></textarea>
             </div>
             <div class="modal-footer">
                 <button class="btn-action" data-bs-dismiss="modal">Đóng</button>
@@ -1614,7 +2307,7 @@
     <div class="modal-dialog">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title"><i class="fas fa-sliders-h text-primary me-2"></i>Chỉnh Sửa Yêu Cầu SLA Subnet</h5>
+                <h5 class="modal-title"><i class="fas fa-sliders-h text-secondary me-2"></i>Chỉnh Sửa Yêu Cầu SLA Subnet</h5>
                 <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
             </div>
             <div class="modal-body">
@@ -1659,7 +2352,7 @@
                         <input type="number" min="1" max="10" id="editSlaViolation" class="form-control font-mono" value="2">
                         <span class="input-group-text small">chu kỳ (&times; 3s)</span>
                     </div>
-                    <div class="form-text small">Ví dụ 2 chu kỳ: Sau 6 giây vi phạm liên tục, SD-WAN vSmart sẽ bẻ luồng sang Internet Backup.</div>
+                    <div class="form-text small">Ví dụ 2 chu kỳ: Sau 6 giây vi phạm liên tục, SD-WAN sẽ bẻ luồng sang Internet Backup.</div>
                 </div>
             </div>
             <div class="modal-footer">
@@ -1687,7 +2380,10 @@ const pageTitles = {
     policy:   '<i class="fas fa-shield-halved text-muted me-2"></i>Chính sách Bảo mật',
     logs:     '<i class="fas fa-history text-muted me-2"></i>Nhật ký Thay đổi',
     telemetry:'<i class="fas fa-database text-muted me-2"></i>Telemetry AI',
-    sdwan:    '<i class="fas fa-cloud text-muted me-2"></i>Quản lý SD-WAN &amp; Điều phối Tuyến (vSmart)',
+    sdwan:    '<i class="fas fa-cloud text-muted me-2"></i>Quản lý SD-WAN &amp; Điều phối Tuyến',
+    intent:   '<i class="fas fa-brain text-muted me-2"></i>AI Decision Engine &amp; Incident Center',
+    'meraki-switch': '<i class="fas fa-network-wired text-muted me-2"></i>Quản lý Cổng Switch',
+    'meraki-sdwan':  '<i class="fas fa-satellite-dish text-muted me-2"></i>SD-WAN Uplinks',
 };
 
 function showPage(name) {
@@ -1696,16 +2392,33 @@ function showPage(name) {
     const page = document.getElementById('page-' + name);
     if (page) page.classList.add('active');
     document.getElementById('pageTitle').innerHTML = pageTitles[name] || name;
-    if (event && event.currentTarget) {
+    if (typeof event !== 'undefined' && event && event.currentTarget && event.currentTarget.classList) {
         event.currentTarget.classList.add('active');
+    }
+
+    // Chỉ hiển thị Network Overview & Site Dropdown ở những tab thực sự dùng chuyển đổi Site
+    const needsOverview = (name === 'meraki-switch' || name === 'meraki-sdwan');
+    const overviewEl = document.getElementById('globalOverviewCard');
+    if (overviewEl) overviewEl.style.display = needsOverview ? 'block' : 'none';
+    const siteDropdownEl = document.getElementById('merakiSiteDropdown');
+    if (siteDropdownEl) siteDropdownEl.style.display = needsOverview ? 'block' : 'none';
+
+    // Dọn dẹp polling khi rời khỏi tab SD-WAN Uplinks
+    if (name !== 'meraki-sdwan' && typeof sdwanPollTimer !== 'undefined' && sdwanPollTimer) {
+        clearInterval(sdwanPollTimer);
+        sdwanPollTimer = null;
     }
 
     if (name === 'topology')  loadTopology();
     if (name === 'diagram')   loadDiagram();
+    if (name === 'vlan')      { loadVlans(); loadSitesSelector(); }
     if (name === 'policy')    loadPolicies();
     if (name === 'logs')      loadLogs();
     if (name === 'telemetry') loadTelemetryStatus();
     if (name === 'sdwan')     loadSdwan();
+    if (name === 'intent')    loadIntentPage();
+    if (name === 'meraki-switch') { loadOverviewBanner(); loadMerakiSwitching(currentSiteId); }
+    if (name === 'meraki-sdwan')  { loadOverviewBanner(); loadMerakiSdwan(currentSiteId); }
 }
 
 // ════════════════════════════════════════════
@@ -1737,20 +2450,31 @@ function formatBytes(b) {
 // STATUS POLLING
 // ════════════════════════════════════════════
 async function refreshStatus() {
+    const dot = document.getElementById('statusDot');
+    const txt = document.getElementById('controllerStatusText');
+    const box = document.getElementById('controllerStatus');
     try {
         const resp = await fetch('/api/switches');
+        if (!resp.ok) throw new Error('HTTP ' + resp.status);
         const data = await resp.json();
-        const dot = document.getElementById('statusDot');
-        const text = document.getElementById('controllerStatus');
         if (data.status === 'ok') {
-            dot.className = 'dot dot-green';
-            text.innerHTML = `<span class="dot dot-green"></span> Controller Online (${data.switches.length} Switches)`;
+            if (dot) dot.className = 'dot dot-green';
+            if (txt) {
+                txt.textContent = `Controller Online (${data.switches.length} Switches)`;
+            } else if (box) {
+                box.innerHTML = `<span class="dot dot-green" id="statusDot"></span><span id="controllerStatusText">Controller Online (${data.switches.length} Switches)</span>`;
+            }
         } else {
-            dot.className = 'dot dot-red';
-            text.innerHTML = `<span class="dot dot-red"></span> Controller Offline`;
+            if (dot) dot.className = 'dot dot-red';
+            if (txt) txt.textContent = `Controller Offline`;
         }
     } catch {
-        document.getElementById('controllerStatus').innerHTML = `<span class="dot dot-red"></span> Mất kết nối`;
+        if (dot) dot.className = 'dot dot-red';
+        if (txt) {
+            txt.textContent = `Mất kết nối`;
+        } else if (box) {
+            box.innerHTML = `<span class="dot dot-red" id="statusDot"></span><span id="controllerStatusText">Mất kết nối</span>`;
+        }
     }
 }
 
@@ -1811,12 +2535,12 @@ function renderSwitchCards(sws) {
     const rows = filtered.map(sw => {
         const isSynced = sw.rules_synced || sw.flow_count >= 3;
         const syncBadge = isSynced
-            ? `<span class="badge-status badge-status-success"><i class="fas fa-check-circle me-1"></i>Đã nạp rules</span>`
+            ? `<span class="badge-neutral"><span class="dot dot-green me-1"></span>Đã nạp rules</span>`
             : `<span class="badge-status badge-status-warning"><i class="fas fa-exclamation-triangle me-1"></i>Chưa nạp rules</span>`;
 
         const siteTag = (sw.site === 'branch')
-            ? `<span class="badge bg-success-subtle text-success border border-success-subtle"><i class="fas fa-code-branch me-1"></i>Chi nhánh</span>`
-            : `<span class="badge bg-primary-subtle text-primary border border-primary-subtle"><i class="fas fa-building me-1"></i>Trụ sở chính</span>`;
+            ? `<span class="badge-neutral"><i class="fas fa-code-branch me-1"></i>Chi nhánh</span>`
+            : `<span class="badge-neutral"><i class="fas fa-building me-1"></i>Trụ sở chính</span>`;
 
         return `
         <tr>
@@ -2069,7 +2793,8 @@ async function loadDiagram(silent = false) {
         diagramData = data;
 
         const OFFSET_X = 60;
-        const W = 1380, H = 680;
+        const maxY = Math.max(700, ...data.nodes.map(n => (n._y || 0) + 70));
+        const W = Math.max(1380, data.canvas_width || 1380), H = Math.max(760, maxY);
         canvas.style.width  = W + 'px';
         canvas.style.height = H + 'px';
         svgEl.setAttribute('width',  W);
@@ -2109,13 +2834,34 @@ async function loadDiagram(silent = false) {
                 statusEl.innerHTML = '<i class="fas fa-plug me-1"></i>Không có Switch kết nối';
                 statusEl.className = 'badge-neutral';
             } else if (syncedCount === switchNodes.length) {
-                statusEl.innerHTML = `<i class="fas fa-check-double me-1"></i>${syncedCount}/${switchNodes.length} Switch Rules OK • Real-time Active`;
-                statusEl.className = 'badge-status badge-status-success';
+                statusEl.innerHTML = `<span class="dot dot-green me-1"></span>${syncedCount}/${switchNodes.length} Switch Rules OK • Real-time Active`;
+                statusEl.className = 'badge-neutral';
             } else {
                 statusEl.innerHTML = `<i class="fas fa-exclamation-triangle me-1"></i>Cảnh báo: ${switchNodes.length - syncedCount} Switch Chưa Nạp Rules!`;
                 statusEl.className = 'badge-status badge-status-warning';
             }
         }
+
+        const formatNodeMeta = (n) => {
+            if (n.type === 'vlan_card') {
+                const subLbl = `${n.vlan_name || 'VLAN ' + n.vlan}${n.port_count ? ' · ' + n.port_count + 'p' : ''}`;
+                return n.configured
+                    ? `<span class="badge-neutral" style="font-size:9.5px">${subLbl}</span>`
+                    : `<span class="badge-status badge-status-warning" style="font-size:9.5px">${subLbl}</span>`;
+            }
+            if (n.vlan && n.configured) {
+                return `<span class="badge-neutral font-mono" style="font-size:9.5px">VLAN ${n.vlan}</span>`;
+            }
+            if (n.type === 'switch') {
+                if (n.online === false) return `<span class="badge-status badge-status-danger" style="font-size:9.5px">Offline</span>`;
+                if (n.rules_synced) return `<span class="badge-neutral" style="font-size:9.5px">${n.flow_count} rules</span>`;
+                return `<span class="badge-status badge-status-warning" style="font-size:9.5px">Chưa nạp</span>`;
+            }
+            if (n.type === 'router' || n.type === 'cloud') {
+                return n.online ? `<span class="badge-neutral" style="font-size:9.5px"><span class="dot dot-green me-1"></span>UP</span>` : `<span class="badge-status badge-status-danger" style="font-size:9.5px">DOWN</span>`;
+            }
+            return '';
+        };
 
         // IN-PLACE UPDATE CHECK (prevents tearing down canvas and flickering on silent polling)
         const existingNodeEls = nodesEl.querySelectorAll('.net-node');
@@ -2124,23 +2870,7 @@ async function loadDiagram(silent = false) {
                 const el = nodesEl.querySelector(`.net-node[data-id="${n.id}"]`);
                 if (el) {
                     const metaEl = el.querySelector('.net-node-meta');
-                    if (metaEl) {
-                        let metaText = '';
-                        if (n.vlan && n.configured) {
-                            metaText = `<span class="badge-neutral font-mono" style="font-size:9.5px">VLAN ${n.vlan}</span>`;
-                        } else if (n.type === 'switch') {
-                            if (n.online === false) {
-                                metaText = `<span class="badge-status badge-status-danger" style="font-size:9.5px">Offline</span>`;
-                            } else if (n.rules_synced) {
-                                metaText = `<span class="badge-status badge-status-success" style="font-size:9.5px">${n.flow_count} rules</span>`;
-                            } else {
-                                metaText = `<span class="badge-status badge-status-warning" style="font-size:9.5px">Chưa nạp</span>`;
-                            }
-                        } else if (n.type === 'router' || n.type === 'cloud') {
-                            metaText = n.online ? `<span class="badge-status badge-status-success" style="font-size:9.5px">UP</span>` : `<span class="badge-status badge-status-danger" style="font-size:9.5px">DOWN</span>`;
-                        }
-                        metaEl.innerHTML = metaText;
-                    }
+                    if (metaEl) metaEl.innerHTML = formatNodeMeta(n);
                 }
             });
             drawEdges();
@@ -2154,32 +2884,20 @@ async function loadDiagram(silent = false) {
 
         data.nodes.forEach(n => {
             const div = document.createElement('div');
-            div.className = 'net-node';
+            div.className = n.type === 'vlan_card' ? 'net-node node-vlan-card' : 'net-node';
             div.style.left = n._x + 'px';
             div.style.top  = n._y + 'px';
             div.dataset.id = n.id;
 
             let iconClass = 'fa-network-wired', nodeClass = 'node-switch-acc';
-            if (n.type === 'router') { iconClass = 'fa-circle-nodes'; nodeClass = 'node-router'; }
-            else if (n.type === 'cloud') { iconClass = 'fa-cloud'; nodeClass = 'node-cloud'; }
-            else if (n.type === 'host')  { iconClass = 'fa-desktop'; nodeClass = 'node-host'; }
-            else if (n.layer === 1)      { nodeClass = n.online === false ? 'node-switch-off' : 'node-switch-dist'; }
-            else if (n.layer === 2)      { nodeClass = n.online === false ? 'node-switch-off' : 'node-switch-acc'; }
+            if (n.type === 'router')       { iconClass = 'fa-circle-nodes'; nodeClass = 'node-router'; }
+            else if (n.type === 'cloud')   { iconClass = 'fa-cloud'; nodeClass = 'node-cloud'; }
+            else if (n.type === 'vlan_card') { iconClass = 'fa-layer-group'; nodeClass = 'node-host'; }
+            else if (n.type === 'host')    { iconClass = 'fa-desktop'; nodeClass = 'node-host'; }
+            else if (n.layer === 1)        { nodeClass = n.online === false ? 'node-switch-off' : 'node-switch-dist'; }
+            else if (n.layer === 2)        { nodeClass = n.online === false ? 'node-switch-off' : 'node-switch-acc'; }
 
-            let metaText = '';
-            if (n.vlan && n.configured) {
-                metaText = `<span class="badge-neutral font-mono" style="font-size:9.5px">VLAN ${n.vlan}</span>`;
-            } else if (n.type === 'switch') {
-                if (n.online === false) {
-                    metaText = `<span class="badge-status badge-status-danger" style="font-size:9.5px">Offline</span>`;
-                } else if (n.rules_synced) {
-                    metaText = `<span class="badge-status badge-status-success" style="font-size:9.5px">${n.flow_count} rules</span>`;
-                } else {
-                    metaText = `<span class="badge-status badge-status-warning" style="font-size:9.5px">Chưa nạp</span>`;
-                }
-            } else if (n.type === 'router' || n.type === 'cloud') {
-                metaText = n.online ? `<span class="badge-status badge-status-success" style="font-size:9.5px">UP</span>` : `<span class="badge-status badge-status-danger" style="font-size:9.5px">DOWN</span>`;
-            }
+            const metaText = formatNodeMeta(n);
 
             div.innerHTML = `
                 <div class="net-node-icon ${nodeClass}"><i class="fas ${iconClass}"></i></div>
@@ -2188,7 +2906,12 @@ async function loadDiagram(silent = false) {
                     <span class="net-node-meta">${metaText}</span>
                 </div>
             `;
-            div.title = n.type === 'switch' && n.dpid ? `${n.label} | DPID: ${n.dpid} | Kéo thả để sắp xếp` : `${n.label} (Kéo thả để di chuyển)`;
+            if (n.type === 'vlan_card') {
+                const ptxt = (n.ports && n.ports.length) ? n.ports.join(', ') : 'N/A';
+                div.title = `${n.label} (${n.vlan_name || ''}) | Subnet: ${n.subnet || 'N/A'} | Access Ports: ${ptxt}`;
+            } else {
+                div.title = n.type === 'switch' && n.dpid ? `${n.label} | DPID: ${n.dpid} | Kéo thả để sắp xếp` : `${n.label} (Kéo thả để di chuyển)`;
+            }
             nodesEl.appendChild(div);
         });
 
@@ -2395,7 +3118,7 @@ async function loadVlans() {
     const tbody = document.getElementById('vlanTableBody');
     tbody.innerHTML = '<tr><td colspan="7" class="text-center py-4 text-muted"><div class="spinner-border spinner-border-sm"></div><p class="small mt-2 mb-0">Đang tải danh sách VLAN...</p></td></tr>';
     try {
-        const resp = await fetch('/api/vlans?site=all');
+        const resp = await fetch('/api/vlans?site=all', { cache: 'no-store' });
         const data = await resp.json();
         if (data.status !== 'ok') { showToast(data.message, 'error'); return; }
 
@@ -2496,7 +3219,7 @@ function renderVlans() {
             <td><code class="font-mono text-muted">${v.subnet}</code></td>
             <td><span class="small font-mono text-secondary">${v.router_gw || v.gateway}</span></td>
             <td>${v.deployed
-                ? '<span class="badge-status badge-status-success"><i class="fas fa-check-circle me-1"></i>Đã triển khai</span>'
+                ? '<span class="badge-neutral"><span class="dot dot-green me-1"></span>Đã triển khai</span>'
                 : '<span class="badge-status badge-status-warning"><i class="fas fa-clock me-1"></i>Chưa triển khai</span>'}</td>
             <td>
                 <div class="d-flex gap-1 justify-content-end">
@@ -2938,7 +3661,7 @@ let currentPolicySite = 'hq';
 async function loadPolicies(site = null) {
     if (site) currentPolicySite = site;
     try {
-        const resp = await fetch(`/api/policies?site=${currentPolicySite}`);
+        const resp = await fetch(`/api/policies?site=${currentPolicySite}`, { cache: 'no-store' });
         const data = await resp.json();
         if (data.status !== 'ok') return;
 
@@ -3091,6 +3814,15 @@ async function loadTelemetryStatus() {
             const elPath = document.getElementById('t-filepath');
             if (elPath) elPath.textContent = filePath;
 
+            const devTel = data.device_telemetry || {};
+            const setTxt = (id, txt) => { const e = document.getElementById(id); if (e) e.textContent = txt; };
+            setTxt('t-cpu-ctrl', devTel.controller ? `${Number(devTel.controller.cpu_pct || 0).toFixed(1)}%` : '--%');
+            setTxt('t-cpu-hq1', devTel['hq-edge-1'] ? `${Number(devTel['hq-edge-1'].cpu_pct || 0).toFixed(1)}%` : '--%');
+            const brKey = Object.keys(devTel).find(k => k.startsWith('br'));
+            setTxt('t-cpu-br', brKey ? `${Number(devTel[brKey].cpu_pct || 0).toFixed(1)}%` : '--%');
+            const tmpls = (data.tunnels || {})['tun-mpls'] || {};
+            setTxt('t-wan-queue', `${tmpls.queue_drops || 0} / ${tmpls.queue_overlimits || 0} / ${tmpls.backlog_bytes || 0}B`);
+
             // Cap nhat Badge & Nut dieu khien Bật/Tắt Ghi
             const elBadge = document.getElementById('recordingBadge');
             const elBtn = document.getElementById('btnToggleRecording');
@@ -3100,7 +3832,7 @@ async function loadTelemetryStatus() {
             if (isTelemetryRecording) {
                 if (elBadge) {
                     elBadge.className = 'badge bg-danger-subtle text-danger border border-danger-subtle px-2 py-1 font-mono';
-                    elBadge.innerHTML = '<i class="fas fa-circle text-danger me-1" style="font-size:9px"></i>ĐANG GHI DATASET';
+                    elBadge.innerHTML = '<i class="fas fa-circle text-secondary me-1" style="font-size:9px"></i>ĐANG GHI DATASET';
                 }
                 if (elBtn) {
                     elBtn.className = 'btn btn-sm btn-outline-danger px-3 fw-semibold';
@@ -3156,7 +3888,7 @@ async function toggleTelemetryRecording() {
 }
 
 // ════════════════════════════════════════════
-// 9. SD-WAN VSMART MONITOR & PATH STEERING
+// 9. SD-WAN MONITOR & PATH STEERING
 // ════════════════════════════════════════════
 let selectedBranchId = 'branch';
 
@@ -3171,8 +3903,10 @@ async function loadSdwan() {
         const json = await res.json();
 
         if (json.status !== 'ok' || !json.data) {
-            document.getElementById('sdwanSyncStatus').innerHTML =
-                '<i class="fas fa-exclamation-triangle me-1 text-warning"></i>' + (json.message || 'Đang chờ Controller...');
+            const syncEl = document.getElementById('sdwanSyncStatus');
+            if (syncEl) {
+                syncEl.innerHTML = '<i class="fas fa-exclamation-triangle me-1 text-secondary"></i>' + (json.message || 'Đang chờ Controller...');
+            }
             return;
         }
 
@@ -3246,35 +3980,41 @@ async function loadSdwan() {
         }
 
         // MPLS Status UI
-        const mplsUp = mplsTun && mplsTun.status === 'UP' && (mplsTun.latency_ms === null || mplsTun.latency_ms < 9000);
+        const mplsLatValid = mplsTun && typeof mplsTun.latency_ms === 'number' && !isNaN(mplsTun.latency_ms) && mplsTun.latency_ms < 9000;
+        const mplsLossValid = mplsTun && typeof mplsTun.loss_pct === 'number' && !isNaN(mplsTun.loss_pct);
+        const mplsStatusStr = (mplsTun && mplsTun.status) ? mplsTun.status : 'DOWN';
+        const mplsUp = mplsStatusStr === 'UP' && (!mplsTun || mplsTun.latency_ms === null || mplsTun.latency_ms === undefined || mplsLatValid);
         const badgeMpls = document.getElementById('sdwan-badge-mpls');
         if (badgeMpls) {
-            badgeMpls.textContent = mplsTun ? mplsTun.status : 'DOWN';
-            badgeMpls.className = mplsUp ? 'badge-status badge-status-success' : 'badge-status badge-status-danger';
+            badgeMpls.innerHTML = mplsUp ? `<span class="dot dot-green me-1"></span>UP` : mplsStatusStr;
+            badgeMpls.className = mplsUp ? 'badge-neutral' : 'badge-status badge-status-danger';
         }
         const latMplsEl = document.getElementById('sdwan-lat-mpls');
         if (latMplsEl) {
-            latMplsEl.textContent = (mplsTun && mplsTun.latency_ms !== null && mplsTun.latency_ms < 9000 ? mplsTun.latency_ms.toFixed(1) + ' ms' : (mplsTun && mplsTun.status === 'CONFIGURED' ? '—' : '9999 ms'));
+            latMplsEl.textContent = mplsLatValid ? mplsTun.latency_ms.toFixed(1) + ' ms' : (mplsStatusStr === 'CONFIGURED' ? '—' : '9999 ms');
         }
         const lossMplsEl = document.getElementById('sdwan-loss-mpls');
         if (lossMplsEl) {
-            lossMplsEl.textContent = `Mất gói: ${mplsTun && mplsTun.loss_pct !== null ? mplsTun.loss_pct.toFixed(0) : (mplsTun && mplsTun.status === 'CONFIGURED' ? '—' : '100')}%`;
+            lossMplsEl.textContent = `Mất gói: ${mplsLossValid ? mplsTun.loss_pct.toFixed(0) : (mplsStatusStr === 'CONFIGURED' ? '—' : '100')}%`;
         }
 
         // Internet Status UI
-        const inetUp = inetTun && inetTun.status === 'UP' && (inetTun.latency_ms === null || inetTun.latency_ms < 9000);
+        const inetLatValid = inetTun && typeof inetTun.latency_ms === 'number' && !isNaN(inetTun.latency_ms) && inetTun.latency_ms < 9000;
+        const inetLossValid = inetTun && typeof inetTun.loss_pct === 'number' && !isNaN(inetTun.loss_pct);
+        const inetStatusStr = (inetTun && inetTun.status) ? inetTun.status : 'DOWN';
+        const inetUp = inetStatusStr === 'UP' && (!inetTun || inetTun.latency_ms === null || inetTun.latency_ms === undefined || inetLatValid);
         const badgeInet = document.getElementById('sdwan-badge-inet');
         if (badgeInet) {
-            badgeInet.textContent = inetTun ? inetTun.status : 'DOWN';
-            badgeInet.className = inetUp ? 'badge-status badge-status-success' : 'badge-status badge-status-danger';
+            badgeInet.innerHTML = inetUp ? `<span class="dot dot-green me-1"></span>UP` : inetStatusStr;
+            badgeInet.className = inetUp ? 'badge-neutral' : 'badge-status badge-status-danger';
         }
         const latInetEl = document.getElementById('sdwan-lat-inet');
         if (latInetEl) {
-            latInetEl.textContent = (inetTun && inetTun.latency_ms !== null && inetTun.latency_ms < 9000 ? inetTun.latency_ms.toFixed(1) + ' ms' : (inetTun && inetTun.status === 'CONFIGURED' ? '—' : '9999 ms'));
+            latInetEl.textContent = inetLatValid ? inetTun.latency_ms.toFixed(1) + ' ms' : (inetStatusStr === 'CONFIGURED' ? '—' : '9999 ms');
         }
         const lossInetEl = document.getElementById('sdwan-loss-inet');
         if (lossInetEl) {
-            lossInetEl.textContent = `Mất gói: ${inetTun && inetTun.loss_pct !== null ? inetTun.loss_pct.toFixed(0) : (inetTun && inetTun.status === 'CONFIGURED' ? '—' : '100')}%`;
+            lossInetEl.textContent = `Mất gói: ${inetLossValid ? inetTun.loss_pct.toFixed(0) : (inetStatusStr === 'CONFIGURED' ? '—' : '100')}%`;
         }
 
         // Center Visual Paths Update
@@ -3283,15 +4023,24 @@ async function loadSdwan() {
         const inetBar = document.getElementById('visual-inet-bar');
         const inetBadge = document.getElementById('visual-inet-badge');
 
+        const mplsTitleEl = document.getElementById('visual-mpls-title');
+        if (mplsTitleEl) mplsTitleEl.textContent = `MPLS Underlay (${(mplsTun && mplsTun.name) ? mplsTun.name : 'tun-mpls'})`;
+        const mplsOvEl = document.getElementById('visual-mpls-overlay');
+        if (mplsOvEl) mplsOvEl.textContent = (mplsTun && mplsTun.overlay_ip) ? mplsTun.overlay_ip : '—';
+        const inetTitleEl = document.getElementById('visual-inet-title');
+        if (inetTitleEl) inetTitleEl.textContent = `Internet WAN (${(inetTun && inetTun.name) ? inetTun.name : 'tun-inet'})`;
+        const inetOvEl = document.getElementById('visual-inet-overlay');
+        if (inetOvEl) inetOvEl.textContent = (inetTun && inetTun.overlay_ip) ? inetTun.overlay_ip : '—';
+
         const mplsRtt = document.getElementById('visual-mpls-rtt');
-        if (mplsRtt && mplsTun) mplsRtt.textContent = (mplsTun.latency_ms !== null && mplsTun.latency_ms < 9000 ? mplsTun.latency_ms.toFixed(1) + ' ms' : (mplsTun.status === 'CONFIGURED' ? '—' : '9999 ms'));
+        if (mplsRtt) mplsRtt.textContent = mplsLatValid ? mplsTun.latency_ms.toFixed(1) + ' ms' : (mplsStatusStr === 'CONFIGURED' ? '—' : '9999 ms');
         const mplsLoss = document.getElementById('visual-mpls-loss');
-        if (mplsLoss && mplsTun) mplsLoss.textContent = `${mplsTun.loss_pct !== null ? mplsTun.loss_pct.toFixed(0) : (mplsTun.status === 'CONFIGURED' ? '—' : '100')}%`;
+        if (mplsLoss) mplsLoss.textContent = `${mplsLossValid ? mplsTun.loss_pct.toFixed(0) : (mplsStatusStr === 'CONFIGURED' ? '—' : '100')}%`;
 
         const inetRtt = document.getElementById('visual-inet-rtt');
-        if (inetRtt && inetTun) inetRtt.textContent = (inetTun.latency_ms !== null && inetTun.latency_ms < 9000 ? inetTun.latency_ms.toFixed(1) + ' ms' : (inetTun.status === 'CONFIGURED' ? '—' : '9999 ms'));
+        if (inetRtt) inetRtt.textContent = inetLatValid ? inetTun.latency_ms.toFixed(1) + ' ms' : (inetStatusStr === 'CONFIGURED' ? '—' : '9999 ms');
         const inetLoss = document.getElementById('visual-inet-loss');
-        if (inetLoss && inetTun) inetLoss.textContent = `${inetTun.loss_pct !== null ? inetTun.loss_pct.toFixed(0) : (inetTun.status === 'CONFIGURED' ? '—' : '100')}%`;
+        if (inetLoss) inetLoss.textContent = `${inetLossValid ? inetTun.loss_pct.toFixed(0) : (inetStatusStr === 'CONFIGURED' ? '—' : '100')}%`;
 
         if (mplsTun && mplsTun.status === 'CONFIGURED') {
             mplsBar.style.borderColor = '#CBD5E1';
@@ -3304,31 +4053,40 @@ async function loadSdwan() {
             inetBadge.className = 'badge-neutral';
             inetBadge.textContent = 'CONFIGURED (PENDING SETUP)';
         } else if (mplsUp) {
-            mplsBar.style.borderColor = '#A7F3D0';
-            mplsBar.style.background = '#ECFDF5';
-            mplsBadge.className = 'badge-status badge-status-success';
-            mplsBadge.textContent = 'ACTIVE PRIMARY';
+            mplsBar.style.borderColor = '#CBD5E1';
+            mplsBar.style.background = '#F8FAFC';
+            mplsBadge.className = 'badge-neutral';
+            mplsBadge.innerHTML = '<span class="dot dot-green me-1"></span>ACTIVE PRIMARY';
 
-            inetBar.style.borderColor = '#FDE68A';
-            inetBar.style.background = '#FFFBEB';
-            inetBadge.className = 'badge-status badge-status-warning';
-            inetBadge.textContent = 'HOT STANDBY';
+            inetBar.style.borderColor = '#E2E8F0';
+            inetBar.style.background = '#FFFFFF';
+            inetBadge.className = 'badge-neutral';
+            inetBadge.textContent = inetUp ? 'HOT STANDBY' : 'DOWN';
         } else {
             mplsBar.style.borderColor = '#FECACA';
             mplsBar.style.background = '#FEF2F2';
             mplsBadge.className = 'badge-status badge-status-danger';
             mplsBadge.textContent = 'FAILED / DISCONNECTED';
 
-            inetBar.style.borderColor = '#A7F3D0';
-            inetBar.style.background = '#ECFDF5';
-            inetBadge.className = 'badge-status badge-status-success';
-            inetBadge.textContent = 'ACTIVE (FAILOVER IN USE)';
+            if (inetUp) {
+                inetBar.style.borderColor = '#FDE68A';
+                inetBar.style.background = '#FFFBEB';
+                inetBadge.className = 'badge-status badge-status-warning';
+                inetBadge.textContent = 'ACTIVE (FAILOVER IN USE)';
+            } else {
+                inetBar.style.borderColor = '#FECACA';
+                inetBar.style.background = '#FEF2F2';
+                inetBadge.className = 'badge-status badge-status-danger';
+                inetBadge.textContent = 'FAILED / DISCONNECTED';
+            }
         }
 
         // Subnets Table (Dynamic with Site Tags)
         const subnets = data.subnets || [];
-        document.getElementById('sdwan-subnet-count').textContent = subnets.length;
-        document.getElementById('sdwanTableStatus').textContent = `${subnets.length} subnets`;
+        const subnetCountEl = document.getElementById('sdwan-subnet-count');
+        if (subnetCountEl) subnetCountEl.textContent = subnets.length;
+        const tableStatusEl = document.getElementById('sdwanTableStatus');
+        if (tableStatusEl) tableStatusEl.textContent = `${subnets.length} subnets`;
         const tbody = document.getElementById('sdwanSubnetTableBody');
 
         if (subnets.length === 0) {
@@ -3339,11 +4097,11 @@ async function loadSdwan() {
                 const isBackup = s.current_tunnel === 'tun-inet' || (s.current_tunnel && s.current_tunnel.includes('inet'));
                 const tunBadge = isBackup
                     ? '<span class="badge-status badge-status-warning"><i class="fas fa-globe me-1"></i>Internet (Backup)</span>'
-                    : '<span class="badge-status badge-status-success"><i class="fas fa-network-wired me-1"></i>MPLS (Primary)</span>';
+                    : '<span class="badge-neutral"><span class="dot dot-green me-1"></span>MPLS (Primary)</span>';
 
                 const statusBadge = isBackup
                     ? '<span class="badge-status badge-status-warning"><i class="fas fa-share me-1"></i>Đã Reroute</span>'
-                    : '<span class="badge-status badge-status-success"><i class="fas fa-check me-1"></i>Tối ưu</span>';
+                    : '<span class="small text-secondary"><i class="fas fa-check text-muted me-1"></i>Tối ưu</span>';
 
                 const lat = s.max_latency_ms !== undefined ? s.max_latency_ms : (s.priority === 'critical' ? 40 : (s.priority === 'high' ? 80 : (s.priority === 'low' ? 300 : 150)));
                 const loss = s.max_loss_pct !== undefined ? s.max_loss_pct : (s.priority === 'critical' ? 1.0 : (s.priority === 'high' ? 2.0 : (s.priority === 'low' ? 10.0 : 3.0)));
@@ -3393,8 +4151,11 @@ async function loadSdwan() {
             eventBox.innerHTML = evHtml;
         }
 
-        document.getElementById('sdwanSyncStatus').innerHTML =
-            '<i class="fas fa-check-circle me-1 text-success"></i>BFD &amp; vSmart đang hoạt động';
+        const syncStatusEl = document.getElementById('sdwanSyncStatus');
+        if (syncStatusEl) {
+            syncStatusEl.innerHTML =
+                '<i class="fas fa-check-circle me-1 text-secondary"></i>BFD &amp; SD-WAN đang hoạt động';
+        }
 
     } catch (e) {
         console.warn('Lỗi tải SD-WAN status:', e);
@@ -3508,12 +4269,52 @@ async function submitAddSdwanSite() {
     }
 }
 
+function normalizeYamlLeadingTabs(text) {
+    return (text || '').replace(/^[ \t]+/gm, m => {
+        let col = 0;
+        let out = '';
+        for (const ch of m) {
+            if (ch === '\t') {
+                const add = 8 - (col % 8);
+                out += ' '.repeat(add);
+                col += add;
+            } else {
+                out += ' ';
+                col += 1;
+            }
+        }
+        return out;
+    });
+}
+
 async function openYamlEditorModal() {
     try {
         const res = await fetch('/api/sdwan/yaml/get');
         const json = await res.json();
         if (json.status === 'ok') {
-            document.getElementById('sdwanYamlTextarea').value = json.content;
+            const ta = document.getElementById('sdwanYamlTextarea');
+            ta.value = normalizeYamlLeadingTabs(json.content);
+            if (!ta.dataset.tabBound) {
+                ta.dataset.tabBound = '1';
+                ta.addEventListener('keydown', function(e) {
+                    if (e.key === 'Tab') {
+                        e.preventDefault();
+                        const start = this.selectionStart;
+                        const end = this.selectionEnd;
+                        if (e.shiftKey) {
+                            const lineStart = this.value.lastIndexOf('\n', start - 1) + 1;
+                            if (this.value.slice(lineStart, lineStart + 2) === '  ') {
+                                this.value = this.value.slice(0, lineStart) + this.value.slice(lineStart + 2);
+                                this.selectionStart = Math.max(lineStart, start - 2);
+                                this.selectionEnd = Math.max(lineStart, end - 2);
+                            }
+                        } else {
+                            this.value = this.value.slice(0, start) + '  ' + this.value.slice(end);
+                            this.selectionStart = this.selectionEnd = start + 2;
+                        }
+                    }
+                });
+            }
             new bootstrap.Modal(document.getElementById('sdwanYamlModal')).show();
         } else {
             showToast(json.message, 'error');
@@ -3584,7 +4385,10 @@ async function submitEditSla() {
 }
 
 async function saveYamlConfig() {
-    const content = document.getElementById('sdwanYamlTextarea').value;
+    const ta = document.getElementById('sdwanYamlTextarea');
+    // Tự động chuyển tab (\t) đầu dòng theo tab-stop 8 cột thành dấu cách chuẩn YAML
+    const content = normalizeYamlLeadingTabs(ta.value);
+    ta.value = content;
     try {
         const res = await fetch('/api/sdwan/yaml/save', {
             method: 'POST',
@@ -3621,13 +4425,1424 @@ async function restoreSdwanInterfaces() {
 }
 
 // ════════════════════════════════════════════
+
+// ═════════════════════════════════════════════════════════
+// AI DECISION ENGINE & MULTI-SITE INVENTORY JAVASCRIPT
+// ═════════════════════════════════════════════════════════
+let currentSiteId = 'hq';
+let currentSiteName = 'Trụ sở chính (HQ)';
+let currentDpid = 1;
+let activeCandidateInModal = null;
+let allSitesList = [];
+let incidentCountdownTimer = null;
+let incidentSecondsRemaining = 30;
+
+let merakiTrafficChartInstance = null;
+let merakiLatencyChartInstance = null;
+
+// 1. GLOBAL NETWORK OVERVIEW & SITE SELECTOR
+async function loadOverviewBanner() {
+    try {
+        const res = await fetch('/api/inventory/overview');
+        const json = await res.json();
+        if (json.status !== 'ok') return;
+        const d = json.data;
+
+        document.getElementById('overviewTotalSites').innerText = d.total_sites;
+        document.getElementById('overviewTotalSwitches').innerText = d.total_switches;
+        document.getElementById('overviewTotalWans').innerText = d.total_wan_links;
+        document.getElementById('overviewHealthBadge').innerText = `SD-WAN Health: ${d.sdwan_health_pct}%`;
+
+        const listDiv = document.getElementById('overviewSitesList');
+        listDiv.innerHTML = '';
+
+        d.sites.forEach(s => {
+            const isSelected = s.site_id === currentSiteId;
+            const dotCls = s.status === 'online' ? 'dot-green' : 'dot-red';
+            const statusText = s.status === 'online' ? 'Online' : (s.status === 'alerting' ? 'Alerting' : 'Offline');
+
+            const item = document.createElement('div');
+            item.className = `p-2 rounded border d-flex align-items-center justify-content-between ${isSelected ? 'bg-light border-secondary' : 'bg-white'}`;
+            item.style.cursor = 'pointer';
+            item.onclick = () => selectSite(s.site_id, s.name, s.status);
+
+            item.innerHTML = `
+                <div class="d-flex align-items-center gap-3">
+                    <i class="fas fa-building ${isSelected ? 'text-dark' : 'text-secondary'}"></i>
+                    <div>
+                        <div class="fw-bold small text-dark">${s.name}</div>
+                        <div class="text-muted" style="font-size:11px">${s.location || s.site_id} · ${s.total_wans} WAN · ${s.total_switches} Switches</div>
+                    </div>
+                </div>
+                <div>
+                    <span class="small text-secondary fw-medium"><span class="dot ${dotCls} me-1"></span>${statusText}</span>
+                </div>
+            `;
+            listDiv.appendChild(item);
+        });
+    } catch (e) {
+        console.error('loadOverviewBanner error:', e);
+    }
+}
+
+async function loadSitesSelector() {
+    try {
+        const res = await fetch('/api/inventory/sites');
+        const json = await res.json();
+        if (json.status !== 'ok') return;
+
+        allSitesList = json.sites;
+        renderSitesDropdown(allSitesList);
+    } catch (e) {
+        console.error('loadSitesSelector error:', e);
+    }
+}
+
+function renderSitesDropdown(sites) {
+    const list = document.getElementById('siteDropdownList');
+    list.innerHTML = '';
+
+    sites.forEach(s => {
+        const dotColor = s.status === 'online' ? 'dot-green' : (s.status === 'alerting' ? 'dot-red' : 'dot-red');
+        const a = document.createElement('a');
+        a.className = 'dropdown-item d-flex align-items-center justify-content-between py-2';
+        a.href = '#';
+        a.onclick = (e) => {
+            e.preventDefault();
+            selectSite(s.site_id, s.name, s.status);
+        };
+        a.innerHTML = `
+            <div class="d-flex align-items-center gap-2">
+                <span class="dot ${dotColor}"></span>
+                <span class="fw-semibold small">${s.name}</span>
+            </div>
+            <span class="text-muted small">${s.total_wans} WAN · ${s.total_switches} SW</span>
+        `;
+        list.appendChild(a);
+    });
+}
+
+function filterSiteDropdownList() {
+    const q = document.getElementById('siteSearchInput').value.toLowerCase();
+    const filtered = allSitesList.filter(s => s.name.toLowerCase().includes(q) || s.site_id.toLowerCase().includes(q));
+    renderSitesDropdown(filtered);
+}
+
+function selectSite(siteId, name, status) {
+    currentSiteId = siteId;
+    currentSiteName = name;
+    document.getElementById('currentSiteNameDisplay').innerText = name;
+    const dot = document.getElementById('currentSiteDot');
+    dot.className = 'dot ' + (status === 'online' ? 'dot-green' : 'dot-red');
+
+    showToast(`Đã chuyển sang mạng: ${name}`, 'info');
+
+    loadOverviewBanner();
+    if (document.getElementById('page-meraki-switch').classList.contains('active')) {
+        loadMerakiSwitching(siteId);
+    }
+    if (document.getElementById('page-meraki-sdwan').classList.contains('active')) {
+        loadMerakiSdwan(siteId);
+    }
+}
+
+function toggleOverviewDetails() {
+    const el = document.getElementById('overviewSitesContainer');
+    const icon = document.getElementById('overviewToggleIcon');
+    if (el.style.display === 'none') {
+        el.style.display = 'block';
+        icon.className = 'fas fa-chevron-down';
+    } else {
+        el.style.display = 'none';
+        icon.className = 'fas fa-chevron-up';
+    }
+}
+
+// 2. MULTI-SITE SWITCH PORT VIEW
+async function loadMerakiSwitching(siteId) {
+    try {
+        document.getElementById('merakiSiteNameSpan').innerText = currentSiteName;
+        const res = await fetch(`/api/inventory/sites/${siteId}/switches`);
+        const json = await res.json();
+        if (json.status !== 'ok') return;
+
+        const selector = document.getElementById('merakiSwitchSelector');
+        selector.innerHTML = '';
+        json.switches.forEach(sw => {
+            const opt = document.createElement('option');
+            opt.value = sw.dpid;
+            opt.innerText = `${sw.name} (DPID ${sw.dpid} · ${sw.total_ports} ports)`;
+            if (sw.dpid === currentDpid) opt.selected = true;
+            selector.appendChild(opt);
+        });
+
+        if (json.switches.length > 0) {
+            const selSw = json.switches.find(s => s.dpid === currentDpid) || json.switches[0];
+            currentDpid = selSw.dpid;
+            renderSwitchFaceplateAndTable(selSw);
+        }
+    } catch (e) {
+        console.error('loadMerakiSwitching error:', e);
+    }
+}
+
+function onSwitchSelectChange() {
+    const dpid = parseInt(document.getElementById('merakiSwitchSelector').value);
+    currentDpid = dpid;
+    fetch(`/api/inventory/switches/${dpid}/ports`)
+        .then(r => r.json())
+        .then(json => {
+            if (json.status === 'ok') {
+                renderSwitchFaceplateAndTable(json);
+            }
+        });
+}
+
+function renderSwitchFaceplateAndTable(sw) {
+    document.getElementById('merakiSwitchTitle').innerHTML = `<i class="fas fa-network-wired text-secondary me-2"></i>${sw.name} — ${currentSiteName}`;
+    document.getElementById('faceplateSwitchInfo').innerText = `DPID ${sw.dpid} · ${sw.total_ports} Ports`;
+
+    const topRow = document.getElementById('merakiTopRow');
+    const botRow = document.getElementById('merakiBottomRow');
+    topRow.innerHTML = '';
+    botRow.innerHTML = '';
+
+    const ports = sw.ports || [];
+    ports.forEach(p => {
+        const isUp = p.status === 'UP';
+        const isTrunk = p.port_type === 'TRUNK';
+        const isSkip = p.status === 'DISABLED';
+        const boxClass = isSkip ? 'port-disabled' : (isUp ? 'port-up' : 'port-down') + (isTrunk ? ' port-uplink' : '');
+
+        const box = document.createElement('div');
+        box.className = `meraki-port-box ${boxClass}`;
+        box.onclick = () => openEditPortModal(sw.dpid, p);
+
+        const vlanText = isTrunk ? 'Trunk' : (p.vlan ? `V:${p.vlan}` : 'Native 1');
+
+        box.innerHTML = `
+            <div class="port-led"></div>
+            <div class="port-num">${p.port_no}</div>
+            ${isTrunk ? '<div class="port-uplink-arrow"><i class="fas fa-arrow-up"></i></div>' : ''}
+            <div class="port-vlan-badge">${vlanText}</div>
+
+            <!-- Popover thông tin cổng khi di chuột -->
+            <div class="meraki-popover">
+                <h6>Port ${p.port_no}</h6>
+                <div class="meraki-popover-row"><span class="label">Loại (Type):</span><span class="val">${p.port_type}</span></div>
+                <div class="meraki-popover-row"><span class="label">VLAN:</span><span class="val">${p.vlan || 1}</span></div>
+                <div class="meraki-popover-row"><span class="label">Trạng thái:</span><span class="val">${p.status}</span></div>
+                <div class="meraki-popover-row"><span class="label">Đàm phán link:</span><span class="val">${p.speed || 'Auto negotiate'}</span></div>
+                <div class="meraki-popover-row"><span class="label">Lưu lượng:</span><span class="val">${formatBytes(p.rx_bytes)} / ${formatBytes(p.tx_bytes)}</span></div>
+            </div>
+        `;
+
+        if (p.port_no % 2 !== 0) {
+            topRow.appendChild(box);
+        } else {
+            botRow.appendChild(box);
+        }
+    });
+
+    // Render table
+    const tbody = document.getElementById('merakiPortsTableBody');
+    tbody.innerHTML = '';
+    ports.forEach(p => {
+        const tr = document.createElement('tr');
+        const isUp = p.status === 'UP';
+        const isTrunk = p.port_type === 'TRUNK';
+        tr.innerHTML = `
+            <td><input type="checkbox" class="form-check-input"></td>
+            <td class="fw-bold">${p.port_no} ${isTrunk ? '<i class="fas fa-arrow-up text-secondary small ms-1"></i>' : ''}</td>
+            <td>${p.name || 'Port ' + p.port_no}</td>
+            <td><span class="badge ${isTrunk ? 'bg-primary-subtle text-primary' : 'bg-light text-dark border'}">${p.port_type}</span></td>
+            <td>${isTrunk ? 'native 1 (all)' : 'VLAN ' + (p.vlan || 1)}</td>
+            <td><span class="badge-neutral">${isUp ? '<span class="dot dot-green me-1"></span>' : ''}${p.status}</span></td>
+            <td class="small text-muted">${p.speed || 'Auto negotiate'}</td>
+            <td class="font-mono small">${formatBytes(p.tx_bytes)} sent, ${formatBytes(p.rx_bytes)} recv</td>
+            <td class="text-end">
+                <button class="btn btn-xs btn-outline-primary py-0 px-2" onclick="openEditPortModal(${sw.dpid}, ${JSON.stringify(p).replace(/"/g, '&quot;')})">Edit</button>
+            </td>
+        `;
+        tbody.appendChild(tr);
+    });
+}
+
+function filterPortsTable() {
+    const q = document.getElementById('portTableSearch').value.toLowerCase();
+    const rows = document.querySelectorAll('#merakiPortsTableBody tr');
+    rows.forEach(r => {
+        r.style.display = r.innerText.toLowerCase().includes(q) ? '' : 'none';
+    });
+}
+
+function openEditPortModal(dpid, port) {
+    document.getElementById('editPortModalTitle').innerText = `Update Port ${port.port_no} — Switch DPID ${dpid}`;
+    document.getElementById('editPortDpid').value = dpid;
+    document.getElementById('editPortNumber').value = port.port_no;
+    document.getElementById('editPortName').value = port.name || `Port ${port.port_no}`;
+    document.getElementById('editPortStatusEnabled').checked = port.status !== 'DISABLED';
+    document.getElementById('editPortVlan').value = port.vlan || 10;
+
+    if (port.port_type === 'TRUNK') {
+        document.getElementById('editPortTypeTrunk').checked = true;
+    } else {
+        document.getElementById('editPortTypeAccess').checked = true;
+    }
+
+    document.getElementById('portDryRunPreviewContainer').classList.add('d-none');
+    const modal = new bootstrap.Modal(document.getElementById('merakiEditPortModal'));
+    modal.show();
+}
+
+function previewPortDryRun() {
+    const dpid = document.getElementById('editPortDpid').value;
+    const portNo = document.getElementById('editPortNumber').value;
+    const vlan = document.getElementById('editPortVlan').value;
+    const isTrunk = document.getElementById('editPortTypeTrunk').checked;
+
+    const diffText = `--- vlan_config.yaml (current)
++++ vlan_config.yaml (proposed dry-run)
+@@ DPID ${dpid} Port ${portNo} @@
+-  status: CURRENT
++  port: ${portNo}
++  type: ${isTrunk ? 'TRUNK' : 'ACCESS'}
++  vlan: ${vlan}
++  action: APPLY_OPENFLOW_FLOW_RULE`;
+
+    document.getElementById('portDryRunPreviewText').innerText = diffText;
+    document.getElementById('portDryRunPreviewContainer').classList.remove('d-none');
+}
+
+async function applyPortUpdate() {
+    const dpid = parseInt(document.getElementById('editPortDpid').value);
+    const portNo = parseInt(document.getElementById('editPortNumber').value);
+    const vlan = parseInt(document.getElementById('editPortVlan').value);
+    const isTrunk = document.getElementById('editPortTypeTrunk').checked;
+
+    showToast('Đang áp dụng thay đổi cổng xuống Ryu Controller...', 'info');
+    try {
+        const getRes = await fetch('/api/port-assignments');
+        const getData = await getRes.json();
+        let assignments = [];
+        if (getData.switches) {
+            getData.switches.forEach(sw => {
+                const sDpid = sw.dpid;
+                (sw.access_ports || []).forEach(ap => {
+                    if (!(sDpid === dpid && ap.port === portNo)) {
+                        assignments.push({ dpid: sDpid, port: ap.port, vlan: ap.vlan, desc: ap.desc || '' });
+                    }
+                });
+            });
+        }
+        assignments.push({ dpid: dpid, port: portNo, vlan: vlan, desc: `Port ${portNo} VLAN ${vlan}` });
+
+        const saveRes = await fetch('/api/port-assignments/save', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ assignments: assignments })
+        });
+        const saveJson = await saveRes.json();
+        const modalEl = document.getElementById('merakiEditPortModal');
+        const modalInst = bootstrap.Modal.getInstance(modalEl);
+        if (modalInst) modalInst.hide();
+
+        if (saveJson.status === 'ok') {
+            showToast(`Cập nhật cổng ${portNo} thành công! Đã nạp Flow Table vào Ryu DPID ${dpid}.`, 'success');
+            loadMerakiSwitching(currentSiteId);
+        } else {
+            showToast('Lỗi cập nhật cổng: ' + saveJson.message, 'error');
+        }
+    } catch (e) {
+        showToast('Lỗi gửi yêu cầu cập nhật cổng: ' + e, 'error');
+    }
+}
+
+// 3. SD-WAN UPLINKS VIEW (Zero Mock / Fast 1s Live Polling + Zoom Modal)
+let sdwanPollTimer = null;
+let sdwanZoomChartInstance = null;
+let activeZoomChartType = null;
+
+async function loadMerakiSdwan(siteId) {
+    if (sdwanPollTimer) {
+        clearInterval(sdwanPollTimer);
+        sdwanPollTimer = null;
+    }
+    const targetSite = siteId || currentSiteId || 'hq';
+    await fetchAndUpdateSdwanTelemetry(targetSite, true);
+
+    // Chu kỳ polling thời gian thực mỗi 1 giây khi tab đang mở
+    sdwanPollTimer = setInterval(() => {
+        const pageEl = document.getElementById('page-meraki-sdwan');
+        if (pageEl && pageEl.classList.contains('active')) {
+            fetchAndUpdateSdwanTelemetry(currentSiteId || targetSite, false);
+        } else {
+            clearInterval(sdwanPollTimer);
+            sdwanPollTimer = null;
+        }
+    }, 1000);
+}
+
+async function fetchAndUpdateSdwanTelemetry(siteId, isInitial = false) {
+    try {
+        const [wansRes, liveRes] = await Promise.all([
+            fetch(`/api/inventory/sites/${siteId}/wans`),
+            fetch(`/api/sdwan/telemetry/live`)
+        ]);
+        const wansJson = await wansRes.json();
+        const liveJson = await liveRes.json();
+
+        if (wansJson.status !== 'ok') return;
+
+        const subTitleEl = document.getElementById('merakiSdwanSubTitle');
+        if (subTitleEl) {
+            subTitleEl.textContent = `Site đang xem: ${currentSiteName} (${siteId.toUpperCase()}) · Cập nhật trực tiếp mỗi 1 giây`;
+        }
+
+        const liveTunnels = (liveJson.status === 'ok' && liveJson.tunnels) ? liveJson.tunnels : {};
+        const isStale = liveJson.is_stale || false;
+        const lastUpd = liveJson.last_update || '--';
+
+        const row = document.getElementById('merakiWanCardsRow');
+        row.innerHTML = '';
+
+        wansJson.wan_links.forEach((w) => {
+            const isMpls = w.color.toLowerCase().includes('mpls');
+            const tunKey = isMpls ? 'tun-mpls' : 'tun-inet';
+            const liveTun = liveTunnels[tunKey] || {};
+
+            const rawLat = (liveTun.latency_ms !== undefined && liveTun.latency_ms !== null) ? Number(liveTun.latency_ms) : Number(w.latency_ms || 0);
+            const rawLoss = (liveTun.loss_pct !== undefined && liveTun.loss_pct !== null) ? Number(liveTun.loss_pct) : Number(w.loss_pct || 0);
+            const rawJit = (liveTun.jitter_ms !== undefined && liveTun.jitter_ms !== null) ? Number(liveTun.jitter_ms) : Number(w.jitter_ms || 0);
+            const rawTput = (liveTun.throughput_kbps !== undefined && liveTun.throughput_kbps !== null) ? Number(liveTun.throughput_kbps) : Number(w.throughput_kbps || 0);
+
+            const tunStatus = liveTun.status || (w.status ? w.status.toUpperCase() : 'DOWN');
+            const isDown = (tunStatus !== 'UP' || rawLat >= 9000);
+
+            const latText = isDown ? 'Timeout' : `${rawLat.toFixed(2)} ms`;
+            const loss = rawLoss.toFixed(1);
+            const jit = rawJit.toFixed(2);
+            const tput = rawTput.toFixed(1);
+
+            const freshnessLabel = isStale
+                ? `<span class="badge bg-warning-subtle text-warning border border-warning-subtle ms-2"><i class="fas fa-exclamation-triangle me-1"></i>STALE (${liveJson.age_seconds || 30}s)</span>`
+                : `<span class="text-muted small ms-2" style="font-size:11px"><i class="fas fa-satellite-dish me-1"></i>Live</span>`;
+
+            const col = document.createElement('div');
+            col.className = 'col-md-6';
+            col.innerHTML = `
+                <div class="meraki-uplink-card h-100 shadow-sm">
+                    <div class="d-flex align-items-center justify-content-between mb-3 border-bottom pb-2">
+                        <div class="d-flex align-items-center gap-2">
+                            <span class="dot ${isStale || isDown ? 'dot-red' : 'dot-green'}"></span>
+                            <h6 class="fw-bold mb-0">${w.name}</h6>
+                            ${freshnessLabel}
+                        </div>
+                        <span class="badge-neutral">${w.transport_type}</span>
+                    </div>
+                    <div class="row g-2 small">
+                        <div class="col-6 text-muted">TYPE</div>
+                        <div class="col-6 fw-semibold text-end">IPv4 (Virtual)</div>
+                        <div class="col-6 text-muted">STATUS</div>
+                        <div class="col-6 fw-semibold text-end ${isDown ? 'text-danger' : 'text-dark'}">
+                            <i class="fas ${isDown ? 'fa-times-circle' : 'fa-check-circle'} text-secondary me-1"></i>${tunStatus}
+                        </div>
+                        <div class="col-6 text-muted">IP ADDRESS</div>
+                        <div class="col-6 font-mono text-end">${w.underlay_ip || '--'}</div>
+                        <div class="col-6 text-muted">GATEWAY</div>
+                        <div class="col-6 font-mono text-end">${w.gateway || '--'}</div>
+                        <div class="col-6 text-muted">TUNNEL OVERLAY</div>
+                        <div class="col-6 font-mono text-end text-primary">${w.overlay_ip || w.tunnel_name || '--'}</div>
+                        <div class="col-6 text-muted">LAST PACKET</div>
+                        <div class="col-6 font-mono text-end text-muted">${lastUpd}</div>
+                    </div>
+                    <div class="mt-3 pt-2 border-top d-flex justify-content-between text-center">
+                        <div>
+                            <div class="fw-bold ${isDown ? 'text-danger' : 'text-primary'} font-mono">${latText}</div>
+                            <div class="text-muted" style="font-size:10px">LATENCY</div>
+                        </div>
+                        <div>
+                            <div class="fw-bold ${rawLoss > 0 ? 'text-danger' : 'text-dark'} font-mono">${loss}%</div>
+                            <div class="text-muted" style="font-size:10px">LOSS</div>
+                        </div>
+                        <div>
+                            <div class="fw-bold text-secondary font-mono">${jit} ms</div>
+                            <div class="text-muted" style="font-size:10px">JITTER</div>
+                        </div>
+                        <div>
+                            <div class="fw-bold text-dark font-mono">${tput} Kb/s</div>
+                            <div class="text-muted" style="font-size:10px">THROUGHPUT</div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            row.appendChild(col);
+        });
+
+        if (isInitial || !merakiTrafficChartInstance || !merakiLatencyChartInstance) {
+            await initMerakiChartsFromHistory(wansJson.wan_links, liveJson);
+        } else {
+            updateMerakiChartsLive(wansJson.wan_links, liveTunnels);
+        }
+    } catch (e) {
+        console.error('fetchAndUpdateSdwanTelemetry error:', e);
+    }
+}
+
+async function initMerakiChartsFromHistory(wanLinks, liveJson = null) {
+    try {
+        const histRes = await fetch('/api/sdwan/telemetry/historical');
+        const histJson = await histRes.json();
+        const records = (histJson.status === 'ok' && histJson.records) ? histJson.records : [];
+        const tunnelHist = (liveJson && Array.isArray(liveJson.history) && liveJson.history.length > 0)
+            ? liveJson.history
+            : (histJson.tunnel_history || []);
+
+        let tLabels = [];
+        let mplsThroughput = [];
+        let inetThroughput = [];
+
+        let lLabels = [];
+        let mplsLatency = [];
+        let inetLatency = [];
+
+        if (tunnelHist.length > 0) {
+            const sampleT = tunnelHist.slice(-20);
+            sampleT.forEach(pt => {
+                const ts = pt.timestamp || '--';
+                tLabels.push(ts);
+                lLabels.push(ts);
+                mplsThroughput.push(((pt.mpls_throughput_kbps || 0) / 1000.0).toFixed(3));
+                inetThroughput.push(((pt.inet_throughput_kbps || 0) / 1000.0).toFixed(3));
+                mplsLatency.push((pt.mpls_latency_ms !== null && pt.mpls_latency_ms < 9000) ? Number(pt.mpls_latency_ms).toFixed(2) : null);
+                inetLatency.push((pt.inet_latency_ms !== null && pt.inet_latency_ms < 9000) ? Number(pt.inet_latency_ms).toFixed(2) : null);
+            });
+        } else {
+            // Fallback sang dữ liệu lịch sử port CSV (nhóm theo timestamp)
+            const uniqueTimes = [...new Set(records.map(r => (r.timestamp || '').substring(11, 19)).filter(Boolean))].slice(-15);
+            tLabels = uniqueTimes;
+            lLabels = uniqueTimes;
+            const liveTuns = (liveJson && liveJson.tunnels) ? liveJson.tunnels : {};
+            const curMplsLat = (liveTuns['tun-mpls'] && liveTuns['tun-mpls'].latency_ms < 9000) ? Number(liveTuns['tun-mpls'].latency_ms).toFixed(2) : null;
+            const curInetLat = (liveTuns['tun-inet'] && liveTuns['tun-inet'].latency_ms < 9000) ? Number(liveTuns['tun-inet'].latency_ms).toFixed(2) : null;
+
+            uniqueTimes.forEach(t => {
+                const subset = records.filter(r => (r.timestamp || '').includes(t));
+                const rxKbps = subset.reduce((acc, cur) => acc + (cur.rx_kbps || 0), 0);
+                const txKbps = subset.reduce((acc, cur) => acc + (cur.tx_kbps || 0), 0);
+                mplsThroughput.push((rxKbps / 1000.0).toFixed(3));
+                inetThroughput.push((txKbps / 1000.0).toFixed(3));
+                mplsLatency.push(curMplsLat);
+                inetLatency.push(curInetLat);
+            });
+        }
+
+        const colors = ['#2563EB', '#06B6D4'];
+
+        if (merakiTrafficChartInstance) merakiTrafficChartInstance.destroy();
+        const tCtx = document.getElementById('merakiLiveTrafficCanvas').getContext('2d');
+        merakiTrafficChartInstance = new Chart(tCtx, {
+            type: 'line',
+            data: {
+                labels: tLabels,
+                datasets: [
+                    { label: 'WAN 1 (MPLS)', data: mplsThroughput, borderColor: colors[0], backgroundColor: colors[0] + '20', fill: true, tension: 0.3 },
+                    { label: 'WAN 2 (INTERNET)', data: inetThroughput, borderColor: colors[1], backgroundColor: colors[1] + '20', fill: true, tension: 0.3 }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                animation: false,
+                scales: { y: { beginAtZero: true, title: { display: true, text: 'Mb/s (Thực tế)' } } },
+                plugins: { legend: { position: 'top' } }
+            }
+        });
+
+        if (merakiLatencyChartInstance) merakiLatencyChartInstance.destroy();
+        const lCtx = document.getElementById('merakiLatencyCanvas').getContext('2d');
+        merakiLatencyChartInstance = new Chart(lCtx, {
+            type: 'line',
+            data: {
+                labels: lLabels,
+                datasets: [
+                    { label: 'WAN 1 (MPLS)', data: mplsLatency, borderColor: colors[0], tension: 0.2, spanGaps: true },
+                    { label: 'WAN 2 (INTERNET)', data: inetLatency, borderColor: colors[1], tension: 0.2, spanGaps: true }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                animation: false,
+                scales: { y: { beginAtZero: true, suggestedMax: 5.0, title: { display: true, text: 'ms (RTT Thực tế)' } } },
+                plugins: { legend: { position: 'top' } }
+            }
+        });
+    } catch (e) {
+        console.error('initMerakiChartsFromHistory error:', e);
+    }
+}
+
+function updateMerakiChartsLive(wanLinks, liveTunnels) {
+    if (!merakiTrafficChartInstance || !merakiLatencyChartInstance) return;
+
+    const nowStr = new Date().toTimeString().substring(0, 8);
+    const mplsTun = liveTunnels['tun-mpls'] || {};
+    const inetTun = liveTunnels['tun-inet'] || {};
+
+    const mplsLat = (mplsTun.latency_ms !== undefined && mplsTun.latency_ms !== null && Number(mplsTun.latency_ms) < 9000)
+        ? Number(mplsTun.latency_ms).toFixed(2)
+        : null;
+    const inetLat = (inetTun.latency_ms !== undefined && inetTun.latency_ms !== null && Number(inetTun.latency_ms) < 9000)
+        ? Number(inetTun.latency_ms).toFixed(2)
+        : null;
+    const mplsMb = mplsTun.throughput_kbps !== undefined && mplsTun.throughput_kbps !== null
+        ? (Number(mplsTun.throughput_kbps) / 1000.0).toFixed(3)
+        : '0.000';
+    const inetMb = inetTun.throughput_kbps !== undefined && inetTun.throughput_kbps !== null
+        ? (Number(inetTun.throughput_kbps) / 1000.0).toFixed(3)
+        : '0.000';
+
+    // Cập nhật Traffic Chart
+    const tData = merakiTrafficChartInstance.data;
+    tData.labels.push(nowStr);
+    if (tData.labels.length > 20) tData.labels.shift();
+    if (tData.datasets[0]) {
+        tData.datasets[0].data.push(mplsMb);
+        if (tData.datasets[0].data.length > 20) tData.datasets[0].data.shift();
+    }
+    if (tData.datasets[1]) {
+        tData.datasets[1].data.push(inetMb);
+        if (tData.datasets[1].data.length > 20) tData.datasets[1].data.shift();
+    }
+    merakiTrafficChartInstance.update('none');
+
+    // Cập nhật Latency Chart
+    const lData = merakiLatencyChartInstance.data;
+    lData.labels.push(nowStr);
+    if (lData.labels.length > 20) lData.labels.shift();
+    if (lData.datasets[0]) {
+        lData.datasets[0].data.push(mplsLat);
+        if (lData.datasets[0].data.length > 20) lData.datasets[0].data.shift();
+    }
+    if (lData.datasets[1]) {
+        lData.datasets[1].data.push(inetLat);
+        if (lData.datasets[1].data.length > 20) lData.datasets[1].data.shift();
+    }
+    merakiLatencyChartInstance.update('none');
+
+    // Đồng bộ trực tiếp nếu modal Phóng to đang mở
+    if (sdwanZoomChartInstance && activeZoomChartType) {
+        const srcChart = activeZoomChartType === 'traffic' ? merakiTrafficChartInstance : merakiLatencyChartInstance;
+        if (srcChart) {
+            sdwanZoomChartInstance.data.labels = [...srcChart.data.labels];
+            srcChart.data.datasets.forEach((ds, idx) => {
+                if (sdwanZoomChartInstance.data.datasets[idx]) {
+                    sdwanZoomChartInstance.data.datasets[idx].data = [...ds.data];
+                }
+            });
+            sdwanZoomChartInstance.update('none');
+        }
+    }
+}
+
+function openSdwanChartZoom(type) {
+    const srcChart = type === 'traffic' ? merakiTrafficChartInstance : merakiLatencyChartInstance;
+    if (!srcChart) {
+        showToast('Biểu đồ chưa sẵn sàng để phóng to.', 'warning');
+        return;
+    }
+
+    activeZoomChartType = type;
+    const titleEl = document.getElementById('sdwanZoomModalTitle');
+    if (titleEl) {
+        titleEl.innerHTML = type === 'traffic'
+            ? '<i class="fas fa-chart-line text-secondary me-2"></i>Uplink Traffic (Mb/s) — Chi tiết thời gian thực'
+            : '<i class="fas fa-heartbeat text-secondary me-2"></i>Latency (ms) — Chi tiết thời gian thực';
+    }
+
+    if (sdwanZoomChartInstance) {
+        sdwanZoomChartInstance.destroy();
+        sdwanZoomChartInstance = null;
+    }
+
+    const modalEl = document.getElementById('sdwanZoomChartModal');
+    const modal = new bootstrap.Modal(modalEl);
+    modal.show();
+
+    const zCtx = document.getElementById('sdwanZoomCanvas').getContext('2d');
+    const clonedDatasets = srcChart.data.datasets.map(ds => ({
+        ...ds,
+        data: [...ds.data]
+    }));
+
+    sdwanZoomChartInstance = new Chart(zCtx, {
+        type: 'line',
+        data: {
+            labels: [...srcChart.data.labels],
+            datasets: clonedDatasets
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            animation: false,
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    suggestedMax: type === 'latency' ? 5.0 : undefined,
+                    title: { display: true, text: type === 'traffic' ? 'Mb/s (Thực tế)' : 'ms (RTT Thực tế)' }
+                }
+            },
+            plugins: { legend: { position: 'top' } }
+        }
+    });
+
+    modalEl.addEventListener('hidden.bs.modal', () => {
+        if (sdwanZoomChartInstance) {
+            sdwanZoomChartInstance.destroy();
+            sdwanZoomChartInstance = null;
+        }
+        activeZoomChartType = null;
+    }, { once: true });
+}
+
+// 4. AI DECISION ENGINE & INTENT PIPELINE
+let currentPhase3IntentId = sessionStorage.getItem('phase3_active_intent_id') || null;
+
+function _refreshAllNetworkTabs() {
+    try { loadVlans(); } catch (e) {}
+    try { loadPolicies(); } catch (e) {}
+    try { loadSitesSelector(); } catch (e) {}
+    try { loadTopology(true); } catch (e) {}
+    try { loadDiagram(true); } catch (e) {}
+    try { loadSdwan(); } catch (e) {}
+    try { refreshStatus(); } catch (e) {}
+}
+
+function onPhase3ExecModeChange() {
+    const modeSel = document.getElementById('phase3ExecModeSelect');
+    const hint = document.getElementById('phase3ExecModeHint');
+    if (!modeSel || !hint) return;
+    if (modeSel.value === 'MOCK_EXECUTION') {
+        hint.className = 'small text-warning-emphasis fw-semibold';
+        hint.innerHTML = '<i class="fas fa-triangle-exclamation me-1"></i>Chế độ Mô phỏng an toàn: KHÔNG ghi YAML và KHÔNG làm thay đổi các tab VLAN/ACL/SD-WAN.';
+    } else {
+        hint.className = 'small text-success fw-semibold';
+        hint.innerHTML = '<i class="fas fa-network-wired me-1"></i>Sẽ áp dụng cấu hình thật xuống YAML, Ryu/OVS, Router &amp; đồng bộ các tab Quản lý.';
+    }
+}
+
+function loadIntentPage() {
+    loadIncidents();
+    loadConfigDrift();
+    loadProposals();
+    loadExecutionJobs();
+    loadAuditLogs();
+}
+
+function setIntentPrompt(text) {
+    document.getElementById('aiIntentInput').value = text;
+}
+
+function _renderStateBadge(state) {
+    const map = {
+        'PENDING_APPROVAL': 'bg-warning-subtle text-warning-emphasis border-warning-subtle',
+        'APPROVED': 'bg-primary-subtle text-primary border-primary-subtle',
+        'EXECUTING': 'bg-info-subtle text-info-emphasis border-info-subtle',
+        'SUCCEEDED': 'bg-success-subtle text-success border-success-subtle',
+        'PARTIAL_FAILURE': 'bg-danger-subtle text-danger border-danger-subtle',
+        'FAILED': 'bg-danger-subtle text-danger border-danger-subtle',
+        'ROLLED_BACK': 'bg-secondary-subtle text-secondary border-secondary-subtle',
+        'ROLLBACK_FAILED': 'bg-danger text-white',
+        'REJECTED': 'bg-dark-subtle text-dark',
+        'STALE': 'bg-warning text-dark',
+        'EXPIRED': 'bg-secondary text-white',
+    };
+    const cls = map[state] || 'bg-light text-secondary';
+    return `<span class="badge border ${cls}">${state || 'UNKNOWN'}</span>`;
+}
+
+function _renderIntentBanner(intent, summary) {
+    const banner = document.getElementById('intentParseStatusBanner');
+    if (!banner || !intent) return;
+    if (intent.status === 'VALID') {
+        banner.innerHTML = `<div class="alert alert-light border py-2 px-3 small mb-0">
+            <strong>[${intent.domain}/${intent.operation}]</strong> Trạng thái: <span class="badge bg-success-subtle text-success border">VALID</span>
+            — Site: <code>${intent.target_site}</code> | Tham số: <code class="font-mono">${JSON.stringify(intent.explicit_parameters)}</code>
+        </div>`;
+        return;
+    }
+    const msgs = (intent.missing_information && intent.missing_information.length)
+        ? intent.missing_information
+        : (intent.unsupported_requirements || [summary || 'Không đủ điều kiện sinh phương án']);
+    const alertCls = intent.status === 'CONFLICT' ? 'alert-danger' : (intent.status === 'UNSUPPORTED' ? 'alert-secondary' : 'alert-warning');
+    banner.innerHTML = `<div class="alert ${alertCls} py-2 px-3 small mb-0">
+        <div class="fw-bold mb-1">Trạng thái Intent: ${intent.status} (${intent.domain || 'UNKNOWN'})</div>
+        <ul class="mb-0 ps-3">${msgs.map(m => `<li>${m}</li>`).join('')}</ul>
+    </div>`;
+}
+
+async function submitIntentPrompt() {
+    const prompt = document.getElementById('aiIntentInput').value.trim();
+    if (!prompt) {
+        showToast('Vui lòng nhập nội dung Intent!', 'warning');
+        return;
+    }
+
+    const btn = document.getElementById('btnSubmitIntent');
+    btn.disabled = true;
+    btn.innerHTML = '<i class="fas fa-spinner fa-spin me-1"></i> AI đang phân tích...';
+
+    try {
+        const res = await fetch('/api/decision/intent/parse', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ prompt: prompt })
+        });
+        const json = await res.json();
+        btn.disabled = false;
+        btn.innerHTML = 'Phân tích Intent';
+
+        if (json.status !== 'ok') {
+            showToast(json.message || 'Lỗi phân tích Intent', 'error');
+            return;
+        }
+
+        _renderIntentBanner(json.intent, json.summary);
+        const toastType = (json.intent && json.intent.status === 'VALID') ? 'success' : 'warning';
+        showToast(json.summary || `Đã sinh ${json.candidates_count} phương án cấu hình.`, toastType);
+        currentPhase3IntentId = (json.intent && json.intent.intent_id) ? json.intent.intent_id : null;
+        if (currentPhase3IntentId) {
+            sessionStorage.setItem('phase3_active_intent_id', currentPhase3IntentId);
+        } else {
+            sessionStorage.removeItem('phase3_active_intent_id');
+        }
+        const merged = (json.proposals && json.proposals.length > 0)
+            ? json.proposals.map((p, i) => ({ ...(json.candidates[i] || {}), ...p }))
+            : (json.candidates || []);
+        renderCandidatesProposals(merged);
+        loadAuditLogs();
+    } catch (e) {
+        btn.disabled = false;
+        btn.innerHTML = 'Phân tích Intent';
+        showToast('Lỗi kết nối máy chủ: ' + e, 'error');
+    }
+}
+
+async function loadProposals() {
+    try {
+        const url = currentPhase3IntentId
+            ? `/api/decision/proposals?intent_id=${encodeURIComponent(currentPhase3IntentId)}`
+            : '/api/decision/proposals?latest_only=1';
+        const res = await fetch(url, { cache: 'no-store' });
+        const json = await res.json();
+        if (json.status !== 'ok') return;
+
+        const merged = (json.proposals || []).map(p => ({ ...(p.candidate || {}), ...p }));
+        renderCandidatesProposals(merged);
+    } catch (e) {
+        console.error('loadProposals error:', e);
+    }
+}
+
+async function clearDecisionProposals() {
+    try {
+        const res = await fetch('/api/decision/proposals/clear', { method: 'POST' });
+        const json = await res.json();
+        currentPhase3IntentId = null;
+        sessionStorage.removeItem('phase3_active_intent_id');
+        renderCandidatesProposals([]);
+        const banner = document.getElementById('intentParseStatusBanner');
+        if (banner) banner.innerHTML = '';
+        if (json.status === 'ok') {
+            showToast(json.message || 'Đã dọn sạch danh sách phương án.', 'info');
+            loadAuditLogs();
+        }
+    } catch (e) {
+        showToast('Lỗi dọn danh sách: ' + e, 'error');
+    }
+}
+
+function renderCandidatesProposals(candidates) {
+    const container = document.getElementById('proposalsGridContainer');
+    container.innerHTML = '';
+    document.getElementById('proposalsCountBadge').innerText = `${candidates.length} phương án`;
+
+    if (!candidates || candidates.length === 0) {
+        container.innerHTML = `<div class="text-center py-4 text-muted">Không có phương án hợp lệ nào được sinh cho yêu cầu hiện tại.</div>`;
+        return;
+    }
+
+    candidates.forEach((c, idx) => {
+        const isValid = c.validation_status === 'VALID';
+        const isRec = idx === 0 && isValid;
+        const col = document.createElement('div');
+        col.className = 'col-md-4';
+
+        const card = document.createElement('div');
+        card.className = `candidate-card h-100 d-flex flex-column ${isRec ? 'recommended' : ''}`;
+        const sb = c.score_breakdown || {};
+        const scoreStr = (typeof c.ranking_score === 'number') ? `${c.ranking_score.toFixed(1)}/100` : '--';
+        const valErrors = (c.validation_details && c.validation_details.error_messages) ? c.validation_details.error_messages : [];
+        const propState = c.state || 'PENDING_APPROVAL';
+        const canAct = isValid && propState === 'PENDING_APPROVAL';
+        const canExec = isValid && propState === 'APPROVED';
+
+        card.innerHTML = `
+            <div class="d-flex align-items-center justify-content-between mb-2">
+                <span class="badge ${isRec ? 'bg-primary' : 'bg-secondary'} font-mono">Rank #${idx + 1} · ${c.strategy_type || 'N/A'}</span>
+                ${_renderStateBadge(propState)}
+            </div>
+            <h6 class="fw-bold mb-1">${c.candidate_name || c.candidate_id}</h6>
+            <p class="text-muted small mb-2">${c.description || ''}</p>
+            ${c.recommendation_reason ? `<div class="small text-secondary mb-2 fst-italic">${c.recommendation_reason}</div>` : ''}
+            ${valErrors.length ? `<div class="alert alert-danger py-1 px-2 small mb-2">${valErrors.join('<br>')}</div>` : ''}
+
+            <div class="bg-light p-2 rounded mb-3 small">
+                <div class="d-flex justify-content-between mb-1">
+                    <span class="text-muted">Điểm tổng MCDA:</span>
+                    <strong class="text-primary font-mono">${scoreStr}</strong>
+                </div>
+                <div class="d-flex justify-content-between mb-1" style="font-size:11px">
+                    <span class="text-muted">Intent / Security / Risk:</span>
+                    <span class="fw-bold font-mono">${sb.intent_score ?? '--'} / ${sb.security_score ?? '--'} / ${sb.risk_score ?? '--'} (${c.risk_level || 'LOW'})</span>
+                </div>
+                <div class="d-flex justify-content-between" style="font-size:11px">
+                    <span class="text-muted">Resource / Diff:</span>
+                    <span class="fw-bold font-mono">${sb.resource_score ?? '--'} / ${sb.diff_score ?? '--'}</span>
+                </div>
+            </div>
+
+            <div class="d-flex gap-2 mt-auto">
+                <button class="btn btn-sm btn-outline-primary flex-fill" onclick="openDryRunModal('${c.candidate_id}')">
+                    <i class="fas fa-eye me-1"></i> Dry-Run Diff
+                </button>
+                ${canAct ? `<button class="btn btn-sm btn-success flex-fill" onclick="approveProposal('${c.candidate_id}')"><i class="fas fa-check me-1"></i> Duyệt</button>` : ''}
+                ${canExec ? `<button class="btn btn-sm btn-primary flex-fill" onclick="openDryRunModal('${c.candidate_id}')"><i class="fas fa-play me-1"></i> Thực thi</button>` : ''}
+                ${canAct ? `<button class="btn btn-sm btn-outline-danger" onclick="rejectProposal('${c.candidate_id}')"><i class="fas fa-times"></i></button>` : ''}
+            </div>
+        `;
+        col.appendChild(card);
+        container.appendChild(col);
+    });
+}
+
+async function openDryRunModal(candidateId) {
+    try {
+        const res = await fetch(`/api/decision/dry-run/${candidateId}`);
+        const json = await res.json();
+        if (json.status !== 'ok') {
+            showToast(json.message || 'Lỗi sinh Dry-run', 'error');
+            return;
+        }
+
+        const dr = json.dry_run;
+        activeCandidateInModal = candidateId;
+
+        document.getElementById('dryRunModalTitle').innerHTML = `<i class="fas fa-shield-halved me-2"></i>Dry-Run Preview — ${candidateId}`;
+        document.getElementById('dryRunSnapshotId').innerText = dr.base_config_hash ? dr.base_config_hash.substring(0, 16) + '...' : 'Snapshot Backup';
+
+        const stepsList = document.getElementById('dryRunStepsList');
+        stepsList.innerHTML = '';
+        dr.steps.forEach(s => {
+            const item = document.createElement('div');
+            item.className = 'list-group-item d-flex align-items-center justify-content-between py-2';
+            item.innerHTML = `
+                <div>
+                    <span class="badge bg-primary-subtle text-primary me-2">Bước ${s.step_id}</span>
+                    <strong class="small">${s.action_type}</strong> — <span class="text-muted small">${s.description}</span>
+                    <div class="font-mono text-muted mt-1" style="font-size:11px">&gt; ${s.command_preview}</div>
+                </div>
+                <span class="badge bg-secondary-subtle text-secondary border border-secondary-subtle"><i class="fas fa-clock me-1"></i>${s.status || 'PENDING'}</span>
+            `;
+            stepsList.appendChild(item);
+        });
+
+        document.getElementById('dryRunBeforeDiff').innerText = dr.before_diff || '# Không có cấu hình trước';
+        document.getElementById('dryRunAfterDiff').innerText = dr.after_diff || '# Không có thay đổi';
+        onPhase3ExecModeChange();
+
+        const modal = new bootstrap.Modal(document.getElementById('phase3DryRunModal'));
+        modal.show();
+    } catch (e) {
+        showToast('Lỗi xem trước Dry-run: ' + e, 'error');
+    }
+}
+
+async function approveProposal(candidateId) {
+    try {
+        const res = await fetch(`/api/decision/proposals/${candidateId}/approve`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ approved_by: 'admin' })
+        });
+        const json = await res.json();
+        if (json.status === 'ok') {
+            showToast(`Đã phê duyệt đề xuất ${candidateId}! Có thể thực thi an toàn.`, 'success');
+            loadProposals();
+            loadAuditLogs();
+        } else {
+            showToast(json.message || 'Lỗi phê duyệt', 'error');
+        }
+    } catch (e) {
+        showToast('Lỗi: ' + e, 'error');
+    }
+}
+
+async function rejectProposal(candidateId) {
+    if (!confirm(`Bạn có chắc muốn từ chối đề xuất ${candidateId}?`)) return;
+    try {
+        const res = await fetch(`/api/decision/proposals/${candidateId}/reject`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ rejected_by: 'admin', reason: 'Quản trị viên từ chối qua UI' })
+        });
+        const json = await res.json();
+        if (json.status === 'ok') {
+            showToast(`Đã từ chối đề xuất ${candidateId}`, 'info');
+            loadProposals();
+            loadAuditLogs();
+        }
+    } catch (e) {
+        showToast('Lỗi: ' + e, 'error');
+    }
+}
+
+async function approveAndExecuteActiveCandidate() {
+    if (!activeCandidateInModal) return;
+    const modeSel = document.getElementById('phase3ExecModeSelect');
+    const modeVal = modeSel ? modeSel.value : 'LIVE_EXECUTION';
+    bootstrap.Modal.getInstance(document.getElementById('phase3DryRunModal')).hide();
+
+    showToast(`Đang thực thi phương án ${activeCandidateInModal} (${modeVal})...`, 'info');
+
+    try {
+        // Phê duyệt trước nếu đang ở PENDING_APPROVAL
+        const appRes = await fetch(`/api/decision/proposals/${activeCandidateInModal}/approve`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ approved_by: 'admin' })
+        });
+        const appJson = await appRes.json();
+        if (appJson.status !== 'ok' && !(appJson.message || '').includes('đã được phê duyệt')) {
+            showToast(appJson.message || 'Không thể phê duyệt phương án', 'error');
+            loadProposals();
+            return;
+        }
+
+        const res = await fetch(`/api/decision/execute/${activeCandidateInModal}`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ mode: modeVal })
+        });
+        const json = await res.json();
+        if (json.status === 'ok') {
+            const jState = json.job.state;
+            const toastLvl = jState === 'SUCCEEDED' ? 'success' : (jState === 'PARTIAL_FAILURE' || jState === 'ROLLBACK_FAILED' ? 'error' : 'warning');
+            const modeNote = modeVal === 'MOCK_EXECUTION' ? ' [MÔ PHỎNG — Không thay đổi mạng/tab VLAN/ACL]' : ' [ĐÃ CẬP NHẬT HỆ THỐNG]';
+            showToast(`Job ${json.job.job_id}: ${jState}${modeNote}${json.job.error_message ? ' — ' + json.job.error_message : ''}`, toastLvl);
+            loadProposals();
+            loadExecutionJobs();
+            loadAuditLogs();
+            if (modeVal === 'LIVE_EXECUTION') {
+                _refreshAllNetworkTabs();
+            }
+        } else {
+            showToast(json.message || 'Thực thi thất bại', 'error');
+            loadProposals();
+        }
+    } catch (e) {
+        showToast('Lỗi thực thi: ' + e, 'error');
+    }
+}
+
+async function loadExecutionJobs() {
+    try {
+        const res = await fetch('/api/decision/jobs?limit=5');
+        const json = await res.json();
+        const card = document.getElementById('executionJobsCard');
+        const body = document.getElementById('executionJobsContainer');
+        if (json.status !== 'ok' || !json.jobs || json.jobs.length === 0) {
+            if (card) card.style.display = 'none';
+            return;
+        }
+        card.style.display = 'block';
+        body.innerHTML = json.jobs.map(j => {
+            const checks = (j.verification && j.verification.checks) ? j.verification.checks : [];
+            const checksHtml = checks.map(ch => {
+                const st = ch.status || (ch.passed ? 'PASS' : 'FAIL');
+                const cls = st === 'PASS' ? 'text-success' : (st === 'UNVERIFIED' ? 'text-warning-emphasis' : 'text-danger');
+                return `<tr><td class="font-mono">${ch.name}</td><td>${ch.device_id || '--'}</td><td class="${cls} fw-bold">${st}</td><td class="small text-muted">${ch.evidence || ch.detail || ''}</td></tr>`;
+            }).join('');
+            const canRollback = j.state === 'SUCCEEDED' && j.rollback_snapshot_id;
+            return `<div class="border rounded p-2 mb-2 bg-light">
+                <div class="d-flex justify-content-between align-items-center mb-1">
+                    <div><strong class="font-mono">${j.job_id}</strong> (${j.candidate_id}) · <span class="badge bg-white text-dark border">${j.mode}</span></div>
+                    <div class="d-flex align-items-center gap-2">
+                        ${_renderStateBadge(j.state)}
+                        ${canRollback ? `<button class="btn btn-xs btn-outline-danger py-0 px-2" style="font-size:11px" onclick="rollbackExecutionJob('${j.job_id}')"><i class="fas fa-rotate-left me-1"></i>Rollback</button>` : ''}
+                    </div>
+                </div>
+                ${j.error_message ? `<div class="small text-danger mb-1">${j.error_message}</div>` : ''}
+                ${checksHtml ? `<div class="table-responsive"><table class="table table-sm mb-0 bg-white" style="font-size:11px"><thead><tr><th>Kiểm chứng</th><th>Thiết bị</th><th>Kết quả</th><th>Bằng chứng</th></tr></thead><tbody>${checksHtml}</tbody></table></div>` : ''}
+            </div>`;
+        }).join('');
+    } catch (e) {
+        console.error('loadExecutionJobs error:', e);
+    }
+}
+
+async function rollbackExecutionJob(jobId) {
+    if (!confirm(`Xác nhận Rollback Job ${jobId} về snapshot trước thay đổi?`)) return;
+    try {
+        const res = await fetch('/api/decision/rollback', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ job_id: jobId })
+        });
+        const json = await res.json();
+        showToast(json.message || json.state, json.success ? 'info' : 'error');
+        loadExecutionJobs();
+        loadProposals();
+        loadAuditLogs();
+        _refreshAllNetworkTabs();
+    } catch (e) {
+        showToast('Lỗi Rollback: ' + e, 'error');
+    }
+}
+
+// 5. PREDICTIVE CONGESTION INCIDENT CENTER
+async function changeIncidentDecisionMode(modeVal) {
+    try {
+        const res = await fetch('/api/decision/incidents/mode', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ mode: modeVal })
+        });
+        const json = await res.json();
+        if (json.status === 'ok') {
+            showToast(`Đã chuyển Decision Mode sang ${json.decision_mode}`, 'info');
+            loadIncidents();
+            loadAuditLogs();
+        }
+    } catch (e) {
+        showToast('Lỗi đổi mode: ' + e, 'error');
+    }
+}
+
+async function evaluateLiveTelemetryML() {
+    try {
+        const res = await fetch('/api/decision/incidents/evaluate-telemetry', { method: 'POST' });
+        const json = await res.json();
+        if (json.status === 'ok') {
+            const first = (json.results || [])[0] || {};
+            const ev = first.evaluation || first;
+            showToast(`ML Phase 1: ${ev.classification || 'OK'} (${((ev.congestion_risk || 0) * 100).toFixed(1)}%)`, ev.classification === 'CONGESTION_RISK' ? 'warning' : 'success');
+            loadIncidents();
+            loadAuditLogs();
+        }
+    } catch (e) {
+        showToast('Lỗi quét ML: ' + e, 'error');
+    }
+}
+
+async function loadIncidents() {
+    try {
+        const res = await fetch('/api/decision/incidents');
+        const json = await res.json();
+        if (json.status !== 'ok') return;
+
+        const modeSel = document.getElementById('incidentDecisionModeSelect');
+        if (modeSel && json.decision_mode) modeSel.value = json.decision_mode;
+
+        const container = document.getElementById('incidentCenterContainer');
+        const allInc = json.incidents || [];
+        const activeOrRecent = allInc.filter(i => ['PENDING_DECISION', 'AUTO_EXECUTING', 'BLOCKED', 'EXPIRED', 'STALE', 'MITIGATED'].includes(i.status));
+
+        if (activeOrRecent.length === 0) {
+            container.innerHTML = '';
+            if (incidentCountdownTimer) clearInterval(incidentCountdownTimer);
+            return;
+        }
+
+        const inc = activeOrRecent[0];
+        const rem = Math.max(0, Math.round(inc.deadline_seconds_remaining ?? 0));
+        const riskPct = (inc.evidence && typeof inc.evidence.congestion_risk === 'number')
+            ? ` (${(inc.evidence.congestion_risk * 100).toFixed(1)}%)`
+            : '';
+        const cands = inc.remediation_candidates || [];
+        const candHtml = cands.map(rc => `
+            <div class="border rounded p-2 mb-1 bg-white d-flex justify-content-between align-items-center small">
+                <div>
+                    <strong>${rc.candidate_name || rc.candidate_id}</strong>
+                    <div class="text-muted" style="font-size:11px">${rc.impact_scope || ''}</div>
+                </div>
+                ${inc.status === 'PENDING_DECISION' ? `<button class="btn btn-xs btn-danger py-1 px-2" onclick="approveIncidentOption('${inc.incident_id}', '${rc.candidate_id}')">Chọn &amp; Thực thi</button>` : ''}
+            </div>
+        `).join('');
+
+        container.innerHTML = `
+            <div class="incident-alert-box mb-4">
+                <div class="d-flex align-items-center justify-content-between mb-2">
+                    <div class="d-flex align-items-center gap-2">
+                        <i class="fas fa-triangle-exclamation text-secondary fa-lg"></i>
+                        <h6 class="fw-bold mb-0 text-dark">${inc.title}${riskPct}</h6>
+                    </div>
+                    ${inc.status === 'PENDING_DECISION' ? `<span class="badge bg-danger">BACKEND COUNTDOWN: <span id="incidentCountdownSpan">${rem}</span>s</span>` : ''}
+                </div>
+                ${inc.status === 'PENDING_DECISION' ? `<div class="countdown-bar-container mb-2"><div class="countdown-bar-fill" id="countdownBarFill" style="width: ${Math.min(100, (rem / 30) * 100)}%;"></div></div>` : ''}
+                <div class="mb-1">${candHtml}</div>
+                ${inc.status === 'PENDING_DECISION' ? `<div class="d-flex justify-content-end gap-2 mt-2"><button class="btn btn-sm btn-outline-secondary bg-white" onclick="rejectIncidentUI('${inc.incident_id}')"><i class="fas fa-ban me-1"></i> Hủy / Từ chối</button></div>` : ''}
+            </div>
+        `;
+
+        if (inc.status === 'PENDING_DECISION' && rem > 0) {
+            startIncidentCountdown(rem, Math.max(rem, 30));
+        } else if (incidentCountdownTimer) {
+            clearInterval(incidentCountdownTimer);
+        }
+    } catch (e) {
+        console.error('loadIncidents error:', e);
+    }
+}
+
+function startIncidentCountdown(seconds, totalBase) {
+    if (incidentCountdownTimer) clearInterval(incidentCountdownTimer);
+    incidentSecondsRemaining = seconds;
+    const denom = totalBase || 30;
+
+    incidentCountdownTimer = setInterval(() => {
+        incidentSecondsRemaining -= 1;
+        const span = document.getElementById('incidentCountdownSpan');
+        const bar = document.getElementById('countdownBarFill');
+        if (span) span.innerText = Math.max(0, incidentSecondsRemaining);
+        if (bar) bar.style.width = `${Math.max(0, (incidentSecondsRemaining / denom) * 100)}%`;
+
+        if (incidentSecondsRemaining <= 0) {
+            clearInterval(incidentCountdownTimer);
+            setTimeout(() => { loadIncidents(); loadExecutionJobs(); loadAuditLogs(); }, 1000);
+        }
+    }, 1000);
+}
+
+async function approveIncidentOption(incidentId, candidateId) {
+    const modeSel = document.getElementById('phase3ExecModeSelect');
+    const modeVal = modeSel ? modeSel.value : 'LIVE_EXECUTION';
+    try {
+        const res = await fetch(`/api/decision/incidents/${incidentId}/approve`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ candidate_id: candidateId, mode: modeVal })
+        });
+        const json = await res.json();
+        showToast(json.status === 'ok' ? `Đã thực thi ứng cứu: ${json.incident.status}` : (json.message || 'Lỗi'), json.status === 'ok' ? 'success' : 'error');
+        loadIncidents();
+        loadExecutionJobs();
+        loadAuditLogs();
+        if (modeVal === 'LIVE_EXECUTION') {
+            _refreshAllNetworkTabs();
+        }
+    } catch (e) {
+        showToast('Lỗi xử lý sự cố: ' + e, 'error');
+    }
+}
+
+async function rejectIncidentUI(incidentId) {
+    try {
+        const res = await fetch(`/api/decision/incidents/${incidentId}/reject`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ reason: 'Quản trị viên hủy qua Dashboard' })
+        });
+        const json = await res.json();
+        if (json.status === 'ok') {
+            showToast(`Đã hủy xử lý tự động cho ${incidentId}`, 'info');
+            loadIncidents();
+            loadAuditLogs();
+        }
+    } catch (e) {
+        showToast('Lỗi: ' + e, 'error');
+    }
+}
+
+async function simulateIncidentAlert() {
+    showToast('Đang gửi cảnh báo nghẽn mạng mô phỏng (ML Risk: 89.5%)...', 'warning');
+    try {
+        const res = await fetch('/api/decision/incidents/simulate-alert', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                link_id: 'tun-mpls',
+                congestion_prob: 0.895,
+                lead_time_seconds: 30
+            })
+        });
+        const json = await res.json();
+        if (json.status === 'ok') {
+            showToast('Đã kích hoạt sự cố nghẽn mạng! Hãy chọn phương án xử lý trước khi hết hạn.', 'warning');
+            loadIncidents();
+            loadAuditLogs();
+        }
+    } catch (e) {
+        showToast('Lỗi: ' + e, 'error');
+    }
+}
+
+// 5b. RUNTIME CONFIG DRIFT & MISCONFIGURATION DETECTION
+async function loadConfigDrift() {
+    try {
+        const res = await fetch('/api/decision/drift');
+        const json = await res.json();
+        if (json.status === 'ok') {
+            renderConfigDrift(json.findings || [], json.last_scan);
+        }
+    } catch (e) {
+        console.warn('loadConfigDrift error:', e);
+    }
+}
+
+async function scanConfigDrift() {
+    const btn = document.getElementById('btnScanConfigDrift');
+    const oldHtml = btn ? btn.innerHTML : '';
+    if (btn) {
+        btn.disabled = true;
+        btn.innerHTML = '<i class="fas fa-spinner fa-spin me-1"></i> Đang quét...';
+    }
+    try {
+        const res = await fetch('/api/decision/drift/scan', { method: 'POST' });
+        const json = await res.json();
+        if (json.status === 'ok') {
+            const list = json.findings || [];
+            renderConfigDrift(list, json.last_scan);
+            if (list.length === 0) {
+                showToast('Cấu hình đồng bộ 100% — Không phát hiện lỗi cấu hình.', 'success');
+            } else {
+                showToast(`Phát hiện ${list.length} lỗi cấu hình cần xử lý.`, 'warning');
+            }
+            loadAuditLogs();
+        } else {
+            showToast(json.message || 'Lỗi quét cấu hình', 'error');
+        }
+    } catch (e) {
+        showToast('Lỗi kết nối khi quét cấu hình: ' + e, 'error');
+    } finally {
+        if (btn) {
+            btn.disabled = false;
+            btn.innerHTML = oldHtml;
+        }
+    }
+}
+
+function renderConfigDrift(findings, lastScan) {
+    const container = document.getElementById('configDriftContainer');
+    if (!container) return;
+    if (!findings || findings.length === 0) {
+        container.innerHTML = '';
+        return;
+    }
+
+    const rowsHtml = findings.map(f => `
+        <div class="border rounded p-2 mb-2 bg-light d-flex justify-content-between align-items-center gap-3 small">
+            <div>
+                <div class="fw-semibold text-dark">${f.title} <span class="text-muted fw-normal">(${f.device})</span></div>
+                <div class="text-muted" style="font-size:11px">${f.description}</div>
+                <div class="text-secondary mt-1" style="font-size:11px"><strong>Đề xuất:</strong> ${f.recommended_action}</div>
+            </div>
+            <div class="d-flex align-items-center gap-1 flex-shrink-0">
+                ${f.auto_fixable ? `<button class="btn btn-xs btn-dark py-1 px-2" onclick="remediateDriftFinding('${f.finding_id}')">Khắc phục</button>` : ''}
+                <button class="btn btn-xs btn-outline-secondary py-1 px-2" onclick="dismissDriftFinding('${f.finding_id}')" title="Bỏ qua cảnh báo">Bỏ qua</button>
+            </div>
+        </div>
+    `).join('');
+
+    container.innerHTML = `
+        <div class="card-enterprise p-3 mb-4 border-secondary-subtle">
+            <div class="d-flex align-items-center justify-content-between mb-2">
+                <div class="d-flex align-items-center gap-2">
+                    <i class="fas fa-stethoscope text-secondary"></i>
+                    <h6 class="fw-bold mb-0 text-dark">Phát hiện ${findings.length} Lỗi Cấu hình Mạng (Runtime Audit)</h6>
+                </div>
+                <span class="small text-muted">${lastScan ? 'Quét lúc: ' + lastScan : ''}</span>
+            </div>
+            ${rowsHtml}
+        </div>
+    `;
+}
+
+async function remediateDriftFinding(findingId) {
+    showToast('Đang thực thi khắc phục lỗi cấu hình...', 'info');
+    try {
+        const res = await fetch(`/api/decision/drift/${findingId}/remediate`, { method: 'POST' });
+        const json = await res.json();
+        showToast(json.message || (json.success ? 'Đã khắc phục xong.' : 'Khắc phục thất bại.'), json.success ? 'success' : 'error');
+        await scanConfigDrift();
+        loadExecutionJobs();
+        loadAuditLogs();
+        _refreshAllNetworkTabs();
+    } catch (e) {
+        showToast('Lỗi khắc phục cấu hình: ' + e, 'error');
+    }
+}
+
+async function dismissDriftFinding(findingId) {
+    try {
+        const res = await fetch(`/api/decision/drift/${findingId}/dismiss`, { method: 'POST' });
+        const json = await res.json();
+        if (json.status === 'ok') {
+            loadConfigDrift();
+            loadAuditLogs();
+        }
+    } catch (e) {
+        showToast('Lỗi: ' + e, 'error');
+    }
+}
+
+// 6. AUDIT TRAIL
+async function loadAuditLogs() {
+    try {
+        const res = await fetch('/api/decision/audit-logs?limit=30');
+        const json = await res.json();
+        if (json.status !== 'ok') return;
+
+        const tbody = document.getElementById('auditLogsTableBody');
+        tbody.innerHTML = '';
+
+        json.logs.forEach(l => {
+            const tr = document.createElement('tr');
+            const isSuccess = !l.status || l.status === 'SUCCESS' || l.status === 'PASS';
+            tr.innerHTML = `
+                <td class="text-muted">${l.timestamp}</td>
+                <td><span class="badge bg-light text-dark border">${l.event_type}</span></td>
+                <td class="text-primary">${l.candidate_id || l.incident_id || l.job_id || '--'}</td>
+                <td>${l.user}</td>
+                <td>${l.description}</td>
+                <td class="text-end">
+                    <span class="badge ${isSuccess ? 'bg-light text-secondary' : 'bg-danger-subtle text-danger'} border">
+                        ${l.status || 'LOGGED'}
+                    </span>
+                </td>
+            `;
+            tbody.appendChild(tr);
+        });
+    } catch (e) {
+        console.error('loadAuditLogs error:', e);
+    }
+}
+
 // INITIALIZATION
 // ════════════════════════════════════════════
 document.addEventListener('DOMContentLoaded', () => {
+    const overviewEl = document.getElementById('globalOverviewCard');
+    if (overviewEl) overviewEl.style.display = 'none';
+    const siteDropdownEl = document.getElementById('merakiSiteDropdown');
+    if (siteDropdownEl) siteDropdownEl.style.display = 'none';
+
+    loadSitesSelector();
     loadTopology();
     loadPolicies();
     loadVlans();
     refreshStatus();
+    loadTelemetryStatus();
     setInterval(refreshStatus, 15000);
     setInterval(loadTelemetryStatus, 10000);
     setInterval(() => {
@@ -3640,7 +5855,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (document.getElementById('page-sdwan').classList.contains('active')) {
             loadSdwan();
         }
-    }, 3000);
+    }, 1500);
 });
 </script>
 </body>

@@ -9,6 +9,8 @@ ENV/
 .idea/
 .vscode/
 *.log
+*.bak
+*.lock
 data/*.csv
-!data/telemetry_dataset.csv
-snapshots/
+data/snapshots/
+data/decision/snapshots/snapshot_*.json

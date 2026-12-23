@@ -19,6 +19,7 @@ switches:
     - 80
     - 90
     - 100
+    - 140
     '2':
     - 10
     - 20
@@ -30,6 +31,7 @@ switches:
     - 80
     - 90
     - 100
+    - 140
     '3':
     - 10
     - 20
@@ -41,6 +43,7 @@ switches:
     - 80
     - 90
     - 100
+    - 140
     '4':
     - 10
     - 20
@@ -52,6 +55,7 @@ switches:
     - 80
     - 90
     - 100
+    - 140
     '5':
     - 10
     - 20
@@ -63,6 +67,7 @@ switches:
     - 80
     - 90
     - 100
+    - 140
     '6':
     - 10
     - 20
@@ -74,6 +79,7 @@ switches:
     - 80
     - 90
     - 100
+    - 140
   trunk_ports:
   - 1
   - 2
@@ -194,6 +200,10 @@ switches:
   - desc: Ap-Corp
     port: 8
     vlan: 90
+  - desc: PC-Phòng Test
+    dpid: 4
+    port: 5
+    vlan: 140
   dpid: 4
   name: OVS-A2 (Phòng HR — VLAN 20)
   trunk_ports:
@@ -232,8 +242,24 @@ switches:
     vlan: 80
   dpid: 6
   name: OVS-A4 (Edge Branch)
+  site: branch
   trunk_ports:
   - 1
+- dpid: 7
+  name: OVS-A5 (Branch 2)
+  site: branch2
+  trunk_ports:
+  - 1
+  access_ports:
+  - desc: PC-BR2-KD
+    port: 2
+    vlan: 110
+  - desc: PC-BR2-RD
+    port: 3
+    vlan: 120
+  - desc: Phone-BR2
+    port: 4
+    vlan: 180
 vlans:
 - 10
 - 20
@@ -247,3 +273,5 @@ vlans:
 - 100
 - 110
 - 120
+- 180
+- 140

@@ -10,8 +10,7 @@ deployed_matrix: &id001
     80: allow
     90: allow
     100: deny
-    110: deny
-    120: deny
+    140: deny
   20:
     10: allow
     20: allow
@@ -23,8 +22,7 @@ deployed_matrix: &id001
     80: allow
     90: allow
     100: deny
-    110: deny
-    120: deny
+    140: deny
   30:
     10: allow
     20: allow
@@ -36,8 +34,7 @@ deployed_matrix: &id001
     80: allow
     90: deny
     100: deny
-    110: deny
-    120: deny
+    140: deny
   40:
     10: allow
     20: allow
@@ -49,8 +46,7 @@ deployed_matrix: &id001
     80: allow
     90: deny
     100: deny
-    110: deny
-    120: deny
+    140: deny
   50:
     10: allow
     20: allow
@@ -62,8 +58,7 @@ deployed_matrix: &id001
     80: deny
     90: deny
     100: deny
-    110: deny
-    120: deny
+    140: deny
   60:
     10: allow
     20: allow
@@ -75,8 +70,7 @@ deployed_matrix: &id001
     80: deny
     90: deny
     100: deny
-    110: deny
-    120: deny
+    140: deny
   70:
     10: allow
     20: allow
@@ -88,8 +82,7 @@ deployed_matrix: &id001
     80: deny
     90: deny
     100: deny
-    110: deny
-    120: deny
+    140: deny
   80:
     10: allow
     20: allow
@@ -101,8 +94,7 @@ deployed_matrix: &id001
     80: allow
     90: allow
     100: deny
-    110: deny
-    120: deny
+    140: deny
   90:
     10: allow
     20: allow
@@ -114,8 +106,7 @@ deployed_matrix: &id001
     80: allow
     90: allow
     100: deny
-    110: deny
-    120: deny
+    140: deny
   100:
     10: deny
     20: deny
@@ -127,9 +118,8 @@ deployed_matrix: &id001
     80: deny
     90: deny
     100: allow
-    110: deny
-    120: deny
-  110:
+    140: deny
+  140:
     10: deny
     20: deny
     30: deny
@@ -140,21 +130,7 @@ deployed_matrix: &id001
     80: deny
     90: deny
     100: deny
-    110: allow
-    120: deny
-  120:
-    10: deny
-    20: deny
-    30: deny
-    40: deny
-    50: deny
-    60: deny
-    70: deny
-    80: deny
-    90: deny
-    100: deny
-    110: deny
-    120: allow
+    140: allow
 matrix: &id002
   10:
     10: allow
@@ -167,8 +143,7 @@ matrix: &id002
     80: allow
     90: allow
     100: deny
-    110: deny
-    120: deny
+    140: deny
   20:
     10: allow
     20: allow
@@ -180,8 +155,7 @@ matrix: &id002
     80: allow
     90: allow
     100: deny
-    110: deny
-    120: deny
+    140: deny
   30:
     10: allow
     20: allow
@@ -193,8 +167,7 @@ matrix: &id002
     80: allow
     90: deny
     100: deny
-    110: deny
-    120: deny
+    140: deny
   40:
     10: allow
     20: allow
@@ -206,8 +179,7 @@ matrix: &id002
     80: allow
     90: deny
     100: deny
-    110: deny
-    120: deny
+    140: deny
   50:
     10: allow
     20: allow
@@ -219,8 +191,7 @@ matrix: &id002
     80: deny
     90: deny
     100: deny
-    110: deny
-    120: deny
+    140: deny
   60:
     10: allow
     20: allow
@@ -232,8 +203,7 @@ matrix: &id002
     80: deny
     90: deny
     100: deny
-    110: deny
-    120: deny
+    140: deny
   70:
     10: allow
     20: allow
@@ -245,8 +215,7 @@ matrix: &id002
     80: deny
     90: deny
     100: deny
-    110: deny
-    120: deny
+    140: deny
   80:
     10: allow
     20: allow
@@ -258,8 +227,7 @@ matrix: &id002
     80: allow
     90: allow
     100: deny
-    110: deny
-    120: deny
+    140: deny
   90:
     10: allow
     20: allow
@@ -271,8 +239,7 @@ matrix: &id002
     80: allow
     90: allow
     100: deny
-    110: deny
-    120: deny
+    140: deny
   100:
     10: deny
     20: deny
@@ -284,9 +251,8 @@ matrix: &id002
     80: deny
     90: deny
     100: allow
-    110: deny
-    120: deny
-  110:
+    140: deny
+  140:
     10: deny
     20: deny
     30: deny
@@ -297,21 +263,7 @@ matrix: &id002
     80: deny
     90: deny
     100: deny
-    110: allow
-    120: deny
-  120:
-    10: deny
-    20: deny
-    30: deny
-    40: deny
-    50: deny
-    60: deny
-    70: deny
-    80: deny
-    90: deny
-    100: deny
-    110: deny
-    120: allow
+    140: allow
 sites:
   branch:
     deployed_matrix:
@@ -362,6 +314,37 @@ sites:
     - 20
     - 30
     - 80
+  branch2:
+    deployed_matrix:
+      110:
+        110: allow
+        120: deny
+        180: deny
+      120:
+        110: deny
+        120: allow
+        180: allow
+      180:
+        110: deny
+        120: allow
+        180: allow
+    matrix:
+      110:
+        110: allow
+        120: deny
+        180: deny
+      120:
+        110: deny
+        120: allow
+        180: allow
+      180:
+        110: deny
+        120: allow
+        180: allow
+    vlans:
+    - 110
+    - 120
+    - 180
   hq:
     deployed_matrix: *id001
     matrix: *id002
@@ -377,6 +360,5 @@ sites:
     - 80
     - 90
     - 100
-    - 110
-    - 120
+    - 140
 vlans: *id003
