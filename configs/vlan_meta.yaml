@@ -78,6 +78,24 @@
   priority: low
   site: hq
   subnet: 10.0.100.0/24
+110:
+  name: Kinh Doanh BR2
+  site: branch2
+  subnet: 10.2.110.0/24
+  gateway: 10.2.110.254
+  priority: normal
+120:
+  name: R&D BR2
+  site: branch2
+  subnet: 10.2.120.0/24
+  gateway: 10.2.120.254
+  priority: high
+180:
+  name: VoIP BR2
+  site: branch2
+  subnet: 10.2.180.0/24
+  gateway: 10.2.180.254
+  priority: critical
 branch_10:
   color: '#3b82f6'
   gateway: 10.1.10.254
@@ -110,21 +128,10 @@ branch_80:
   priority: critical
   site: branch
   subnet: 10.1.80.0/24
-hq_110: &id001
-  color: '#334155'
-  gateway: 10.0.110.254
-  icon: fa-network-wired
-  name: Test
+hq_140: &id001
+  gateway: 10.0.140.254
+  name: Phòng Test
   priority: normal
   site: hq
-  subnet: 10.0.110.0/24
-110: *id001
-hq_120: &id002
-  color: '#334155'
-  gateway: 10.0.120.254
-  icon: fa-network-wired
-  name: test
-  priority: normal
-  site: hq
-  subnet: 10.0.120.0/24
-120: *id002
+  subnet: 10.0.140.0/24
+140: *id001

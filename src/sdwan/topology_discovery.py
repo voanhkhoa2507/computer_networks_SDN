@@ -57,6 +57,16 @@ def get_topology_diagram_data(vlan_cfg, sw_stat_map, online_dpids, sdwan_cfg_pat
             pass
     sites = sdwan_cfg.get("sites", {})
 
+    # Load VLAN metadata for clean VLAN card labels
+    vlan_meta = {}
+    vmeta_path = os.path.join(os.path.dirname(sdwan_cfg_path), "vlan_meta.yaml")
+    if os.path.exists(vmeta_path):
+        try:
+            with open(vmeta_path, "r", encoding="utf-8") as f:
+                vlan_meta = yaml.safe_load(f) or {}
+        except Exception:
+            pass
+
     # Load live telemetry
     sdwan_status = {}
     if os.path.exists(sdwan_status_path):
@@ -71,9 +81,11 @@ def get_topology_diagram_data(vlan_cfg, sw_stat_map, online_dpids, sdwan_cfg_pat
     nodes = []
     edges = []
 
-    CANVAS_W = 1380
-    hq_right_boundary = int(CANVAS_W * 0.72)
-    branch_cx = int(CANVAS_W * 0.88)
+    branch_sites_tmp = [sid for sid in sites if sid != "hq"] or ["branch"]
+    extra_branches = max(0, len(branch_sites_tmp) - 1)
+    CANVAS_W = 1380 + extra_branches * 240
+    hq_right_boundary = 960 if extra_branches else int(CANVAS_W * 0.72)
+    branch_cx = 1090 if extra_branches else int(CANVAS_W * 0.86)
 
     # 1. WAN Clouds (layer -1)
     mpls_gns3 = gns3_nodes.get("ISP-MPLS", {})
@@ -131,23 +143,25 @@ def get_topology_diagram_data(vlan_cfg, sw_stat_map, online_dpids, sdwan_cfg_pat
         branch_sites = ["branch"]
 
     branch_nodes_map = {}
+    branch_x_map = {}
     for idx, b_id in enumerate(branch_sites):
         b_info = sites.get(b_id, {})
         b_edges = b_info.get("edges", [])
         edge_id = b_edges[0].get("edge_id", f"{b_id}-edge") if b_edges else f"{b_id}-edge"
         mgmt_ip = b_edges[0].get("mgmt_ip", "172.16.1.145") if b_edges else "172.16.1.145"
-        
+
         # Check GNS3 status
         g_name = "BR-Edge" if b_id == "branch" else edge_id
-        b_gns3 = gns3_nodes.get(g_name, {})
+        b_gns3 = gns3_nodes.get(g_name, gns3_nodes.get(edge_id.upper(), {}))
         is_online = b_gns3.get("status", "started") == "started" if gns3_nodes else True
 
-        bx = branch_cx + idx * 160
+        bx = branch_cx + idx * 240
         node_id = f"edge-{b_id}"
         branch_nodes_map[b_id] = node_id
+        branch_x_map[b_id] = bx
         nodes.append({
             "id": node_id,
-            "label": edge_id.upper() if len(edge_id) <= 8 else edge_id,
+            "label": edge_id.upper() if len(edge_id) <= 10 else edge_id,
             "type": "router",
             "layer": 0,
             "site": b_id,
@@ -174,62 +188,71 @@ def get_topology_diagram_data(vlan_cfg, sw_stat_map, online_dpids, sdwan_cfg_pat
         "type": "underlay", "style": "dashed", "status": "up"
     })
 
-    # Branch links to WANs
+    # 4. Branch WAN Underlay & Logical Overlay Tunnels (dynamic multi-branch)
     for b_id in branch_sites:
         b_node_id = branch_nodes_map[b_id]
-        edges.append({
-            "from": "isp-mpls", "to": b_node_id, "label": "eth1 • 172.30.2.2",
-            "type": "underlay", "style": "solid", "status": "up"
-        })
-        edges.append({
-            "from": "isp-internet", "to": b_node_id, "label": "eth2 • 192.168.2.2",
-            "type": "underlay", "style": "solid", "status": "up"
-        })
+        b_info = sites.get(b_id, {})
+        b_edges = b_info.get("edges", [])
+        tunnels_cfg = b_edges[0].get("tunnels", []) if b_edges else []
 
-    # 4. Logical Overlay Tunnels (with Live Telemetry)
-    # Tunnel MPLS
-    mpls_tun = tunnels_live.get("tun-mpls", {})
-    mpls_up = mpls_tun.get("status") == "UP" and mpls_tun.get("latency_ms", 9999) < 9000
-    edges.append({
-        "from": "hq-edge-1",
-        "to": branch_nodes_map.get("branch", "edge-branch"),
-        "tunnel_id": "tun-mpls",
-        "label": f"tun-mpls ({mpls_tun.get('latency_ms', 0):.1f}ms • {mpls_tun.get('loss_pct', 0):.0f}% loss)",
-        "type": "tunnel",
-        "transport": "MPLS",
-        "overlay_subnet": "10.100.1.0/30",
-        "status": "UP" if mpls_up else "DOWN",
-        "latency_ms": mpls_tun.get("latency_ms", 9999.0),
-        "loss_pct": mpls_tun.get("loss_pct", 100.0),
-        "role": "PRIMARY",
-        "style": "dashed"
-    })
+        if not tunnels_cfg:
+            # Fallback cho site tối thiểu chưa khai báo tunnels
+            edges.append({"from": "isp-mpls", "to": b_node_id, "label": "eth1 • 172.30.2.2", "type": "underlay", "style": "solid", "status": "up"})
+            edges.append({"from": "isp-internet", "to": b_node_id, "label": "eth2 • 192.168.2.2", "type": "underlay", "style": "solid", "status": "up"})
+            continue
 
-    # Tunnel Internet
-    inet_tun = tunnels_live.get("tun-inet", {})
-    inet_up = inet_tun.get("status") == "UP" and inet_tun.get("latency_ms", 9999) < 9000
-    edges.append({
-        "from": "hq-edge-2",
-        "to": branch_nodes_map.get("branch", "edge-branch"),
-        "tunnel_id": "tun-inet",
-        "label": f"tun-inet ({inet_tun.get('latency_ms', 0):.1f}ms • {inet_tun.get('loss_pct', 0):.0f}% loss)",
-        "type": "tunnel",
-        "transport": "Internet",
-        "overlay_subnet": "10.100.2.0/30",
-        "status": "UP" if inet_up else "DOWN",
-        "latency_ms": inet_tun.get("latency_ms", 9999.0),
-        "loss_pct": inet_tun.get("loss_pct", 100.0),
-        "role": "HOT STANDBY" if mpls_up else "ACTIVE FAILOVER",
-        "style": "dashed"
-    })
+        for tc in tunnels_cfg:
+            tname = tc.get("name", "")
+            tcolor = str(tc.get("color", "")).lower()
+            is_mpls = (tcolor == "mpls" or "mpls" in tname.lower())
+            isp_node = "isp-mpls" if is_mpls else "isp-internet"
+            hq_node = "hq-edge-1" if is_mpls else "hq-edge-2"
+            wan_if = tc.get("wan_if") or tc.get("interface") or ("eth1" if is_mpls else "eth2")
+            wan_ip = tc.get("local_wan_ip") or tc.get("wan_ip") or tc.get("local_ip") or tc.get("underlay_ip") or (
+                ("172.30.2.2" if is_mpls else "192.168.2.2") if b_id == "branch" else ""
+            )
+            edges.append({
+                "from": isp_node,
+                "to": b_node_id,
+                "label": f"{wan_if} • {wan_ip}" if wan_ip else wan_if,
+                "type": "underlay",
+                "style": "solid",
+                "status": "up",
+            })
+
+            tl = tunnels_live.get(tname, {})
+            tl_up = tl.get("status") == "UP" and tl.get("latency_ms", 9999) < 9000
+            edges.append({
+                "from": hq_node,
+                "to": b_node_id,
+                "tunnel_id": tname,
+                "label": f"{tname} ({tl.get('latency_ms', 0):.1f}ms • {tl.get('loss_pct', 0):.0f}% loss)",
+                "type": "tunnel",
+                "transport": "MPLS" if is_mpls else "Internet",
+                "overlay_subnet": tc.get("overlay_ip", ""),
+                "status": "UP" if tl_up else "DOWN",
+                "latency_ms": tl.get("latency_ms", 9999.0),
+                "loss_pct": tl.get("loss_pct", 100.0),
+                "role": "PRIMARY" if is_mpls else ("HOT STANDBY" if any(
+                    tunnels_live.get(tc2.get("name", ""), {}).get("status") == "UP"
+                    for tc2 in tunnels_cfg if str(tc2.get("color", "")).lower() == "mpls" or "mpls" in tc2.get("name", "").lower()
+                ) else "ACTIVE FAILOVER"),
+                "style": "dashed",
+            })
 
     # 5. OpenFlow Switches & Hosts
     switches = vlan_cfg.get("switches", [])
     vlans = vlan_cfg.get("vlans", [])
 
     dist_switches = [s for s in switches if not s.get("access_ports")]
-    hq_access = [s for s in switches if s.get("access_ports") and len(s.get("trunk_ports", [])) >= 2]
-    branch_access = [s for s in switches if s.get("access_ports") and len(s.get("trunk_ports", [])) <= 1]
+
+    def _is_hq_switch(sw):
+        if sw.get("site"):
+            return str(sw["site"]).lower() == "hq"
+        return len(sw.get("trunk_ports", [])) >= 2
+
+    hq_access = [s for s in switches if s.get("access_ports") and _is_hq_switch(s)]
+    branch_access = [s for s in switches if s.get("access_ports") and not _is_hq_switch(s)]
 
     def evenly_spaced(count, y, x_start=80, x_end=None):
         x_end = x_end or (CANVAS_W - 80)
@@ -237,6 +260,62 @@ def get_topology_diagram_data(vlan_cfg, sw_stat_map, online_dpids, sdwan_cfg_pat
         if count == 1: return [((x_start + x_end) // 2, y)]
         step = (x_end - x_start) / (count - 1)
         return [(int(x_start + i * step), y) for i in range(count)]
+
+    def _append_vlan_cards(sw, sw_node_id, sw_x):
+        dpid = sw["dpid"]
+        vlan_ports = {}
+        for ap in (sw.get("access_ports") or []):
+            v = ap.get("vlan")
+            if v is None:
+                continue
+            try:
+                vid = int(v)
+            except Exception:
+                continue
+            vlan_ports.setdefault(vid, []).append(ap.get("port"))
+        unique_vlans = list(vlan_ports.keys())
+        if not unique_vlans:
+            return
+        n_v = len(unique_vlans)
+        grid_x0 = max(20, sw_x - 95)
+        for j, vid in enumerate(unique_vlans):
+            meta = vlan_meta.get(str(vid), {}) or vlan_meta.get(vid, {}) or {}
+            v_name = meta.get("name") or f"VLAN {vid}"
+            subnet = meta.get("subnet") or ""
+            p_list = [p for p in vlan_ports[vid] if p is not None]
+            configured = vid in vlans
+            if n_v == 1:
+                hx = max(20, sw_x - 36)
+                hy = 545
+            else:
+                # Lưới 2 cột gọn gàng (rộng card ~114px, bước ngang 122px, bước dọc 72px) chống đè lên nhau
+                col = j % 2
+                row = j // 2
+                hx = grid_x0 + col * 122
+                hy = 530 + row * 72
+            card_id = f"vcard-{dpid}-{vid}"
+            nodes.append({
+                "id": card_id,
+                "label": f"VLAN {vid}",
+                "type": "vlan_card",
+                "layer": 3,
+                "vlan": vid,
+                "vlan_name": v_name,
+                "subnet": subnet,
+                "ports": p_list,
+                "port_count": len(p_list),
+                "configured": configured,
+                "_x": hx,
+                "_y": hy,
+            })
+            port_lbl = f"Port {','.join(map(str, p_list))}" if p_list else f"VLAN {vid}"
+            edges.append({
+                "from": sw_node_id,
+                "to": card_id,
+                "label": port_lbl,
+                "type": "underlay",
+                "style": "solid",
+            })
 
     # Distribution Switches (layer 1)
     dist_positions = evenly_spaced(len(dist_switches), 270, x_start=220, x_end=560)
@@ -286,30 +365,19 @@ def get_topology_diagram_data(vlan_cfg, sw_stat_map, online_dpids, sdwan_cfg_pat
         for dist_id in dist_node_ids:
             edges.append({"from": dist_id, "to": node_id, "label": "trunk", "type": "underlay", "style": "solid"})
 
-        # Access Ports -> Hosts (layer 3)
-        aps = sw.get("access_ports", [])
-        spread = max(60, 50 * len(aps))
-        ap_xs = evenly_spaced(len(aps), 570, x_start=x - spread // 2, x_end=x + spread // 2)
-        for j, ap in enumerate(aps):
-            vlan = ap.get("vlan")
-            host_id = f"host-{dpid}-{ap['port']}"
-            configured = vlan in vlans
-            hx = ap_xs[j][0] if j < len(ap_xs) else x
-            nodes.append({
-                "id": host_id, "label": ap.get("desc", f"PC-VLAN{vlan}"), "type": "host",
-                "layer": 3, "vlan": vlan, "configured": configured, "_x": hx, "_y": 570
-            })
-            edges.append({
-                "from": node_id, "to": host_id,
-                "label": f"VLAN {vlan}" if configured else "",
-                "type": "underlay", "style": "solid"
-            })
+        # Access Ports -> Grouped VLAN Cards (layer 3)
+        _append_vlan_cards(sw, node_id, x)
 
-    # Branch Access Switches (layer 2)
+    # Branch Access Switches (layer 2, dynamic per branch site)
+    branch_sw_seen = {}
     for i, sw in enumerate(branch_access):
         dpid = sw["dpid"]
         node_id = f"sw-{dpid}"
-        x = branch_cx + i * 160
+        sw_site = str(sw.get("site") or "branch").lower()
+        site_idx = branch_sw_seen.get(sw_site, 0)
+        branch_sw_seen[sw_site] = site_idx + 1
+        base_bx = branch_x_map.get(sw_site, branch_cx + i * 220)
+        x = base_bx + site_idx * 170
         st = sw_stat_map.get(dpid, {})
         nodes.append({
             "id": node_id, "label": sw["name"], "type": "switch",
@@ -320,27 +388,11 @@ def get_topology_diagram_data(vlan_cfg, sw_stat_map, online_dpids, sdwan_cfg_pat
             "_x": x, "_y": 420
         })
         # Nối lên Branch Edge router tương ứng
-        b_edge_node = branch_nodes_map.get("branch", "edge-branch")
+        b_edge_node = branch_nodes_map.get(sw_site, branch_nodes_map.get("branch", "edge-branch"))
         edges.append({"from": b_edge_node, "to": node_id, "label": "eth3 ↔ eth1", "type": "underlay", "style": "solid"})
 
-        # Access Ports -> Hosts
-        aps = sw.get("access_ports", [])
-        spread = max(80, 60 * len(aps))
-        ap_xs = evenly_spaced(len(aps), 570, x_start=x - spread // 2, x_end=x + spread // 2)
-        for j, ap in enumerate(aps):
-            vlan = ap.get("vlan")
-            host_id = f"host-{dpid}-{ap['port']}"
-            configured = vlan in vlans
-            hx = ap_xs[j][0] if j < len(ap_xs) else x
-            nodes.append({
-                "id": host_id, "label": ap.get("desc", f"PC-VLAN{vlan}"), "type": "host",
-                "layer": 3, "vlan": vlan, "configured": configured, "_x": hx, "_y": 570
-            })
-            edges.append({
-                "from": node_id, "to": host_id,
-                "label": f"VLAN {vlan}" if configured else "",
-                "type": "underlay", "style": "solid"
-            })
+        # Access Ports -> Grouped VLAN Cards
+        _append_vlan_cards(sw, node_id, x)
 
     return {
         "status": "ok",
@@ -349,7 +401,8 @@ def get_topology_diagram_data(vlan_cfg, sw_stat_map, online_dpids, sdwan_cfg_pat
         "online_dpids": list(online_dpids),
         "configured_vlans": vlans,
         "gns3_connected": bool(gns3_nodes),
-        "tunnels": tunnels_live
+        "tunnels": tunnels_live,
+        "canvas_width": CANVAS_W,
     }
 
 

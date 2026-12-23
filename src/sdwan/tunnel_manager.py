@@ -1,12 +1,12 @@
 """
 Tunnel Manager - Quản lý đường hầm GRE Overlay
 ================================================
-Mô phỏng chức năng của vSmart trong việc ra lệnh cho vEdge
+Mô phỏng bộ điều khiển SD-WAN trong việc ra lệnh cho Edge Router
 tự động thiết lập các đường hầm IPsec/GRE giữa các site.
 
-Trong Cisco SD-WAN thực tế:
-  vSmart gửi thông tin TLOC (Transport Location) cho các vEdge.
-  Các vEdge tự đàm phán và dựng tunnel IPsec với nhau.
+Trong kiến trúc SD-WAN:
+  SD-WAN Controller gửi thông tin TLOC (Transport Location) cho các Edge Router.
+  Các Edge Router tự đàm phán và dựng tunnel với nhau.
 
 Trong đồ án này:
   Python Controller kết nối Telnet vào từng Edge Router,
@@ -33,7 +33,7 @@ class TunnelManager:
     def _open_shell(self, mgmt_ip):
         """Mở kết nối Telnet và trả về đối tượng tn đã vào được shell"""
         tn = telnetlib.Telnet(mgmt_ip, 23, timeout=self.timeout)
-        tn.write(b"\n")
+        tn.write(b"\r\n")
         tn.read_until(b"# ", timeout=self.timeout)
         return tn
 
@@ -106,6 +106,20 @@ class TunnelManager:
     # ─────────────────────────────────────────────
     # THIẾT LẬP TẤT CẢ TUNNEL CHO MỘT EDGE ROUTER
     # ─────────────────────────────────────────────
+    def _ensure_underlay_routes(self, tn, edge):
+        """Bao ve route underlay (/32) qua gateway dung transport de DHCP eth0 khong cuop goi GRE."""
+        gw_by_color = {
+            str(tr.get("color", "")).lower(): tr.get("gateway")
+            for tr in (edge.get("transports") or [])
+            if tr.get("color") and tr.get("gateway")
+        }
+        for tunnel_cfg in (edge.get("tunnels") or []):
+            r_wan = tunnel_cfg.get("remote_wan_ip")
+            color = str(tunnel_cfg.get("color", "")).lower()
+            gw = gw_by_color.get(color)
+            if r_wan and gw:
+                self._run(tn, f"ip route replace {r_wan}/32 via {gw} 2>/dev/null", delay=0.15)
+
     def setup_tunnels_for_edge(self, edge):
         """
         Đọc danh sách tunnel mong muốn từ cấu hình của một Edge,
@@ -125,6 +139,7 @@ class TunnelManager:
 
         try:
             tn = self._open_shell(mgmt_ip)
+            self._ensure_underlay_routes(tn, edge)
 
             for tunnel_cfg in tunnels:
                 tname = tunnel_cfg['name']
@@ -162,7 +177,10 @@ class TunnelManager:
         all_ok = True
 
         for site_id, site_data in sites.items():
-            log.info(f"\n[Site: {site_data['name']}]")
+            if not isinstance(site_data, dict):
+                log.warning(f"[Site: {site_id}] Cấu hình rỗng hoặc không hợp lệ, bỏ qua.")
+                continue
+            log.info(f"\n[Site: {site_data.get('name', site_id)}]")
 
             for edge in site_data.get('edges', []):
                 result = self.setup_tunnels_for_edge(edge)
@@ -179,6 +197,34 @@ class TunnelManager:
             log.warning("\n✗ Một số tunnel gặp sự cố, kiểm tra log ở trên.")
 
         return all_ok
+
+    def ensure_missing_tunnels(self, sites):
+        """
+        Kiểm tra các tunnel bị thiếu (ví dụ Edge Router khởi động chậm hơn Controller)
+        và chỉ tạo mới nếu interface GRE chưa tồn tại.
+        Trả về danh sách tên các tunnel vừa được tạo mới.
+        """
+        created_tunnels = []
+        for site_id, site_data in sites.items():
+            for edge in site_data.get('edges', []):
+                eid = edge.get('edge_id', site_id)
+                mgmt_ip = edge.get('mgmt_ip')
+                tunnels = edge.get('tunnels', [])
+                if not mgmt_ip or not tunnels:
+                    continue
+                try:
+                    tn = self._open_shell(mgmt_ip)
+                    self._ensure_underlay_routes(tn, edge)
+                    for tunnel_cfg in tunnels:
+                        tname = tunnel_cfg['name']
+                        if not self._tunnel_exists(tn, tname):
+                            log.info(f"[Self-Heal] Phát hiện thiếu tunnel [{tname}] trên {eid} ({mgmt_ip}), đang tạo lại...")
+                            if self._create_tunnel(tn, tunnel_cfg):
+                                created_tunnels.append(f"{eid}:{tname}")
+                    tn.close()
+                except Exception as e:
+                    log.debug(f"[Self-Heal] Không thể kiểm tra tunnel trên {eid} ({mgmt_ip}): {e}")
+        return created_tunnels
 
     # ─────────────────────────────────────────────
     # LẤY TRẠNG THÁI TUNNEL (Dùng cho Dashboard)

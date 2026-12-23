@@ -1,18 +1,86 @@
 {
-  "last_update": "2026-11-14 20:02:44",
+  "last_update": "2026-12-23 15:05:11",
   "tunnels": {
     "tun-mpls": {
       "name": "tun-mpls",
       "color": "mpls",
-      "latency_ms": 0.644,
+      "latency_ms": 0.687,
       "loss_pct": 0.0,
+      "jitter_ms": 0.28,
+      "throughput_kbps": 0.39,
+      "queue_drops": 0,
+      "queue_overlimits": 0,
+      "backlog_bytes": 0,
+      "status": "UP"
+    },
+    "tun-mpls-br2": {
+      "name": "tun-mpls-br2",
+      "color": "mpls",
+      "latency_ms": 0.978,
+      "loss_pct": 0.0,
+      "jitter_ms": 0.564,
+      "throughput_kbps": 0.39,
+      "queue_drops": 0,
+      "queue_overlimits": 0,
+      "backlog_bytes": 0,
       "status": "UP"
     },
     "tun-inet": {
       "name": "tun-inet",
       "color": "public-internet",
-      "latency_ms": 0.577,
+      "latency_ms": 0.661,
       "loss_pct": 0.0,
+      "jitter_ms": 0.252,
+      "throughput_kbps": 0.39,
+      "queue_drops": 0,
+      "queue_overlimits": 0,
+      "backlog_bytes": 0,
+      "status": "UP"
+    },
+    "tun-inet-br2": {
+      "name": "tun-inet-br2",
+      "color": "public-internet",
+      "latency_ms": 0.718,
+      "loss_pct": 0.0,
+      "jitter_ms": 0.473,
+      "throughput_kbps": 0.39,
+      "queue_drops": 0,
+      "queue_overlimits": 0,
+      "backlog_bytes": 0,
+      "status": "UP"
+    }
+  },
+  "device_telemetry": {
+    "br-edge": {
+      "edge_id": "br-edge",
+      "mgmt_ip": "172.16.1.145",
+      "cpu_pct": 2.9,
+      "queue_drops": 0,
+      "queue_overlimits": 0,
+      "backlog_bytes": 0,
+      "status": "UP"
+    },
+    "hq-edge-1": {
+      "edge_id": "hq-edge-1",
+      "mgmt_ip": "172.16.1.144",
+      "cpu_pct": 2.9,
+      "queue_drops": 0,
+      "queue_overlimits": 0,
+      "backlog_bytes": 0,
+      "status": "UP"
+    },
+    "controller": {
+      "edge_id": "controller",
+      "cpu_pct": 10.6,
+      "status": "UP"
+    },
+    "br2-edge": {
+      "edge_id": "br2-edge",
+      "mgmt_ip": "172.16.1.147",
+      "cpu_pct": 3.5,
+      "queue_drops": 0,
+      "queue_overlimits": 0,
+      "backlog_bytes": 0,
       "status": "UP"
     }
   },
@@ -21,27 +89,33 @@
       "site": "hq",
       "site_name": "HQ (Trụ sở)",
       "vlan": 10,
-      "name": "IT",
+      "name": "Phòng IT",
       "prefix": "10.0.10.0/24",
       "priority": "normal",
       "max_latency_ms": 150.0,
       "max_loss_pct": 3.0,
       "violation_limit": 3,
       "current_tunnel": "tun-mpls",
-      "status": "PRIMARY"
+      "status": "PRIMARY",
+      "steering_owner": "SLA_POLICY",
+      "override_id": null,
+      "override_expires_at": null
     },
     {
       "site": "hq",
       "site_name": "HQ (Trụ sở)",
       "vlan": 20,
-      "name": "HR",
+      "name": "Phòng HR",
       "prefix": "10.0.20.0/24",
       "priority": "normal",
       "max_latency_ms": 150.0,
       "max_loss_pct": 3.0,
       "violation_limit": 3,
       "current_tunnel": "tun-mpls",
-      "status": "PRIMARY"
+      "status": "PRIMARY",
+      "steering_owner": "SLA_POLICY",
+      "override_id": null,
+      "override_expires_at": null
     },
     {
       "site": "hq",
@@ -54,33 +128,42 @@
       "max_loss_pct": 2.0,
       "violation_limit": 3,
       "current_tunnel": "tun-mpls",
-      "status": "PRIMARY"
+      "status": "PRIMARY",
+      "steering_owner": "SLA_POLICY",
+      "override_id": null,
+      "override_expires_at": null
     },
     {
       "site": "hq",
       "site_name": "HQ (Trụ sở)",
       "vlan": 40,
-      "name": "Ban Giam Doc",
+      "name": "Ban Giám Đốc",
       "prefix": "10.0.40.0/24",
       "priority": "high",
       "max_latency_ms": 80.0,
       "max_loss_pct": 2.0,
       "violation_limit": 3,
       "current_tunnel": "tun-mpls",
-      "status": "PRIMARY"
+      "status": "PRIMARY",
+      "steering_owner": "SLA_POLICY",
+      "override_id": null,
+      "override_expires_at": null
     },
     {
       "site": "hq",
       "site_name": "HQ (Trụ sở)",
       "vlan": 50,
-      "name": "Ke Toan",
+      "name": "Kế Toán",
       "prefix": "10.0.50.0/24",
       "priority": "normal",
       "max_latency_ms": 150.0,
       "max_loss_pct": 3.0,
       "violation_limit": 3,
       "current_tunnel": "tun-mpls",
-      "status": "PRIMARY"
+      "status": "PRIMARY",
+      "steering_owner": "SLA_POLICY",
+      "override_id": null,
+      "override_expires_at": null
     },
     {
       "site": "hq",
@@ -93,7 +176,10 @@
       "max_loss_pct": 3.0,
       "violation_limit": 3,
       "current_tunnel": "tun-mpls",
-      "status": "PRIMARY"
+      "status": "PRIMARY",
+      "steering_owner": "SLA_POLICY",
+      "override_id": null,
+      "override_expires_at": null
     },
     {
       "site": "hq",
@@ -106,7 +192,10 @@
       "max_loss_pct": 10.0,
       "violation_limit": 5,
       "current_tunnel": "tun-mpls",
-      "status": "PRIMARY"
+      "status": "PRIMARY",
+      "steering_owner": "SLA_POLICY",
+      "override_id": null,
+      "override_expires_at": null
     },
     {
       "site": "hq",
@@ -115,24 +204,30 @@
       "name": "VoIP",
       "prefix": "10.0.80.0/24",
       "priority": "critical",
-      "max_latency_ms": 20.0,
+      "max_latency_ms": 40.0,
       "max_loss_pct": 1.0,
       "violation_limit": 2,
       "current_tunnel": "tun-mpls",
-      "status": "PRIMARY"
+      "status": "PRIMARY",
+      "steering_owner": "SLA_POLICY",
+      "override_id": null,
+      "override_expires_at": null
     },
     {
       "site": "hq",
       "site_name": "HQ (Trụ sở)",
       "vlan": 90,
-      "name": "WiFi Noi Bo",
+      "name": "WiFi Nội Bộ",
       "prefix": "10.0.90.0/24",
       "priority": "low",
       "max_latency_ms": 300.0,
       "max_loss_pct": 10.0,
       "violation_limit": 5,
       "current_tunnel": "tun-mpls",
-      "status": "PRIMARY"
+      "status": "PRIMARY",
+      "steering_owner": "SLA_POLICY",
+      "override_id": null,
+      "override_expires_at": null
     },
     {
       "site": "hq",
@@ -145,33 +240,26 @@
       "max_loss_pct": 10.0,
       "violation_limit": 5,
       "current_tunnel": "tun-mpls",
-      "status": "PRIMARY"
+      "status": "PRIMARY",
+      "steering_owner": "SLA_POLICY",
+      "override_id": null,
+      "override_expires_at": null
     },
     {
       "site": "hq",
       "site_name": "HQ (Trụ sở)",
-      "vlan": 110,
-      "name": "Test",
-      "prefix": "10.0.110.0/24",
+      "vlan": 140,
+      "name": "Phòng Test",
+      "prefix": "10.0.140.0/24",
       "priority": "normal",
       "max_latency_ms": 150.0,
       "max_loss_pct": 3.0,
       "violation_limit": 3,
       "current_tunnel": "tun-mpls",
-      "status": "PRIMARY"
-    },
-    {
-      "site": "hq",
-      "site_name": "HQ (Trụ sở)",
-      "vlan": 120,
-      "name": "test",
-      "prefix": "10.0.120.0/24",
-      "priority": "normal",
-      "max_latency_ms": 150.0,
-      "max_loss_pct": 3.0,
-      "violation_limit": 3,
-      "current_tunnel": "tun-mpls",
-      "status": "PRIMARY"
+      "status": "PRIMARY",
+      "steering_owner": "SLA_POLICY",
+      "override_id": null,
+      "override_expires_at": null
     },
     {
       "site": "branch",
@@ -219,33 +307,719 @@
       "name": "VoIP Branch",
       "prefix": "10.1.80.0/24",
       "priority": "critical",
-      "max_latency_ms": 55.0,
-      "max_loss_pct": 1.5,
+      "max_latency_ms": 40.0,
+      "max_loss_pct": 1.0,
       "violation_limit": 2,
       "current_tunnel": "tun-mpls",
+      "status": "PRIMARY"
+    },
+    {
+      "site": "branch2",
+      "site_name": "Chi nhánh 2 (R&D & KD)",
+      "vlan": 110,
+      "name": "Kinh Doanh BR2",
+      "prefix": "10.2.110.0/24",
+      "priority": "normal",
+      "max_latency_ms": 150.0,
+      "max_loss_pct": 3.0,
+      "violation_limit": 3,
+      "current_tunnel": "tun-mpls-br2",
+      "status": "PRIMARY"
+    },
+    {
+      "site": "branch2",
+      "site_name": "Chi nhánh 2 (R&D & KD)",
+      "vlan": 120,
+      "name": "R&D BR2",
+      "prefix": "10.2.120.0/24",
+      "priority": "high",
+      "max_latency_ms": 80.0,
+      "max_loss_pct": 2.0,
+      "violation_limit": 3,
+      "current_tunnel": "tun-mpls-br2",
+      "status": "PRIMARY"
+    },
+    {
+      "site": "branch2",
+      "site_name": "Chi nhánh 2 (R&D & KD)",
+      "vlan": 180,
+      "name": "VoIP BR2",
+      "prefix": "10.2.180.0/24",
+      "priority": "critical",
+      "max_latency_ms": 35.0,
+      "max_loss_pct": 1.0,
+      "violation_limit": 2,
+      "current_tunnel": "tun-mpls-br2",
       "status": "PRIMARY"
     }
   ],
   "events": [
     {
-      "time": "15:28:25",
-      "type": "RECOVERY",
-      "message": "SLA Restored: BR hồi phục [VoIP] & HQ1 hồi phục [VoIP Branch] về MPLS PRIMARY"
-    },
-    {
-      "time": "15:23:54",
-      "type": "FAILOVER",
-      "message": "SLA Violated: BR chuyển [VoIP] & HQ1 chuyển [VoIP Branch] sang INTERNET"
-    },
-    {
-      "time": "15:20:10",
+      "time": "14:46:24",
       "type": "INITIAL_ROUTE",
       "message": "Đã phân phối toàn bộ Overlay Route qua Primary Tunnel (Active/Backup)"
+    }
+  ],
+  "history": [
+    {
+      "timestamp": "14:58:19",
+      "mpls_latency_ms": 0.873,
+      "inet_latency_ms": 0.802,
+      "mpls_loss_pct": 0.0,
+      "inet_loss_pct": 0.0,
+      "mpls_jitter_ms": 0.201,
+      "inet_jitter_ms": 0.02,
+      "mpls_throughput_kbps": 0.39,
+      "inet_throughput_kbps": 0.39
     },
     {
-      "time": "15:18:55",
-      "type": "INITIAL_ROUTE",
-      "message": "Đã phân phối toàn bộ Overlay Route qua Primary Tunnel (Active/Backup)"
+      "timestamp": "14:58:26",
+      "mpls_latency_ms": 0.746,
+      "inet_latency_ms": 0.632,
+      "mpls_loss_pct": 0.0,
+      "inet_loss_pct": 0.0,
+      "mpls_jitter_ms": 0.353,
+      "inet_jitter_ms": 0.023,
+      "mpls_throughput_kbps": 0.39,
+      "inet_throughput_kbps": 0.39
+    },
+    {
+      "timestamp": "14:58:33",
+      "mpls_latency_ms": 1.221,
+      "inet_latency_ms": 0.857,
+      "mpls_loss_pct": 0.0,
+      "inet_loss_pct": 0.0,
+      "mpls_jitter_ms": 0.458,
+      "inet_jitter_ms": 0.413,
+      "mpls_throughput_kbps": 0.38,
+      "inet_throughput_kbps": 0.38
+    },
+    {
+      "timestamp": "14:58:40",
+      "mpls_latency_ms": 0.743,
+      "inet_latency_ms": 0.616,
+      "mpls_loss_pct": 0.0,
+      "inet_loss_pct": 0.0,
+      "mpls_jitter_ms": 0.122,
+      "inet_jitter_ms": 0.215,
+      "mpls_throughput_kbps": 0.39,
+      "inet_throughput_kbps": 0.39
+    },
+    {
+      "timestamp": "14:58:47",
+      "mpls_latency_ms": 0.839,
+      "inet_latency_ms": 0.767,
+      "mpls_loss_pct": 0.0,
+      "inet_loss_pct": 0.0,
+      "mpls_jitter_ms": 0.339,
+      "inet_jitter_ms": 0.011,
+      "mpls_throughput_kbps": 0.39,
+      "inet_throughput_kbps": 0.39
+    },
+    {
+      "timestamp": "14:58:54",
+      "mpls_latency_ms": 0.704,
+      "inet_latency_ms": 0.736,
+      "mpls_loss_pct": 0.0,
+      "inet_loss_pct": 0.0,
+      "mpls_jitter_ms": 0.25,
+      "inet_jitter_ms": 0.098,
+      "mpls_throughput_kbps": 0.39,
+      "inet_throughput_kbps": 0.39
+    },
+    {
+      "timestamp": "14:59:01",
+      "mpls_latency_ms": 0.849,
+      "inet_latency_ms": 0.736,
+      "mpls_loss_pct": 0.0,
+      "inet_loss_pct": 0.0,
+      "mpls_jitter_ms": 0.012,
+      "inet_jitter_ms": 0.222,
+      "mpls_throughput_kbps": 0.39,
+      "inet_throughput_kbps": 0.39
+    },
+    {
+      "timestamp": "14:59:08",
+      "mpls_latency_ms": 2.163,
+      "inet_latency_ms": 1.012,
+      "mpls_loss_pct": 0.0,
+      "inet_loss_pct": 0.0,
+      "mpls_jitter_ms": 2.547,
+      "inet_jitter_ms": 0.427,
+      "mpls_throughput_kbps": 0.38,
+      "inet_throughput_kbps": 0.39
+    },
+    {
+      "timestamp": "14:59:15",
+      "mpls_latency_ms": 5.61,
+      "inet_latency_ms": 2.078,
+      "mpls_loss_pct": 0.0,
+      "inet_loss_pct": 0.0,
+      "mpls_jitter_ms": 9.792,
+      "inet_jitter_ms": 0.238,
+      "mpls_throughput_kbps": 0.37,
+      "inet_throughput_kbps": 0.37
+    },
+    {
+      "timestamp": "14:59:22",
+      "mpls_latency_ms": 0.843,
+      "inet_latency_ms": 4.406,
+      "mpls_loss_pct": 0.0,
+      "inet_loss_pct": 0.0,
+      "mpls_jitter_ms": 0.024,
+      "inet_jitter_ms": 3.999,
+      "mpls_throughput_kbps": 0.39,
+      "inet_throughput_kbps": 0.39
+    },
+    {
+      "timestamp": "14:59:29",
+      "mpls_latency_ms": 0.657,
+      "inet_latency_ms": 0.781,
+      "mpls_loss_pct": 0.0,
+      "inet_loss_pct": 0.0,
+      "mpls_jitter_ms": 0.063,
+      "inet_jitter_ms": 0.13,
+      "mpls_throughput_kbps": 0.39,
+      "inet_throughput_kbps": 0.39
+    },
+    {
+      "timestamp": "14:59:36",
+      "mpls_latency_ms": 0.884,
+      "inet_latency_ms": 0.764,
+      "mpls_loss_pct": 0.0,
+      "inet_loss_pct": 0.0,
+      "mpls_jitter_ms": 0.153,
+      "inet_jitter_ms": 0.66,
+      "mpls_throughput_kbps": 0.39,
+      "inet_throughput_kbps": 0.39
+    },
+    {
+      "timestamp": "14:59:43",
+      "mpls_latency_ms": 0.935,
+      "inet_latency_ms": 0.739,
+      "mpls_loss_pct": 0.0,
+      "inet_loss_pct": 0.0,
+      "mpls_jitter_ms": 0.526,
+      "inet_jitter_ms": 0.16,
+      "mpls_throughput_kbps": 0.38,
+      "inet_throughput_kbps": 0.38
+    },
+    {
+      "timestamp": "14:59:50",
+      "mpls_latency_ms": 0.601,
+      "inet_latency_ms": 0.448,
+      "mpls_loss_pct": 0.0,
+      "inet_loss_pct": 0.0,
+      "mpls_jitter_ms": 0.319,
+      "inet_jitter_ms": 0.085,
+      "mpls_throughput_kbps": 0.39,
+      "inet_throughput_kbps": 0.39
+    },
+    {
+      "timestamp": "14:59:57",
+      "mpls_latency_ms": 0.68,
+      "inet_latency_ms": 0.58,
+      "mpls_loss_pct": 0.0,
+      "inet_loss_pct": 0.0,
+      "mpls_jitter_ms": 0.03,
+      "inet_jitter_ms": 0.208,
+      "mpls_throughput_kbps": 0.39,
+      "inet_throughput_kbps": 0.38
+    },
+    {
+      "timestamp": "15:00:05",
+      "mpls_latency_ms": 0.716,
+      "inet_latency_ms": 20.73,
+      "mpls_loss_pct": 0.0,
+      "inet_loss_pct": 0.0,
+      "mpls_jitter_ms": 0.435,
+      "inet_jitter_ms": 40.16,
+      "mpls_throughput_kbps": 0.38,
+      "inet_throughput_kbps": 0.37
+    },
+    {
+      "timestamp": "15:00:11",
+      "mpls_latency_ms": 0.82,
+      "inet_latency_ms": 0.761,
+      "mpls_loss_pct": 0.0,
+      "inet_loss_pct": 0.0,
+      "mpls_jitter_ms": 0.1,
+      "inet_jitter_ms": 0.446,
+      "mpls_throughput_kbps": 0.37,
+      "inet_throughput_kbps": 0.39
+    },
+    {
+      "timestamp": "15:00:18",
+      "mpls_latency_ms": 0.685,
+      "inet_latency_ms": 0.528,
+      "mpls_loss_pct": 0.0,
+      "inet_loss_pct": 0.0,
+      "mpls_jitter_ms": 0.164,
+      "inet_jitter_ms": 0.105,
+      "mpls_throughput_kbps": 0.39,
+      "inet_throughput_kbps": 0.39
+    },
+    {
+      "timestamp": "15:00:25",
+      "mpls_latency_ms": 1.524,
+      "inet_latency_ms": 0.734,
+      "mpls_loss_pct": 0.0,
+      "inet_loss_pct": 0.0,
+      "mpls_jitter_ms": 1.394,
+      "inet_jitter_ms": 0.354,
+      "mpls_throughput_kbps": 0.38,
+      "inet_throughput_kbps": 0.38
+    },
+    {
+      "timestamp": "15:00:32",
+      "mpls_latency_ms": 0.976,
+      "inet_latency_ms": 7.52,
+      "mpls_loss_pct": 0.0,
+      "inet_loss_pct": 0.0,
+      "mpls_jitter_ms": 0.045,
+      "inet_jitter_ms": 13.563,
+      "mpls_throughput_kbps": 0.39,
+      "inet_throughput_kbps": 0.39
+    },
+    {
+      "timestamp": "15:00:39",
+      "mpls_latency_ms": 0.939,
+      "inet_latency_ms": 0.916,
+      "mpls_loss_pct": 0.0,
+      "inet_loss_pct": 0.0,
+      "mpls_jitter_ms": 0.068,
+      "inet_jitter_ms": 0.01,
+      "mpls_throughput_kbps": 0.45,
+      "inet_throughput_kbps": 0.38
+    },
+    {
+      "timestamp": "15:00:46",
+      "mpls_latency_ms": 0.632,
+      "inet_latency_ms": 0.503,
+      "mpls_loss_pct": 0.0,
+      "inet_loss_pct": 0.0,
+      "mpls_jitter_ms": 0.106,
+      "inet_jitter_ms": 0.254,
+      "mpls_throughput_kbps": 0.39,
+      "inet_throughput_kbps": 0.39
+    },
+    {
+      "timestamp": "15:00:54",
+      "mpls_latency_ms": 23.742,
+      "inet_latency_ms": 0.737,
+      "mpls_loss_pct": 0.0,
+      "inet_loss_pct": 0.0,
+      "mpls_jitter_ms": 12.319,
+      "inet_jitter_ms": 0.271,
+      "mpls_throughput_kbps": 0.37,
+      "inet_throughput_kbps": 0.36
+    },
+    {
+      "timestamp": "15:01:01",
+      "mpls_latency_ms": 0.431,
+      "inet_latency_ms": 1.636,
+      "mpls_loss_pct": 0.0,
+      "inet_loss_pct": 0.0,
+      "mpls_jitter_ms": 0.07,
+      "inet_jitter_ms": 1.853,
+      "mpls_throughput_kbps": 0.38,
+      "inet_throughput_kbps": 0.39
+    },
+    {
+      "timestamp": "15:01:08",
+      "mpls_latency_ms": 0.71,
+      "inet_latency_ms": 2.866,
+      "mpls_loss_pct": 0.0,
+      "inet_loss_pct": 0.0,
+      "mpls_jitter_ms": 0.125,
+      "inet_jitter_ms": 3.846,
+      "mpls_throughput_kbps": 0.38,
+      "inet_throughput_kbps": 0.39
+    },
+    {
+      "timestamp": "15:01:15",
+      "mpls_latency_ms": 0.746,
+      "inet_latency_ms": 0.761,
+      "mpls_loss_pct": 0.0,
+      "inet_loss_pct": 0.0,
+      "mpls_jitter_ms": 0.625,
+      "inet_jitter_ms": 0.1,
+      "mpls_throughput_kbps": 0.38,
+      "inet_throughput_kbps": 0.38
+    },
+    {
+      "timestamp": "15:01:22",
+      "mpls_latency_ms": 6.741,
+      "inet_latency_ms": 0.488,
+      "mpls_loss_pct": 0.0,
+      "inet_loss_pct": 0.0,
+      "mpls_jitter_ms": 12.627,
+      "inet_jitter_ms": 0.063,
+      "mpls_throughput_kbps": 0.39,
+      "inet_throughput_kbps": 0.39
+    },
+    {
+      "timestamp": "15:01:29",
+      "mpls_latency_ms": 0.808,
+      "inet_latency_ms": 0.771,
+      "mpls_loss_pct": 0.0,
+      "inet_loss_pct": 0.0,
+      "mpls_jitter_ms": 0.131,
+      "inet_jitter_ms": 0.154,
+      "mpls_throughput_kbps": 0.38,
+      "inet_throughput_kbps": 0.38
+    },
+    {
+      "timestamp": "15:01:36",
+      "mpls_latency_ms": 0.921,
+      "inet_latency_ms": 0.779,
+      "mpls_loss_pct": 0.0,
+      "inet_loss_pct": 0.0,
+      "mpls_jitter_ms": 0.304,
+      "inet_jitter_ms": 0.18,
+      "mpls_throughput_kbps": 0.39,
+      "inet_throughput_kbps": 0.39
+    },
+    {
+      "timestamp": "15:01:43",
+      "mpls_latency_ms": 0.835,
+      "inet_latency_ms": 0.668,
+      "mpls_loss_pct": 0.0,
+      "inet_loss_pct": 0.0,
+      "mpls_jitter_ms": 0.264,
+      "inet_jitter_ms": 0.367,
+      "mpls_throughput_kbps": 0.39,
+      "inet_throughput_kbps": 0.39
+    },
+    {
+      "timestamp": "15:01:50",
+      "mpls_latency_ms": 0.754,
+      "inet_latency_ms": 0.706,
+      "mpls_loss_pct": 0.0,
+      "inet_loss_pct": 0.0,
+      "mpls_jitter_ms": 0.02,
+      "inet_jitter_ms": 0.042,
+      "mpls_throughput_kbps": 0.39,
+      "inet_throughput_kbps": 0.39
+    },
+    {
+      "timestamp": "15:01:57",
+      "mpls_latency_ms": 0.774,
+      "inet_latency_ms": 1.107,
+      "mpls_loss_pct": 0.0,
+      "inet_loss_pct": 0.0,
+      "mpls_jitter_ms": 0.168,
+      "inet_jitter_ms": 0.636,
+      "mpls_throughput_kbps": 0.39,
+      "inet_throughput_kbps": 0.39
+    },
+    {
+      "timestamp": "15:02:04",
+      "mpls_latency_ms": 0.934,
+      "inet_latency_ms": 0.598,
+      "mpls_loss_pct": 0.0,
+      "inet_loss_pct": 0.0,
+      "mpls_jitter_ms": 0.339,
+      "inet_jitter_ms": 0.383,
+      "mpls_throughput_kbps": 0.39,
+      "inet_throughput_kbps": 0.39
+    },
+    {
+      "timestamp": "15:02:10",
+      "mpls_latency_ms": 0.684,
+      "inet_latency_ms": 0.543,
+      "mpls_loss_pct": 0.0,
+      "inet_loss_pct": 0.0,
+      "mpls_jitter_ms": 0.006,
+      "inet_jitter_ms": 0.088,
+      "mpls_throughput_kbps": 0.39,
+      "inet_throughput_kbps": 0.39
+    },
+    {
+      "timestamp": "15:02:17",
+      "mpls_latency_ms": 0.789,
+      "inet_latency_ms": 0.929,
+      "mpls_loss_pct": 0.0,
+      "inet_loss_pct": 0.0,
+      "mpls_jitter_ms": 0.198,
+      "inet_jitter_ms": 0.151,
+      "mpls_throughput_kbps": 0.39,
+      "inet_throughput_kbps": 0.39
+    },
+    {
+      "timestamp": "15:02:24",
+      "mpls_latency_ms": 0.855,
+      "inet_latency_ms": 1.026,
+      "mpls_loss_pct": 0.0,
+      "inet_loss_pct": 0.0,
+      "mpls_jitter_ms": 0.445,
+      "inet_jitter_ms": 0.548,
+      "mpls_throughput_kbps": 0.45,
+      "inet_throughput_kbps": 0.38
+    },
+    {
+      "timestamp": "15:02:31",
+      "mpls_latency_ms": 0.423,
+      "inet_latency_ms": 0.694,
+      "mpls_loss_pct": 0.0,
+      "inet_loss_pct": 0.0,
+      "mpls_jitter_ms": 0.141,
+      "inet_jitter_ms": 0.096,
+      "mpls_throughput_kbps": 0.39,
+      "inet_throughput_kbps": 0.39
+    },
+    {
+      "timestamp": "15:02:38",
+      "mpls_latency_ms": 0.884,
+      "inet_latency_ms": 0.665,
+      "mpls_loss_pct": 0.0,
+      "inet_loss_pct": 0.0,
+      "mpls_jitter_ms": 0.039,
+      "inet_jitter_ms": 0.185,
+      "mpls_throughput_kbps": 0.39,
+      "inet_throughput_kbps": 0.39
+    },
+    {
+      "timestamp": "15:02:45",
+      "mpls_latency_ms": 0.755,
+      "inet_latency_ms": 0.584,
+      "mpls_loss_pct": 0.0,
+      "inet_loss_pct": 0.0,
+      "mpls_jitter_ms": 0.237,
+      "inet_jitter_ms": 0.144,
+      "mpls_throughput_kbps": 0.39,
+      "inet_throughput_kbps": 0.39
+    },
+    {
+      "timestamp": "15:02:52",
+      "mpls_latency_ms": 0.688,
+      "inet_latency_ms": 0.77,
+      "mpls_loss_pct": 0.0,
+      "inet_loss_pct": 0.0,
+      "mpls_jitter_ms": 0.101,
+      "inet_jitter_ms": 0.606,
+      "mpls_throughput_kbps": 0.38,
+      "inet_throughput_kbps": 0.38
+    },
+    {
+      "timestamp": "15:02:59",
+      "mpls_latency_ms": 0.604,
+      "inet_latency_ms": 0.724,
+      "mpls_loss_pct": 0.0,
+      "inet_loss_pct": 0.0,
+      "mpls_jitter_ms": 0.154,
+      "inet_jitter_ms": 0.231,
+      "mpls_throughput_kbps": 0.39,
+      "inet_throughput_kbps": 0.39
+    },
+    {
+      "timestamp": "15:03:06",
+      "mpls_latency_ms": 0.771,
+      "inet_latency_ms": 0.628,
+      "mpls_loss_pct": 0.0,
+      "inet_loss_pct": 0.0,
+      "mpls_jitter_ms": 0.645,
+      "inet_jitter_ms": 0.04,
+      "mpls_throughput_kbps": 0.39,
+      "inet_throughput_kbps": 0.39
+    },
+    {
+      "timestamp": "15:03:13",
+      "mpls_latency_ms": 0.616,
+      "inet_latency_ms": 0.602,
+      "mpls_loss_pct": 0.0,
+      "inet_loss_pct": 0.0,
+      "mpls_jitter_ms": 0.32,
+      "inet_jitter_ms": 0.028,
+      "mpls_throughput_kbps": 0.39,
+      "inet_throughput_kbps": 0.39
+    },
+    {
+      "timestamp": "15:03:20",
+      "mpls_latency_ms": 1.141,
+      "inet_latency_ms": 0.792,
+      "mpls_loss_pct": 0.0,
+      "inet_loss_pct": 0.0,
+      "mpls_jitter_ms": 0.506,
+      "inet_jitter_ms": 0.099,
+      "mpls_throughput_kbps": 0.39,
+      "inet_throughput_kbps": 0.39
+    },
+    {
+      "timestamp": "15:03:27",
+      "mpls_latency_ms": 0.673,
+      "inet_latency_ms": 0.755,
+      "mpls_loss_pct": 0.0,
+      "inet_loss_pct": 0.0,
+      "mpls_jitter_ms": 0.357,
+      "inet_jitter_ms": 0.242,
+      "mpls_throughput_kbps": 0.38,
+      "inet_throughput_kbps": 0.39
+    },
+    {
+      "timestamp": "15:03:34",
+      "mpls_latency_ms": 1.038,
+      "inet_latency_ms": 0.856,
+      "mpls_loss_pct": 0.0,
+      "inet_loss_pct": 0.0,
+      "mpls_jitter_ms": 0.717,
+      "inet_jitter_ms": 0.444,
+      "mpls_throughput_kbps": 0.39,
+      "inet_throughput_kbps": 0.38
+    },
+    {
+      "timestamp": "15:03:41",
+      "mpls_latency_ms": 0.749,
+      "inet_latency_ms": 0.867,
+      "mpls_loss_pct": 0.0,
+      "inet_loss_pct": 0.0,
+      "mpls_jitter_ms": 0.043,
+      "inet_jitter_ms": 0.183,
+      "mpls_throughput_kbps": 0.39,
+      "inet_throughput_kbps": 0.39
+    },
+    {
+      "timestamp": "15:03:48",
+      "mpls_latency_ms": 0.738,
+      "inet_latency_ms": 1.223,
+      "mpls_loss_pct": 0.0,
+      "inet_loss_pct": 0.0,
+      "mpls_jitter_ms": 0.246,
+      "inet_jitter_ms": 1.436,
+      "mpls_throughput_kbps": 0.39,
+      "inet_throughput_kbps": 0.39
+    },
+    {
+      "timestamp": "15:03:55",
+      "mpls_latency_ms": 0.509,
+      "inet_latency_ms": 0.537,
+      "mpls_loss_pct": 0.0,
+      "inet_loss_pct": 0.0,
+      "mpls_jitter_ms": 0.12,
+      "inet_jitter_ms": 0.05,
+      "mpls_throughput_kbps": 0.39,
+      "inet_throughput_kbps": 0.39
+    },
+    {
+      "timestamp": "15:04:02",
+      "mpls_latency_ms": 0.648,
+      "inet_latency_ms": 0.765,
+      "mpls_loss_pct": 0.0,
+      "inet_loss_pct": 0.0,
+      "mpls_jitter_ms": 0.307,
+      "inet_jitter_ms": 0.342,
+      "mpls_throughput_kbps": 0.38,
+      "inet_throughput_kbps": 0.39
+    },
+    {
+      "timestamp": "15:04:09",
+      "mpls_latency_ms": 1.188,
+      "inet_latency_ms": 0.921,
+      "mpls_loss_pct": 0.0,
+      "inet_loss_pct": 0.0,
+      "mpls_jitter_ms": 0.451,
+      "inet_jitter_ms": 0.011,
+      "mpls_throughput_kbps": 0.39,
+      "inet_throughput_kbps": 0.39
+    },
+    {
+      "timestamp": "15:04:16",
+      "mpls_latency_ms": 0.646,
+      "inet_latency_ms": 0.688,
+      "mpls_loss_pct": 0.0,
+      "inet_loss_pct": 0.0,
+      "mpls_jitter_ms": 0.004,
+      "inet_jitter_ms": 0.265,
+      "mpls_throughput_kbps": 0.39,
+      "inet_throughput_kbps": 0.39
+    },
+    {
+      "timestamp": "15:04:23",
+      "mpls_latency_ms": 1.31,
+      "inet_latency_ms": 1.002,
+      "mpls_loss_pct": 0.0,
+      "inet_loss_pct": 0.0,
+      "mpls_jitter_ms": 0.91,
+      "inet_jitter_ms": 0.057,
+      "mpls_throughput_kbps": 0.38,
+      "inet_throughput_kbps": 0.39
+    },
+    {
+      "timestamp": "15:04:30",
+      "mpls_latency_ms": 0.926,
+      "inet_latency_ms": 0.676,
+      "mpls_loss_pct": 0.0,
+      "inet_loss_pct": 0.0,
+      "mpls_jitter_ms": 0.598,
+      "inet_jitter_ms": 0.051,
+      "mpls_throughput_kbps": 0.39,
+      "inet_throughput_kbps": 0.39
+    },
+    {
+      "timestamp": "15:04:37",
+      "mpls_latency_ms": 1.072,
+      "inet_latency_ms": 0.769,
+      "mpls_loss_pct": 0.0,
+      "inet_loss_pct": 0.0,
+      "mpls_jitter_ms": 0.303,
+      "inet_jitter_ms": 0.119,
+      "mpls_throughput_kbps": 0.39,
+      "inet_throughput_kbps": 0.38
+    },
+    {
+      "timestamp": "15:04:44",
+      "mpls_latency_ms": 0.847,
+      "inet_latency_ms": 0.713,
+      "mpls_loss_pct": 0.0,
+      "inet_loss_pct": 0.0,
+      "mpls_jitter_ms": 0.528,
+      "inet_jitter_ms": 0.072,
+      "mpls_throughput_kbps": 0.38,
+      "inet_throughput_kbps": 0.39
+    },
+    {
+      "timestamp": "15:04:51",
+      "mpls_latency_ms": 0.98,
+      "inet_latency_ms": 0.697,
+      "mpls_loss_pct": 0.0,
+      "inet_loss_pct": 0.0,
+      "mpls_jitter_ms": 0.862,
+      "inet_jitter_ms": 0.105,
+      "mpls_throughput_kbps": 0.39,
+      "inet_throughput_kbps": 0.39
+    },
+    {
+      "timestamp": "15:04:58",
+      "mpls_latency_ms": 0.576,
+      "inet_latency_ms": 0.676,
+      "mpls_loss_pct": 0.0,
+      "inet_loss_pct": 0.0,
+      "mpls_jitter_ms": 0.046,
+      "inet_jitter_ms": 0.037,
+      "mpls_throughput_kbps": 0.39,
+      "inet_throughput_kbps": 0.39
+    },
+    {
+      "timestamp": "15:05:05",
+      "mpls_latency_ms": 0.683,
+      "inet_latency_ms": 0.68,
+      "mpls_loss_pct": 0.0,
+      "inet_loss_pct": 0.0,
+      "mpls_jitter_ms": 0.056,
+      "inet_jitter_ms": 0.091,
+      "mpls_throughput_kbps": 0.39,
+      "inet_throughput_kbps": 0.39
+    },
+    {
+      "timestamp": "15:05:11",
+      "mpls_latency_ms": 0.687,
+      "inet_latency_ms": 0.661,
+      "mpls_loss_pct": 0.0,
+      "inet_loss_pct": 0.0,
+      "mpls_jitter_ms": 0.28,
+      "inet_jitter_ms": 0.252,
+      "mpls_throughput_kbps": 0.39,
+      "inet_throughput_kbps": 0.39
     }
   ]
 }
